@@ -17,3 +17,7 @@ title: Overview
 **Week 3: Introduction to Classification**
 
 - [Lesson 1: Classification Fundamentals and Model Evaluation](week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation.md)
+
+**Notes**
+
+- [The Simple Story](notes/simple-story.md)

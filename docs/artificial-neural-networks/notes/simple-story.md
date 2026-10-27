@@ -46,12 +46,16 @@ flowchart LR
     - **Tanh**: squashes to -1 to 1.
     - **Softmax**: turns scores into probabilities that add up to 1. Used for choosing among categories.
 
+Go deeper: [Week 1, Components and Feed-forward Networks](../week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks.md) · [Week 3, The Perceptron](../week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron.md) · [Week 3, Linear Separability and XOR](../week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor.md) · [Week 3, The Logistic Neuron](../week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron.md) · [Week 4, The Multilayer Perceptron](../week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron.md) · [Week 4, Activation Functions](../week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions.md)
+
 ---
 
 ### 2. Measure how wrong it is
 - The first guesses are bad, because the weights start random.
 - The **loss** is one number for "how wrong". Lower is better.
 - Common losses: **MSE** for predicting numbers (prices), **cross-entropy** for choosing categories.
+
+Go deeper: [Week 5, Loss Functions](../week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions.md)
 
 ---
 
@@ -70,6 +74,8 @@ flowchart RL
 - A **computational graph** is the calculation drawn as boxes and arrows. The forward pass goes along the arrows, backprop goes back along them.
 - Two things can go wrong: the blame fades to nothing (**vanishing gradient**) or blows up (**exploding gradient**).
 - Good **starting weights** (Xavier / He initialisation) and ReLU help prevent both.
+
+Go deeper: [Week 2, Calculus for Neural Networks](../week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks.md) · [Week 5, Backpropagation](../week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation.md) · [Week 5, Gradient Flow and Initialisation](../week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation.md) · [Week 5, Vanishing and Exploding Gradients](../week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients.md)
 
 ---
 
@@ -110,6 +116,8 @@ flowchart LR
     - **Cosine annealing**: start high and fall along a smooth curve to nearly zero at the end.
     - **Warm-up**: start very small and rise for the first few steps, then decay. Important for transformers.
 - **Gradient clipping**: stops one huge step from wrecking training. By **value** it caps each number, by **norm** it scales the whole gradient down and keeps its direction (more common).
+
+Go deeper: [Week 6, Gradient Descent and Momentum](../week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum.md) · [Week 6, Adaptive Optimisers](../week-06-optimisation-algorithms/lesson-03-adaptive-optimisers.md) · [Week 6, Learning Rate Scheduling](../week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling.md) · [Week 6, Stability and Convergence](../week-06-optimisation-algorithms/lesson-05-stability-and-convergence.md)
 
 ---
 

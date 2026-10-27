@@ -154,6 +154,41 @@ flowchart TD
     1. **Improve data quality** — handle noise, missing values, inconsistencies.
     2. **Make data fit the model** — structure it so the ML/mining algorithm works well.
 
+#### Practical points from the live class
+- **Know your data first (data profiling):** before changing anything, understand what
+  each attribute means, its data type, and the quality baseline. Terms: *observations* =
+  rows, *attributes / features* = columns (ML terms; rows/columns are Excel terms).
+  Profiling checklist, in order:
+    1. Shape — number of observations × attributes (`df.shape`)
+    2. Data types
+    3. Unique values, non-null / missing counts
+    4. Duplicate records (`df.duplicated().sum()`)
+    5. Placeholders for missing values (`?`, blanks, whitespace)
+    6. Summary statistics and distributions to spot suspicious ranges
+- Profile first, then choose a preprocessing strategy **based on evidence**.
+- **Placeholders hide missing values.** In the `adult.csv` data, `?` appears in
+  *occupation* (2,809), *work class* (2,799) and *native country* (857). Replace them with
+  `NaN` first (`df.replace("?", np.nan)`), then handle them as normal missing values.
+- **Inconsistent entries:** e.g. a PIN code column containing a name, or gender recorded as
+  `Male`, `male`, `M`, `m`, `Female`, `F`, `f` — to a computer these are six values, not
+  two. Spot them, then fix or set to null.
+- **Duplicates must be dropped before modelling:** they add rows without adding
+  information and push the model towards overfitting. (`adult.csv`: 48,842 rows, 52
+  duplicates → 48,785 after `drop_duplicates()`.)
+- **Expected vs unexpected outliers → different treatment:**
+
+| | Unexpected (error) | Expected (genuine) |
+|---|---|---|
+| Example | heart rate of 20,000 | CEO / CXO salaries in an employee income column |
+| Treatment | **cap** to a plausible value (e.g. 80–85) | **don't cap** — it would distort the data; **transform** instead (log, min-max, z-score, robust scaling) |
+
+- **Box-plot (IQR) rule:** `IQR = Q3 − Q1`; upper whisker = `Q3 + 1.5 × IQR`, lower whisker
+  = `Q1 − 1.5 × IQR`; points outside are outliers. After any transformation, re-check how
+  many outliers remain.
+- **Skewness:** a roughly **normal** distribution is the most reliable input for a
+  continuous variable; reduce skew with a **log transformation**.
+- **Noise** also includes typos and unwanted symbols (hyphens, `@`, `%`, `!`, `?`).
+
 ---
 
 ### 4. Data Preprocessing Techniques
@@ -243,3 +278,88 @@ flowchart TD
   time, tracking performance; keep the best subset. **Backward elimination** works the
   other way, starting from all attributes.
 - **Sampling** — use a representative sample that behaves almost like the full dataset.
+
+#### Practical points from the live class
+- ★ **Preprocessing is most of the work.** Roughly 80% of the pre-deployment model
+  lifecycle (50–60% of it just feature engineering). Fitting a model is 2–3 lines
+  (`fit(X_train, y_train)`, `predict(X_test)`) plus a grid search for hyperparameters;
+  preparing the data is what takes time.
+- ★ **Don't impute blindly** (`fillna` with any value, or the plain column mean).
+  Example: cars priced Maruti 500K, Mercedes 5M, Maruti 600K, Mercedes *missing* — the
+  column mean (~2M) would price a Mercedes like a mid-range car.
+    - **Better: group-by-and-impute** — impute from the same group (Maruti average 550K,
+      Mercedes average 6M from 5M and 7M).
+    - **Dropping is the last resort:** `dropna(axis=0)` removes the *entire row* for a
+      single missing cell, losing values of other (possibly important) variables.
+    - **Categorical columns:** impute with the mode or a constant such as `"Not known"`
+      (used for work class / occupation / native country, where the missingness looked
+      random).
+    - **If missingness is not random, it carries information.** E.g. a "sugar" test missing
+      because the doctor didn't order it. Add an **`is_missing` flag (0/1)** instead of
+      imputing and losing that signal.
+- **Text standardisation:** convert all variants to one format so the system sees the
+  right number of categories (`df.gender.unique()` goes from 6 values to 2). Typical steps
+  for string columns: `astype(str)`, `str.strip()` (hidden leading/trailing spaces),
+  regex replace of whitespace (`\s`) and special characters (`\W`), and
+  upper/lower-casing.
+- **Categorical encoding:** convert categories into numbers, e.g. male → 0, female → 1
+  (the lecturer called this one-hot encoding; strictly, one-hot makes one 0/1 column per
+  category, while mapping to a single 0/1 column is binary/label encoding — *added
+  note*). For **high-cardinality** columns, group rare categories or use frequency-based
+  encoding.
+- **Why scale:** attributes with large raw values (e.g. `fnlwgt`, or a 6-digit PIN code)
+  can look "more significant" to a model than small-range ones (age, hours per week) purely
+  because of magnitude. Scaling puts them on a comparable range and reduces outlier
+  effects.
+
+| Method | Result |
+|---|---|
+| **Min-max** | maps values into 0 to 1 |
+| **Standardisation (z-score)** | mean 0, standard deviation 1; most values fall roughly within −3 to +3, and values beyond are treated as outliers (*added note: no hard bounds, this is a rule of thumb*) |
+| **Robust scaling** | uses the median and quartiles (IQR), so outliers barely affect it |
+
+  Which one to use depends on the data.
+- **Feature engineering** = creating new features from existing ones. Examples:
+  `capital_net = capital_gain − capital_loss`; `is_long_workweek = 1 if hours_per_week
+  ≥ 45 else 0`; a bank credit score (e.g. CIBIL) is a derived feature, not stored raw.
+- **Data reduction in practice:** drop attributes that are unrelated to the target, and
+  attributes highly correlated with each other (**multicollinearity**) — or combine them
+  into one new attribute.
+- **Integration** is done with joins (inner, left, right). If the join key itself has
+  nulls, you must clean before integrating.
+- **Splitting for modelling:** separate predictors `X` (all columns except the target) and
+  target `y` (a pandas Series), then
+  `train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)`.
+    - `test_size=0.2` → 20% test, 80% train (here 39,028 train / 9,757 test rows).
+    - `random_state` → any integer; makes the split **reproducible**.
+    - `stratify=y` → keeps class proportions the same in both sets (matters when classes
+      are imbalanced).
+
+```mermaid
+flowchart LR
+    A["Profile the data"] --> B["Clean"]
+    B --> C["Validate"]
+    C --> D["Transform"]
+    D --> E["Split train / test"]
+    E --> F["Apply fitted<br/>transformations"]
+    F --> G["Model"]
+```
+
+- ★ **Order is not fixed.** "There is no thumb rule in machine learning." The only firm
+  rule: **data must be cleaned before it reaches the model**; cleaning is usually done
+  first, but you can integrate first if the join keys are well established, and so on.
+  Which order works best depends on the problem, so try variants and keep what gives the
+  best model.
+- **Debugging a poor model — check after every step.** If a model underperforms, suspect
+  the preprocessing too (imputation, scaling, or their combination):
+    - Compare the correlation between a predictor and the target **before and after**
+      imputation — a big drop signals a bad imputation.
+    - Use statistical tests (chi-square, ANOVA, Mann-Whitney U) to see whether a single
+      variable or a combination affects the target.
+    - Refine step by step (e.g. text: remove special characters → also standardise →
+      more refined steps), measuring performance at each stage.
+- **Project estimates:** consider the number of data sources and attributes, sanity checks
+  per attribute, correlation/multicollinearity checks, feature selection (iterative
+  trial and error), choosing KPIs, and later retraining (e.g. quarterly). The lecturer's
+  rough first-model estimate: about 6–8 months without Gen AI, 2–3 months with it
+  (assuming the team already understands the data and domain).

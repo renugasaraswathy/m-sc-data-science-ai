@@ -18,6 +18,7 @@ docs/                                  MkDocs docs_dir — everything published 
     week-02-<week-topic-slug>/
       ...
 templates/lesson-template.md           not published — canonical template to copy
+  <course-slug>/notes/simple-story.md  one per course — the whole course in a simple story
 theme_overrides/                       MkDocs theme custom_dir — CSS/JS assets, not content
   stylesheets/extra.css
   javascripts/mermaid-render.js
@@ -121,6 +122,63 @@ title: "Lesson N: Topic title"
 6. Commit only when the user asks — this repo publishes to GitHub Pages via CI on push
    to `main`, so a commit+push is a visible, shared action (see root-level agent
    guidance on confirming before push).
+
+### Simple story (one per course)
+
+Every course has `docs/<course-slug>/notes/simple-story.md` — the whole course explained
+simply on one page, so the reader gets the overall picture before (or instead of) the
+detailed week notes. The reference to copy is
+`docs/artificial-neural-networks/notes/simple-story.md`.
+
+**Keep it updated:** whenever a lesson is added or changed (new notes, merged videos,
+live class takeaways), update that course's simple story in the same change. When a
+new course is created, create its `notes/simple-story.md` and the "Notes" entry in its
+`index.md` at the same time.
+
+Structure (same as the reference):
+- Frontmatter `title: "The Simple Story"`, breadcrumb
+  `[Course name](../index.md) → Notes → The Simple Story`, H1, `## Key Concepts`.
+- **The whole course in one loop / line** — one sentence plus a small Mermaid diagram,
+  and one **running example** that threads through the course.
+- One numbered `###` section per major idea (usually one per week or group of weeks),
+  in the order the course teaches them: short plain-language bullets, a Mermaid diagram
+  or table wherever it shows the structure faster than words.
+- Each section ends with a **`Go deeper:`** line linking to the detailed lesson(s) it
+  summarises (relative paths, e.g. `../week-03-.../lesson-02-....md`). Use real links
+  to lesson files only; there are no week pages.
+- A **Glossary** table at the end (word → plain meaning).
+- Keep it short and simple: no formulas or worked examples that belong in the lessons,
+  and no detail that isn't also in the lesson notes. Add new material in place and
+  keep the story's order matching the course order.
+- Link it from the course `index.md` under a bold **Notes** label (a plain bullet list,
+  like the ANN course does).
+
+### Live class transcripts / takeaways
+
+When the user pastes a live class transcript (e.g. a WEBVTT/Zoom export) or live class
+notes for a lesson that already has notes, **add what the lecture notes are missing** —
+don't rewrite or duplicate the lesson, and don't create a new lesson file.
+
+1. Find the existing lesson file and compare against it first. Only add what is
+   **new or important**: extra examples, practical tips, corrections, interview-style
+   questions and answers, worked demos, algorithm/metric lists, and topics the recorded
+   videos skipped. Skip small talk, logistics, repeated explanations, and anything
+   already covered.
+2. Placement:
+    - Points that belong to an existing topic → a `#### Practical points from the live
+      class` block at the end of that topic's section (the convention used across the
+      ANN lessons).
+    - A substantial topic the videos didn't cover → a new numbered `###` topic at the
+      end of Key Concepts (with a `---` divider), noting it was covered in the live
+      class. Extend existing tables (e.g. add metric rows) in place instead of
+      repeating them.
+3. Same style as the rest of the lesson: simplified language, `★` for key points,
+   Mermaid diagrams for processes/pipelines, tables for comparisons.
+4. Lecturers misspeak and transcripts mis-transcribe. If something contradicts the
+   standard definition (e.g. a wrong formula), **write the correct version**, mark
+   any added clarification as "Added note", and tell the user what was corrected. If it
+   is unclear which is right, ask.
+5. Don't touch the course `index.md` (no new lesson). Commit only when asked.
 
 ## Diagrams
 
