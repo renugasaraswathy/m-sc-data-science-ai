@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The Simple Story - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Simple Story";
+        var mkdocs_page_input_path = "data-stores-and-pipelines/notes/simple-story.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Notes</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">The Simple Story</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-whole-course-in-one-line">The whole course in one line</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1-each-store-solves-the-last-ones-problem">1. Each store solves the last one's problem</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-two-kinds-of-work-doing-and-analysing">2. Two kinds of work: doing and analysing</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-row-stores-vs-column-stores">3. Row stores vs column stores</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-trust-vs-speed-acid-base-and-distributed-systems">4. Trust vs speed: ACID, BASE and distributed systems</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-modern-warehouses-cloud-elastic-and-parallel">5. Modern warehouses: cloud, elastic and parallel</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-lakes-and-lakehouses-organised-in-layers">6. Lakes and lakehouses, organised in layers</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-the-file-format-matters">7. The file format matters</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-object-storage-and-spark-where-data-lives-how-it-is-processed">8. Object storage and Spark: where data lives, how it is processed</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#9-putting-it-all-together-the-ride-booking-stack">9. Putting it all together: the ride-booking stack</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#10-the-enterprise-data-stack-and-distributed-design">10. The enterprise data stack and distributed design</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#11-spark-internals-lazy-plans-and-dataframes">11. Spark internals: lazy plans and DataFrames</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#glossary">Glossary</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data stores and pipelines</li>
+          <li class="breadcrumb-item">Notes</li>
+      <li class="breadcrumb-item active">The Simple Story</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Data Stores &amp; Pipelines</a> → Notes → The Simple Story</p>
+<hr />
+<h1 id="the-simple-story">The Simple Story<a class="headerlink" href="#the-simple-story" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="the-whole-course-in-one-line">The whole course in one line<a class="headerlink" href="#the-whole-course-in-one-line" title="Permanent link">&para;</a></h3>
+<p>Where do we keep data, and how do we pick the right home for it? Every new kind of store was invented because the previous one couldn't cope with a new need.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Flat files"] --&gt; B["RDBMS"]
+    B --&gt; C["Data warehouse"]
+    C --&gt; D["Data lake"]
+    D --&gt; E["Lakehouse"]
+    E --&gt; F["Pipelines: Bronze, Silver, Gold"]</code></pre>
+<ul>
+<li>The running example: <strong>a shop that keeps growing</strong> and keeps outgrowing its record-keeping.</li>
+</ul>
+<hr />
+<h3 id="1-each-store-solves-the-last-ones-problem">1. Each store solves the last one's problem<a class="headerlink" href="#1-each-store-solves-the-last-ones-problem" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Store</th>
+<th>Problem it solved</th>
+<th>What it can't do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Flat files (CSV)</strong></td>
+<td>Just write rows down</td>
+<td>No structure, no query language, no integrity</td>
+</tr>
+<tr>
+<td><strong>RDBMS</strong> (MySQL, PostgreSQL, Oracle)</td>
+<td>Tables, <strong>SQL</strong>, <strong>ACID</strong>, foreign keys</td>
+<td>Not built for heavy analysis of history</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong> (Snowflake, Redshift, BigQuery)</td>
+<td>Consolidates historic data from many departments for analysis and <strong>BI</strong> (Power BI, Tableau)</td>
+<td>Great for structured data, poor for text, images, video, audio</td>
+</tr>
+<tr>
+<td><strong>Data lake</strong></td>
+<td>Stores everything as-is (structured, semi-structured, unstructured), cheaply</td>
+<td>No ACID, no versioning, no consistency, so it decays into a <strong>data swamp</strong></td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>Adds ACID, time travel, indexing/caching and schema evolution <em>on top of</em> a lake</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Warehouse vs lake</strong>: a well-organised library vs a huge hard drive. A warehouse organises data <strong>before</strong> storing it (schema first); a lake stores first and applies the <strong>schema on read</strong>.</li>
+<li>A <strong>lakehouse</strong> = the lake's cheap, flexible storage + the warehouse's reliability and speed.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">The Evolution of Data Storage</a></p>
+<hr />
+<h3 id="2-two-kinds-of-work-doing-and-analysing">2. Two kinds of work: doing and analysing<a class="headerlink" href="#2-two-kinds-of-work-doing-and-analysing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>OLTP</th>
+<th>OLAP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Job</td>
+<td>Day-to-day transactions (CRUD)</td>
+<td>Analysing history for decisions</td>
+</tr>
+<tr>
+<td>Query</td>
+<td>Simple and fast</td>
+<td>Complex: aggregations, joins</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Low to medium, real time</td>
+<td>Large, batch</td>
+</tr>
+<tr>
+<td>Lives in</td>
+<td>Relational DB</td>
+<td>Warehouse / columnar DB</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Placing an order</td>
+<td>Top-selling products by quarter</td>
+</tr>
+</tbody>
+</table>
+<p>Go deeper: <a href="../../week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">OLTP vs OLAP</a></p>
+<hr />
+<h3 id="3-row-stores-vs-column-stores">3. Row stores vs column stores<a class="headerlink" href="#3-row-stores-vs-column-stores" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart TB
+    subgraph Row["Row store (RDBMS)"]
+        R1["Row 1: id, name, age"]
+        R2["Row 2: id, name, age"]
+    end
+    subgraph Col["Column store"]
+        C1["Column: id"]
+        C2["Column: name"]
+        C3["Column: age"]
+    end</code></pre>
+<ul>
+<li><strong>RDBMS</strong> stores whole rows together: ideal for transactions (read or write one record at a time).</li>
+<li><strong>Columnar</strong> stores each column separately: a query that sums one column across millions of rows reads only that column. Ideal for analytics and BI.</li>
+<li>Rule of thumb: banking, orders and healthcare records → RDBMS. Dashboards, segmentation, logs and streaming analytics → columnar.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">RDBMS vs Columnar Databases</a></p>
+<hr />
+<h3 id="4-trust-vs-speed-acid-base-and-distributed-systems">4. Trust vs speed: ACID, BASE and distributed systems<a class="headerlink" href="#4-trust-vs-speed-acid-base-and-distributed-systems" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["ACID&lt;br/&gt;strict and safe"] --- B["BASE&lt;br/&gt;fast and scalable"]</code></pre>
+<ul>
+<li><strong>ACID</strong> (reliable transactions): <strong>A</strong>tomicity (all or nothing), <strong>C</strong>onsistency (valid states only), <strong>I</strong>solation (concurrent transactions don't interfere), <strong>D</strong>urability (once committed, it stays).</li>
+<li><strong>BASE</strong>: <strong>B</strong>asically <strong>A</strong>vailable (always answers, maybe stale), <strong>S</strong>oft state (state may change over time), <strong>E</strong>ventual consistency (becomes consistent later). Chosen for scalability and speed.</li>
+<li><strong>Distributed systems</strong> spread data over many machines: no single point of failure, scale by adding machines, fault tolerance, replication.</li>
+<li><strong>CAP theorem</strong>: Consistency, Availability, Partition tolerance. A distributed system can't maximise all three at once. This is why BASE exists.</li>
+<li>In practice partitions always happen, so the real choice is <strong>CP</strong> (correct data first: banking, ticket booking, payments) or <strong>AP</strong> (always answer: likes, search, recommendations). One application mixes both.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">ACID vs BASE Models</a></p>
+<hr />
+<h3 id="5-modern-warehouses-cloud-elastic-and-parallel">5. Modern warehouses: cloud, elastic and parallel<a class="headerlink" href="#5-modern-warehouses-cloud-elastic-and-parallel" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    Q["Query"] --&gt; L["Leader node"]
+    L --&gt; N1["Node 1"]
+    L --&gt; N2["Node 2"]
+    L --&gt; N3["Node 3"]
+    N1 --&gt; R["Combined answer"]
+    N2 --&gt; R
+    N3 --&gt; R</code></pre>
+<ul>
+<li>Old warehouses (Teradata, Exadata) were costly, slow to scale, structured-only and batch-only, with compute and storage bundled together.</li>
+<li><strong>Modern warehouses</strong> (Snowflake, Redshift, BigQuery) are cloud-native and elastic, keep <strong>compute and storage separate</strong>, handle semi-structured data, query the lake directly, and can even run ML in SQL.</li>
+<li><strong>MPP</strong> (massively parallel processing): the data is split across nodes, each with its own CPU, memory and storage (<strong>shared-nothing</strong>). A leader node splits the query, the nodes work locally, and the leader combines the partial results.</li>
+<li><strong>Snowflake</strong>: storage, compute (one virtual warehouse per team) and cloud services are separate layers, so teams don't slow each other. <strong>Redshift</strong>: AWS's MPP warehouse, provisioned or serverless, with <strong>Spectrum</strong> to query S3 in place.</li>
+<li>Integrating with a lake: external tables, caching, or <strong>ELT</strong> (load raw first, transform inside the warehouse).</li>
+</ul>
+<p>Go deeper: <a href="../../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">What Makes a Warehouse Modern</a>, <a href="../../week-02-modern-data-warehousing/lesson-02-mpp-architecture/">MPP Architecture</a>, <a href="../../week-02-modern-data-warehousing/lesson-03-snowflake/">Snowflake</a>, <a href="../../week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Amazon Redshift</a>, <a href="../../week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Financial Services Use Case</a></p>
+<hr />
+<h3 id="6-lakes-and-lakehouses-organised-in-layers">6. Lakes and lakehouses, organised in layers<a class="headerlink" href="#6-lakes-and-lakehouses-organised-in-layers" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Bronze&lt;br/&gt;raw, as-is"] --&gt; B["Silver&lt;br/&gt;cleaned"] --&gt; C["Gold&lt;br/&gt;business-ready"]</code></pre>
+<ul>
+<li>A <strong>data lake</strong> stores everything raw and cheaply, but has no ACID, shaky schemas, slow queries and awkward BI.</li>
+<li>A <strong>lakehouse</strong> (Delta Lake, Iceberg, Hudi) adds ACID, schema enforcement/evolution, indexing and caching on top of lake storage.</li>
+<li><strong>Medallion architecture</strong> keeps the lake tidy: <strong>Bronze</strong> keeps raw data untouched (so you can always reprocess), <strong>Silver</strong> cleans and merges it, <strong>Gold</strong> aggregates it for dashboards and ML.</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Data Lake and Lakehouse</a>, <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Medallion Architecture</a></p>
+<hr />
+<h3 id="7-the-file-format-matters">7. The file format matters<a class="headerlink" href="#7-the-file-format-matters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Layout</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSV</strong></td>
+<td>Row, no types</td>
+<td>Small data, sharing</td>
+</tr>
+<tr>
+<td><strong>Avro</strong></td>
+<td>Row, binary, schema inside</td>
+<td>Streaming and fast ingestion</td>
+</tr>
+<tr>
+<td><strong>Parquet</strong></td>
+<td>Columnar, compressed, schema</td>
+<td>General analytics</td>
+</tr>
+<tr>
+<td><strong>ORC</strong></td>
+<td>Columnar, smallest</td>
+<td>Heavy Hive / Hadoop analytics</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>On 1 million taxi rows, Parquet is about 4 times smaller than CSV and about 5 times faster to query.</li>
+<li>A Parquet file is split into <strong>row groups</strong>, each holding a chunk per column, with statistics in the file footer. A query skips row groups and columns it doesn't need.</li>
+<li><strong>Predicate pushdown</strong> skips row groups using their min/max statistics; <strong>projection pushdown</strong> reads only the needed columns.</li>
+<li>Don't confuse <strong>partitioning</strong> (which data to scan), <strong>indexing</strong> (how to find records) and <strong>columnar layout</strong> (which attributes to read).</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">File Formats</a></p>
+<hr />
+<h3 id="8-object-storage-and-spark-where-data-lives-how-it-is-processed">8. Object storage and Spark: where data lives, how it is processed<a class="headerlink" href="#8-object-storage-and-spark-where-data-lives-how-it-is-processed" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Cloud object storage</strong> (S3, GCS, ADLS) holds data as objects (data + metadata + key), scales without limit, is cheap, and extremely durable.</li>
+<li><strong>Apache Spark</strong> processes big data in parallel and mostly in memory: batch, streaming, ML, graphs and SQL in one engine, with fault tolerance through lineage. A <strong>driver</strong> plans, a <strong>cluster manager</strong> assigns resources, <strong>executors</strong> on worker nodes run the tasks.</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Cloud Object Storage</a>, <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Apache Spark</a></p>
+<hr />
+<h3 id="9-putting-it-all-together-the-ride-booking-stack">9. Putting it all together: the ride-booking stack<a class="headerlink" href="#9-putting-it-all-together-the-ride-booking-stack" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    APP["App"] --&gt; PG["PostgreSQL&lt;br/&gt;row store, OLTP"]
+    PG --&gt;|"CSV snapshot"| S3["MinIO / S3&lt;br/&gt;raw lake"]
+    S3 --&gt; PQ["Parquet&lt;br/&gt;columnar"]
+    PQ --&gt; AN["DuckDB / Redshift&lt;br/&gt;OLAP"]</code></pre>
+<ul>
+<li><strong>Workload decides layout</strong>: point lookups and transactions suit rows; scans and aggregations suit columns. The logical table stays the same; only the physical layout and compute change.</li>
+<li>One application uses <strong>all three stores</strong>: transactional database, raw lake, analytical engine. Keeping analytics off the transactional server stops heavy reports slowing live bookings.</li>
+<li>The clickstream case study runs the whole chain: raw events in S3 (Bronze) → Spark cleans them into Parquet (Silver) → aggregates answer business questions (Gold).</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Cloud Object Storage, live class topic</a>, <a href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Clickstream Analytics Use Case</a></p>
+<hr />
+<h3 id="10-the-enterprise-data-stack-and-distributed-design">10. The enterprise data stack and distributed design<a class="headerlink" href="#10-the-enterprise-data-stack-and-distributed-design" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Ingest"] --&gt; B["Store"] --&gt; C["Process"] --&gt; D["Analyse"]
+    E["Orchestrate"] -.-&gt; A
+    E -.-&gt; C
+    F["Govern and secure"] -.-&gt; B
+    F -.-&gt; D</code></pre>
+<ul>
+<li>The <strong>modern data stack</strong> covers ingestion (batch or streaming), storage (lake, warehouse, lakehouse), processing (Spark, dbt, Flink), analytics and BI, <strong>orchestration</strong> (Airflow) and <strong>governance</strong> (catalogues, lineage, PII masking).</li>
+<li>Applications moved from <strong>monoliths</strong> (one block, one server, one database) to <strong>microservices</strong> (small independent services, each scalable and deployable alone). Data moved the same way: <strong>distributed processing</strong> splits data across many nodes and a master coordinates the workers.</li>
+<li>Where it runs: <strong>on-premises</strong> (full control, big up-front cost, slow scaling), <strong>cloud-native</strong> (elastic, managed, pay as you go), <strong>hybrid</strong> (sensitive data in-house, analytics in the cloud) or <strong>multi-cloud</strong> (avoid lock-in, best service each).</li>
+<li><strong>AWS, Azure and GCP</strong> offer the same lifecycle under different names (Kinesis / Event Hubs / Pub/Sub, S3 / ADLS / GCS, Redshift / Synapse / BigQuery, QuickSight / Power BI / Looker). Glue, Databricks and Dataproc all run Spark.</li>
+<li>Case study: a logistics company on AWS, in five layers (apps, core systems, integration and events, data and analytics, security and cost).</li>
+</ul>
+<p>Go deeper: <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">The Modern Data Stack</a>, <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Distributed and Decoupled Architectures</a>, <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">On-Premises, Cloud-Native and Hybrid</a>, <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Cloud Data Ecosystems</a>, <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Logistics Use Case on AWS</a></p>
+<hr />
+<h3 id="11-spark-internals-lazy-plans-and-dataframes">11. Spark internals: lazy plans and DataFrames<a class="headerlink" href="#11-spark-internals-lazy-plans-and-dataframes" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    T["Transformations&lt;br/&gt;lazy: filter, select, groupBy"] --&gt; A["Action&lt;br/&gt;show, count, write"] --&gt; R["Spark runs the whole plan"]</code></pre>
+<ul>
+<li>Spark is a <strong>processing engine, not storage</strong>: it reads from S3, HDFS, databases or Kafka, works in memory (spilling to disk if needed), and writes results back out. <strong>Cache</strong> reused data so it isn't recomputed.</li>
+<li><strong>RDD</strong> = low-level, immutable, fault-tolerant distributed data (rebuilt from its lineage). <strong>DataFrame</strong> = the same with named columns and a schema, optimised by Catalyst, and the normal choice for ETL and analytics.</li>
+<li>★ <strong>Transformations are lazy</strong> (they only build the plan); an <strong>action</strong> triggers execution. DataFrames are <strong>immutable</strong>: every transformation returns a new one, so assign it to keep the change.</li>
+<li>Hands-on flow in the live class: create or read a DataFrame, inspect the schema, filter, add columns, group and aggregate, then write <strong>Parquet</strong>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Data Storage in Spark</a>, <a href="../../week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">RDDs, DataFrames, Transformations and Actions</a></p>
+<hr />
+<h3 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RDBMS</td>
+<td>Database of related tables, queried with SQL</td>
+</tr>
+<tr>
+<td>OLTP / OLAP</td>
+<td>Running transactions / analysing history</td>
+</tr>
+<tr>
+<td>Data warehouse</td>
+<td>Organised store of historic structured data</td>
+</tr>
+<tr>
+<td>BI</td>
+<td>Dashboards and reports on top of a warehouse</td>
+</tr>
+<tr>
+<td>Data lake</td>
+<td>Store-everything-as-is repository</td>
+</tr>
+<tr>
+<td>Data swamp</td>
+<td>A lake that became unreliable and unusable</td>
+</tr>
+<tr>
+<td>Lakehouse</td>
+<td>Lake storage with warehouse-style reliability</td>
+</tr>
+<tr>
+<td>Schema-on-read</td>
+<td>Apply structure only when you read the data</td>
+</tr>
+<tr>
+<td>Columnar database</td>
+<td>Stores each column separately, for fast analytics</td>
+</tr>
+<tr>
+<td>ACID</td>
+<td>Strict transaction guarantees</td>
+</tr>
+<tr>
+<td>BASE</td>
+<td>Relaxed guarantees for speed and scale</td>
+</tr>
+<tr>
+<td>CAP</td>
+<td>The trade-off for distributed systems</td>
+</tr>
+<tr>
+<td>MPP</td>
+<td>Many nodes working on parts of a query in parallel</td>
+</tr>
+<tr>
+<td>Shared-nothing</td>
+<td>Each node uses only its own CPU, memory and storage</td>
+</tr>
+<tr>
+<td>Compute / storage separation</td>
+<td>Scale processing and storage independently</td>
+</tr>
+<tr>
+<td>ELT</td>
+<td>Load raw data first, transform inside the warehouse</td>
+</tr>
+<tr>
+<td>Medallion (Bronze / Silver / Gold)</td>
+<td>Raw, cleaned, business-ready layers</td>
+</tr>
+<tr>
+<td>Object storage</td>
+<td>Files stored as objects with data, metadata and a key (S3)</td>
+</tr>
+<tr>
+<td>Parquet</td>
+<td>Columnar, compressed file format with schema</td>
+</tr>
+<tr>
+<td>Row group</td>
+<td>A horizontal slice of a Parquet file</td>
+</tr>
+<tr>
+<td>Partitioning</td>
+<td>Organising data so a query scans only a subset</td>
+</tr>
+<tr>
+<td>Spark</td>
+<td>Distributed, in-memory data-processing engine</td>
+</tr>
+<tr>
+<td>MinIO / DuckDB</td>
+<td>Free S3-like store / free analytical engine for practice</td>
+</tr>
+<tr>
+<td>Predicate / projection pushdown</td>
+<td>Skip row groups by filter / read only needed columns</td>
+</tr>
+<tr>
+<td>Data stack</td>
+<td>Ingest, store, process, analyse, orchestrate, govern</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Scheduling and monitoring workflows (Airflow)</td>
+</tr>
+<tr>
+<td>PII masking</td>
+<td>Hiding personal data from users who shouldn't see it</td>
+</tr>
+<tr>
+<td>Monolith / microservices</td>
+<td>One tightly coupled app / many small independent services</td>
+</tr>
+<tr>
+<td>Hybrid / multi-cloud</td>
+<td>On-prem plus cloud / more than one cloud provider</td>
+</tr>
+<tr>
+<td>RDD / DataFrame</td>
+<td>Low-level distributed data / the same with columns and schema</td>
+</tr>
+<tr>
+<td>Lazy evaluation</td>
+<td>Spark builds a plan and runs it only when an action is called</td>
+</tr>
+<tr>
+<td>Transformation / action</td>
+<td>A lazy step / the call that triggers execution</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/" class="btn btn-neutral float-right" title="Lesson 1: The Evolution of Data Storage">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

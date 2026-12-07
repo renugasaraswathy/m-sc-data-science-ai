@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The Simple Story - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Simple Story";
+        var mkdocs_page_input_path = "machine-learning/notes/simple-story.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Notes</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">The Simple Story</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-whole-course-in-one-loop">The whole course in one loop</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1-what-machine-learning-is">1. What machine learning is</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-fix-the-data-first">2. Fix the data first</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-classification-pick-the-category">3. Classification: pick the category</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-decision-trees-ask-questions-until-the-answer-is-clear">4. Decision trees: ask questions until the answer is clear</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-rule-based-classification-a-list-of-if-then-rules">5. Rule-based classification: a list of IF-THEN rules</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-k-nearest-neighbours-ask-the-neighbours">6. k-Nearest Neighbours: ask the neighbours</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-ensembles-ask-many-models-not-one">7. Ensembles: ask many models, not one</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#glossary">Glossary</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Machine learning</li>
+          <li class="breadcrumb-item">Notes</li>
+      <li class="breadcrumb-item active">The Simple Story</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Machine Learning</a> → Notes → The Simple Story</p>
+<hr />
+<h1 id="the-simple-story">The Simple Story<a class="headerlink" href="#the-simple-story" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="the-whole-course-in-one-loop">The whole course in one loop<a class="headerlink" href="#the-whole-course-in-one-loop" title="Permanent link">&para;</a></h3>
+<p>Machine learning is <strong>learning from past examples to handle new ones</strong>, and checking honestly that it works on data it has never seen.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Get good data"] --&gt; B["Learn from examples"]
+    B --&gt; C["Test on unseen data"]
+    C --&gt; D["Fix what is wrong"]
+    D --&gt; B</code></pre>
+<ul>
+<li>The running example: <strong>a bank deciding whether a customer will leave, default, or buy a product</strong>.</li>
+</ul>
+<hr />
+<h3 id="1-what-machine-learning-is">1. What machine learning is<a class="headerlink" href="#1-what-machine-learning-is" title="Permanent link">&para;</a></h3>
+<p>Instead of writing the rules by hand, you show the machine many examples and let it find the rules.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Machine learning"] --&gt; B["Supervised&lt;br/&gt;examples come with answers"]
+    A --&gt; C["Unsupervised&lt;br/&gt;no answers, find groups / patterns"]
+    A --&gt; D["Reinforcement&lt;br/&gt;learn from rewards and penalties"]
+    B --&gt; B1["Classification: pick a category"]
+    B --&gt; B2["Regression: predict a number"]
+    C --&gt; C1["Clustering"]
+    C --&gt; C2["Association rules"]</code></pre>
+<ul>
+<li><strong>Supervised</strong>: every training example has a <strong>label</strong> (the answer key). <em>Will this customer churn? yes/no</em> is classification. <em>What will this house cost?</em> is regression.</li>
+<li><strong>Unsupervised</strong>: no labels. You group customers by behaviour, or find items bought together.</li>
+<li>The <strong>ML lifecycle</strong>: define the problem → collect data → clean it → create features → train several models → evaluate → deploy → monitor and retrain.</li>
+<li>Data is split into <strong>train</strong> (learn), <strong>validation</strong> (tune) and <strong>test</strong> (final honest check).</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Week 1, Machine Learning Paradigms and Workflow</a></p>
+<hr />
+<h3 id="2-fix-the-data-first">2. Fix the data first<a class="headerlink" href="#2-fix-the-data-first" title="Permanent link">&para;</a></h3>
+<p>A model is only as good as its data: <strong>garbage in, garbage out</strong>. This is about 80% of the real work.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Raw, messy data"] --&gt; B["Clean"]
+    B --&gt; C["Integrate"]
+    C --&gt; D["Transform"]
+    D --&gt; E["Reduce"]
+    E --&gt; F["Model-ready data"]</code></pre>
+<ul>
+<li><strong>Clean</strong>: fill missing values <em>with a strategy</em> (group-by-and-impute, not blind averages; dropping rows is the last resort), remove duplicates, fix inconsistent entries (<code>M</code>, <code>m</code>, <code>Male</code>), handle outliers.</li>
+<li><strong>Outliers</strong>: cap the impossible ones (a heart rate of 20,000), transform the genuine ones (a CEO's salary).</li>
+<li><strong>Integrate</strong>: join data from several sources. The join keys must be reliable.</li>
+<li><strong>Transform</strong>: put features on a similar scale (min-max, z-score), and encode categories as numbers.</li>
+<li><strong>Reduce</strong>: drop useless or highly overlapping features; create better ones (<strong>feature engineering</strong>).</li>
+<li>There is no fixed order, but data must be clean before it reaches a model.</li>
+</ul>
+<p>Go deeper: <a href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Week 2, Data Fundamentals and Preprocessing</a></p>
+<hr />
+<h3 id="3-classification-pick-the-category">3. Classification: pick the category<a class="headerlink" href="#3-classification-pick-the-category" title="Permanent link">&para;</a></h3>
+<p>Learn a function <code>F</code> so that <code>F(X)</code> predicts the label <code>Y</code> for new data.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Labelled data (X, Y)"] --&gt; B["Split into train and test"]
+    B --&gt; C["Train on train set"]
+    C --&gt; D["Predict on test set"]
+    D --&gt; E["Compare with true labels"]
+    E --&gt; F["Good enough? Deploy"]</code></pre>
+<ul>
+<li>Test data must <strong>never</strong> be used for training. That would be cheating.</li>
+<li>The <strong>confusion matrix</strong> counts four outcomes: <strong>TP, TN, FP, FN</strong>. Every metric comes from these.</li>
+<li>Which metric to use depends on the cost of each mistake:<ul>
+<li><strong>Accuracy</strong>: how often it is right overall. Misleading when one class is rare.</li>
+<li><strong>Precision</strong>: of those I flagged, how many were right?</li>
+<li><strong>Recall</strong>: of the real ones, how many did I catch?</li>
+<li><strong>F1</strong>: balance of precision and recall. <strong>ROC AUC</strong>: separation across all thresholds.</li>
+</ul>
+</li>
+<li><strong>Underfitting</strong>: too simple, bad everywhere. <strong>Overfitting</strong>: memorised the training data, bad on new data. The goal is <strong>generalisation</strong>.</li>
+<li><strong>Logistic regression</strong> is called "regression" but outputs a <strong>probability</strong>, then a class using a threshold (e.g. 0.5).</li>
+<li>Don't pick the algorithm by eye. <strong>Fit several, compare the metrics, keep the best.</strong></li>
+<li>Practical fixes: <strong>stratified split</strong>, <strong>k-fold cross-validation</strong>, class weights or resampling for <strong>imbalanced</strong> data, <strong>regularisation</strong> (L1/L2) against overfitting, and <strong>retraining</strong> as data drifts.</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Week 3, Classification Fundamentals and Model Evaluation</a></p>
+<hr />
+<h3 id="4-decision-trees-ask-questions-until-the-answer-is-clear">4. Decision trees: ask questions until the answer is clear<a class="headerlink" href="#4-decision-trees-ask-questions-until-the-answer-is-clear" title="Permanent link">&para;</a></h3>
+<p>A decision tree is a <strong>flowchart learned from data</strong>: it asks one question at a time (<em>is the customer salaried? is income above 10 lakh?</em>) until it reaches an answer.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Training data"] --&gt; B["Pick the best question (attribute)"]
+    B --&gt; C["Split the data"]
+    C --&gt; D{"Pure enough,&lt;br/&gt;or time to stop?"}
+    D --&gt;|"no"| B
+    D --&gt;|"yes"| E["Leaf = predicted class"]</code></pre>
+<ul>
+<li><strong>Parts</strong>: root (first question), internal nodes (other questions), branches (answers), leaves (class labels).</li>
+<li><strong>Building</strong> the tree is <em>induction</em>; <strong>using</strong> it to predict is <em>deduction</em>. Prediction is just one walk from root to leaf.</li>
+<li>It is a <strong>white box</strong>: the path explains the decision, and it needs little preprocessing.</li>
+<li><strong>Greedy</strong>: each step picks the best split <em>right now</em> and never goes back, so the tree is not guaranteed to be the best possible.</li>
+<li><strong>How to split</strong> depends on the attribute type: nominal and ordinal (multi-way or binary, but keep the order for ordinal), continuous (bins or a threshold like income &gt; 80K).</li>
+<li><strong>Which question first?</strong> The one that makes the child nodes <strong>purest</strong>. Impurity is measured by <strong>entropy</strong>, <strong>Gini</strong> or misclassification error (0 = pure). The tree picks the highest <strong>information gain</strong> or the lowest <strong>Gini split</strong>.</li>
+<li><strong>When to stop</strong>: the node is pure, no split helps, or we stop early on purpose (<strong>pre-pruning</strong>: minimum samples, maximum depth, minimum improvement).</li>
+<li>A tree grown too deep <strong>overfits</strong> (memorises noise, high variance); one too shallow <strong>underfits</strong> (high bias). Aim for the sweet spot.</li>
+<li>Strengths: cheap to build, very fast to predict, easy to explain, accuracy comparable to other classifiers.</li>
+</ul>
+<p>Go deeper: <a href="../../week-04-decision-trees/lesson-01-decision-trees/">Week 4, Decision Trees</a></p>
+<hr />
+<h3 id="5-rule-based-classification-a-list-of-if-then-rules">5. Rule-based classification: a list of IF-THEN rules<a class="headerlink" href="#5-rule-based-classification-a-list-of-if-then-rules" title="Permanent link">&para;</a></h3>
+<p>Instead of a tree, the model is a <strong>set of rules</strong> such as <code>IF age = youth AND student = yes THEN buys = yes</code>.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Get rules"] --&gt; B["Indirect: build a tree,&lt;br/&gt;one rule per leaf"]
+    A --&gt; C["Direct: sequential covering&lt;br/&gt;learn a rule, remove what it covers, repeat"]
+    B --&gt; D["Simplify, order, add default rule"]
+    C --&gt; D</code></pre>
+<ul>
+<li>A rule has an <strong>antecedent</strong> (the <code>IF</code>, conditions joined by AND) and a <strong>consequent</strong> (the predicted class). When the <code>IF</code> is true, the rule <strong>fires</strong>.</li>
+<li>Judge a rule with <strong>coverage</strong> (how often it fires) and <strong>accuracy</strong> (how often it is right when it fires).</li>
+<li>Rules from a tree are <strong>mutually exclusive</strong> (one fires) and <strong>exhaustive</strong> (at least one fires). <strong>Simplifying</strong> them makes them faster but breaks both.</li>
+<li>Fix <strong>conflicts</strong> by ordering the rules (by size, quality, or the most important class first). Fix <strong>gaps</strong> with a <strong>default rule</strong> at the end.</li>
+<li>The <strong>direct method</strong> starts with a broad rule and adds conditions until it is accurate, removes the covered records, then repeats (CN2, RIPPER).</li>
+<li>Strengths: easy to read and explain, fast, accuracy comparable to other classifiers.</li>
+</ul>
+<p>Go deeper: <a href="../../week-05-rule-based-classification/lesson-01-rule-based-classification/">Week 5, Rule-Based Classification</a></p>
+<hr />
+<h3 id="6-k-nearest-neighbours-ask-the-neighbours">6. k-Nearest Neighbours: ask the neighbours<a class="headerlink" href="#6-k-nearest-neighbours-ask-the-neighbours" title="Permanent link">&para;</a></h3>
+<p>Trees and rules are <strong>eager</strong>: they build a model first. kNN is <strong>lazy</strong>: it builds nothing, keeps the data, and decides only when a new record arrives.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["New record"] --&gt; B["Measure distance&lt;br/&gt;to every stored record"]
+    B --&gt; C["Take the k closest"]
+    C --&gt; D["Majority vote → class"]</code></pre>
+<ul>
+<li><strong>Idea</strong>: records that are close to each other probably share a class (<em>birds of a feather flock together</em>).</li>
+<li><strong>Distance</strong>: Euclidean for numbers, Hamming (count of differing attributes) for categories.</li>
+<li><strong>Scale first</strong>: otherwise the feature with the biggest numbers decides everything (min-max or z-score).</li>
+<li><strong>Choosing k</strong>: k = 1 overfits (noisy, jagged boundary), k = all always predicts the majority class. Pick k by trial with cross-validation. Distance-weighted votes help break ties.</li>
+<li><strong>Weak spots</strong>: slow at prediction time, struggles with many features (curse of dimensionality), hard to explain. Reduce features first.</li>
+<li><strong>Strengths</strong>: simple, no training, very flexible non-linear boundaries.</li>
+</ul>
+<p>Go deeper: <a href="../../week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Week 6, k-Nearest Neighbours</a></p>
+<hr />
+<h3 id="7-ensembles-ask-many-models-not-one">7. Ensembles: ask many models, not one<a class="headerlink" href="#7-ensembles-ask-many-models-not-one" title="Permanent link">&para;</a></h3>
+<p>One model can be wrong in its own way. An <strong>ensemble</strong> trains <strong>many models</strong> and <strong>combines</strong> their answers (<em>ask several doctors</em>).</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Many models, combined"] --&gt; B["Bagging&lt;br/&gt;parallel, equal votes&lt;br/&gt;cuts overfitting (variance)"]
+    A --&gt; C["Boosting&lt;br/&gt;a chain, weighted votes&lt;br/&gt;cuts underfitting (bias)"]
+    B --&gt; B1["Random forest"]
+    C --&gt; C1["AdaBoost"]</code></pre>
+<ul>
+<li>Every ensemble answers three questions: <strong>which algorithm</strong>, <strong>what architecture</strong> (parallel or sequential), <strong>how to combine</strong> (vote, average, weighted).</li>
+<li><strong>Bagging</strong>: give each tree a random <strong>bootstrap</strong> sample (with replacement), train them independently, take a <strong>majority vote</strong>. No tree sees all the data, so none memorises it.</li>
+<li><strong>Random forest</strong> = bagging + a <strong>random subset of features</strong>, so the trees stop copying each other. Strong and robust, but memory-heavy and hard to interpret.</li>
+<li><strong>Boosting</strong>: start with <strong>weak</strong> models (decision stumps, depth 1). Each new model focuses on the samples the last one got wrong, and better models get a bigger say. <strong>AdaBoost</strong> is the basic version.</li>
+</ul>
+<p>Go deeper: <a href="../../week-07-ensemble-learning/lesson-01-ensemble-learning/">Week 7, Ensemble Learning</a></p>
+<hr />
+<h3 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature / attribute</td>
+<td>One column of input data</td>
+</tr>
+<tr>
+<td>Label / target</td>
+<td>The answer the model should predict</td>
+</tr>
+<tr>
+<td>Supervised</td>
+<td>Learning from examples that have answers</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Predicting a category</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Predicting a number</td>
+</tr>
+<tr>
+<td>Imputation</td>
+<td>Filling in missing values</td>
+</tr>
+<tr>
+<td>Outlier</td>
+<td>A value far from the rest</td>
+</tr>
+<tr>
+<td>Feature engineering</td>
+<td>Creating new, more useful features</td>
+</tr>
+<tr>
+<td>Train / validation / test</td>
+<td>Learn / tune / final check</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>Table of TP, TN, FP, FN</td>
+</tr>
+<tr>
+<td>Precision / recall</td>
+<td>How right my flags are / how many real ones I caught</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Memorised the training data, fails on new data</td>
+</tr>
+<tr>
+<td>Generalisation</td>
+<td>Working well on unseen data</td>
+</tr>
+<tr>
+<td>Cross-validation</td>
+<td>Rotating which slice of the data is used to validate</td>
+</tr>
+<tr>
+<td>Regularisation</td>
+<td>Penalising large coefficients to stop overfitting</td>
+</tr>
+<tr>
+<td>Decision tree</td>
+<td>A flowchart of questions learned from data</td>
+</tr>
+<tr>
+<td>Root / internal / leaf node</td>
+<td>First question / other questions / final answer (class label)</td>
+</tr>
+<tr>
+<td>Induction / deduction</td>
+<td>Building the tree / using it to predict</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>Pick the best option right now, never go back</td>
+</tr>
+<tr>
+<td>Pure node</td>
+<td>A node containing only one class</td>
+</tr>
+<tr>
+<td>Entropy / Gini</td>
+<td>Numbers measuring how mixed a node is (0 = pure)</td>
+</tr>
+<tr>
+<td>Information gain</td>
+<td>Drop in entropy from a split; higher is better</td>
+</tr>
+<tr>
+<td>Pre-pruning</td>
+<td>Stopping the tree early (depth, minimum samples, minimum gain)</td>
+</tr>
+<tr>
+<td>Rule antecedent / consequent</td>
+<td>The IF part / the THEN part (class) of a rule</td>
+</tr>
+<tr>
+<td>Coverage / rule accuracy</td>
+<td>How often a rule fires / how often it is right when it does</td>
+</tr>
+<tr>
+<td>Default rule</td>
+<td>Last-resort rule that fires when nothing else does</td>
+</tr>
+<tr>
+<td>Sequential covering</td>
+<td>Learn one rule, remove the records it covers, repeat</td>
+</tr>
+<tr>
+<td>Eager / lazy learning</td>
+<td>Build a model first / just store data and compute at prediction time</td>
+</tr>
+<tr>
+<td>kNN</td>
+<td>Predict by voting among the k closest stored records</td>
+</tr>
+<tr>
+<td>Euclidean / Hamming distance</td>
+<td>Straight-line distance for numbers / count of differing attributes</td>
+</tr>
+<tr>
+<td>Voronoi cell</td>
+<td>The area closest to one training point</td>
+</tr>
+<tr>
+<td>Curse of dimensionality</td>
+<td>kNN getting slow and less meaningful as features multiply</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td>Many models combined into one prediction</td>
+</tr>
+<tr>
+<td>Bagging / bootstrap</td>
+<td>Train on random samples drawn with replacement, then aggregate</td>
+</tr>
+<tr>
+<td>Random forest</td>
+<td>Bagged trees that also use random feature subsets</td>
+</tr>
+<tr>
+<td>Boosting / AdaBoost</td>
+<td>A chain of weak models, each fixing the last one's mistakes</td>
+</tr>
+<tr>
+<td>Decision stump</td>
+<td>A decision tree of depth 1 (a weak learner)</td>
+</tr>
+<tr>
+<td>Bias / variance</td>
+<td>Error from a model too simple / too sensitive to the data</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/" class="btn btn-neutral float-right" title="Lesson 1: Machine Learning Paradigms and Workflow">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

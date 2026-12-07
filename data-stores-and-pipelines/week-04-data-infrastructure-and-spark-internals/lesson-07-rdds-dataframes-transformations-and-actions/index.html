@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Lesson 7: RDDs, DataFrames, Transformations and Actions - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lesson 7: RDDs, DataFrames, Transformations and Actions";
+        var mkdocs_page_input_path = "data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Week 04 data infrastructure and spark internals</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1-rdd-and-dataframe">1. RDD and DataFrame</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-transformations-and-actions">2. Transformations and Actions</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-demo-rdd-and-dataframe-operations">3. Demo: RDD and DataFrame operations</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-pyspark-hands-on-live-class">4. PySpark hands-on (live class)</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data stores and pipelines</li>
+          <li class="breadcrumb-item">Week 04 data infrastructure and spark internals</li>
+      <li class="breadcrumb-item active">Lesson 7: RDDs, DataFrames, Transformations and Actions</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../../">Data Stores &amp; Pipelines</a> → <span class="week-crumb">Week 4: Data Infrastructure and Spark Internals</span> → Lesson 7: RDDs, DataFrames, Transformations and Actions</p>
+<hr />
+<h1 id="rdds-dataframes-transformations-and-actions">RDDs, DataFrames, Transformations and Actions<a class="headerlink" href="#rdds-dataframes-transformations-and-actions" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="1-rdd-and-dataframe">1. RDD and DataFrame<a class="headerlink" href="#1-rdd-and-dataframe" title="Permanent link">&para;</a></h3>
+<h4 id="rdd-resilient-distributed-dataset">RDD (Resilient Distributed Dataset)<a class="headerlink" href="#rdd-resilient-distributed-dataset" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Lowest-level Spark abstraction: data <strong>distributed across nodes</strong></li>
+<li><strong>Immutable</strong> (can't be changed once created); <strong>fault tolerant</strong> through <strong>lineage</strong> (RDD 4 was made from RDD 3, made from RDD 2; if RDD 3 is lost, recompute it from RDD 2, not from the start); <strong>lazily evaluated</strong></li>
+<li>Think of RDDs as raw ingredients: flexible but you do a lot yourself</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">rdd</span>  <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">sparkContext</span><span class="o">.</span><span class="n">parallelize</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>   <span class="c1"># distribute a local list</span>
+<span class="n">rdd2</span> <span class="o">=</span> <span class="n">rdd</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span> <span class="o">*</span> <span class="mi">2</span><span class="p">)</span>                          <span class="c1"># transformation</span>
+<span class="n">rdd2</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>                                           <span class="c1"># action → [2, 4, 6, 8, 10]</span>
+</code></pre></div>
+<h4 id="dataframe">DataFrame<a class="headerlink" href="#dataframe" title="Permanent link">&para;</a></h4>
+<ul>
+<li>A distributed collection organised into <strong>named columns</strong>, like a SQL table, built on RDDs but with <strong>schema</strong></li>
+<li>Optimised by Spark's <strong>Catalyst</strong> query optimiser; works with SQL; easier and more readable. Like a ready-to-cook meal kit.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">df</span> <span class="o">=</span> <span class="n">spark</span><span class="o">.</span><span class="n">read</span><span class="o">.</span><span class="n">csv</span><span class="p">(</span><span class="s2">"file.csv"</span><span class="p">,</span> <span class="n">header</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">inferSchema</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"name"</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">age</span> <span class="o">&gt;</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>RDD</th>
+<th>DataFrame</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structure</td>
+<td>Raw data, no schema</td>
+<td>Columns with schema</td>
+</tr>
+<tr>
+<td>Optimisation</td>
+<td>Manual</td>
+<td>Catalyst optimiser</td>
+</tr>
+<tr>
+<td>Use when</td>
+<td>Very low-level control, custom complex logic</td>
+<td>Most ETL and analytics (the usual choice)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="2-transformations-and-actions">2. Transformations and Actions<a class="headerlink" href="#2-transformations-and-actions" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    T1["Transformation 1"] --&gt; T2["Transformation 2"] --&gt; T3["Transformation 3"] --&gt; A["ACTION&lt;br/&gt;triggers the whole plan"]
+    A --&gt; R["Result to driver&lt;br/&gt;or written to storage"]</code></pre>
+<ul>
+<li>★ <strong>Transformations are lazy</strong>: they only build a plan (the recipe) and return a new RDD / DataFrame. <strong>Nothing runs until an action</strong> is called (<strong>lazy evaluation</strong>). Then Spark executes all earlier steps and the action.</li>
+<li><strong>Actions</strong> trigger execution and return results to the driver or write to storage (actually cooking and serving).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Transformations (lazy)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map</code></td>
+<td>Apply a function to every element</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td>Keep elements matching a condition (like SQL WHERE)</td>
+</tr>
+<tr>
+<td><code>flatMap</code></td>
+<td>Apply a function and flatten the results into one list</td>
+</tr>
+<tr>
+<td><code>groupByKey</code></td>
+<td>Group values by key (no aggregation)</td>
+</tr>
+<tr>
+<td><code>reduceByKey</code></td>
+<td>Group and aggregate values by key</td>
+</tr>
+<tr>
+<td><code>join</code></td>
+<td>Join two RDDs or DataFrames</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td>Choose columns</td>
+</tr>
+<tr>
+<td><code>withColumn</code></td>
+<td>Add or change a column</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Actions (run the plan)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>collect</code></td>
+<td>Return all data to the driver (careful with large data)</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>Number of elements</td>
+</tr>
+<tr>
+<td><code>take(n)</code>, <code>first</code></td>
+<td>First n / first element</td>
+</tr>
+<tr>
+<td><code>show</code></td>
+<td>Display DataFrame rows (20 by default)</td>
+</tr>
+<tr>
+<td><code>saveAsTextFile</code>, <code>write</code></td>
+<td>Save to storage (e.g. <code>df.write.parquet(path)</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Added note: the demo called <code>parallelize</code> and <code>createDataFrame</code> "actions". They only create the RDD / DataFrame; the real actions in the demo are <code>collect</code>, <code>count</code> and <code>show</code>.</li>
+</ul>
+<hr />
+<h3 id="3-demo-rdd-and-dataframe-operations">3. Demo: RDD and DataFrame operations<a class="headerlink" href="#3-demo-rdd-and-dataframe-operations" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Start with a <strong>SparkSession / SparkContext</strong> (the entry point; local mode in the demo)</li>
+</ul>
+<p><strong>Even numbers, doubled</strong>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["[1..6]&lt;br/&gt;parallelize"] --&gt; B["filter x % 2 == 0&lt;br/&gt;[2, 4, 6]"] --&gt; C["map: square x&lt;br/&gt;[4, 16, 36]"] --&gt; D["collect / count"]</code></pre>
+- Added note: the narration says "x multiplied by 2" for the second step, but the printed result (4, 16, 36) is the <strong>square</strong> of each even number (x * x). <code>count</code> on that RDD returns 3.</p>
+<p><strong>Word count with RDDs</strong>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["lines"] --&gt; B["flatMap: split by space&lt;br/&gt;one RDD of words"] --&gt; C["map: (word, 1)"] --&gt; D["reduceByKey: a + b&lt;br/&gt;(PySpark, 2), (is, 2) ..."]</code></pre>
+- <code>map</code> returns one output per input (an array of arrays for <code>split</code>); <code>flatMap</code> <strong>flattens</strong> into a single list of words.</p>
+<p><strong>DataFrame operations</strong>: <code>createDataFrame(data, schema)</code>, <code>printSchema()</code>, <code>select</code>, <code>filter(col("age") &gt; 28)</code>, <code>withColumn("upper_name", upper("name"))</code>, <code>groupBy("dept").agg(avg("revenue"))</code>, <code>orderBy(desc(...))</code>, <code>dropDuplicates()</code>, <code>join(other, "department", "inner")</code> (also left, right, full).</p>
+<p><strong>Word count with a DataFrame</strong>: <code>toDF</code>, then <code>select(explode(split(...)))</code> turns an array into rows, then <code>groupBy("word").count()</code>.</p>
+<hr />
+<h3 id="4-pyspark-hands-on-live-class">4. PySpark hands-on (live class)<a class="headerlink" href="#4-pyspark-hands-on-live-class" title="Permanent link">&para;</a></h3>
+<h4 id="setup">Setup<a class="headerlink" href="#setup" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Practice on <strong>Lumen Labs</strong> (Big Data Lab): a browser virtual desktop with PySpark, Kafka, Jupyter and VS Code ready (login with your BITS email; about 21 lab hours were allotted). Files persist between sessions. Start the PySpark shell, <code>spark.version</code> shows the version, <code>quit()</code> closes the session.</li>
+<li>To get <code>bookings.csv</code> into the lab: email it to yourself and download, or paste the (small) text into a new file in VS Code / nano and save on the desktop.</li>
+<li>Why Spark now? DuckDB is great on one machine; once data grows and spans a <strong>cluster of nodes</strong>, a <strong>distributed</strong> engine (Spark) is the fit. Tools serve different purposes: PostgreSQL for OLTP, DuckDB for local analytics, Spark for distributed processing.</li>
+</ul>
+<h4 id="the-walkthrough">The walkthrough<a class="headerlink" href="#the-walkthrough" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Code idea</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create a DataFrame from a list</td>
+<td><code>spark.createDataFrame(data, ["id","name","fare"])</code>, <code>df.show()</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Inspect</td>
+<td><code>df.printSchema()</code>, <code>df.columns</code>, <code>df.describe().show()</code></td>
+<td><code>columns</code> is a property (no parentheses); <code>printSchema()</code> is a method. <code>describe</code> gives count, mean, stddev, min, max for numbers.</td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>df.select("rider_name")</code></td>
+<td>like SQL SELECT</td>
+</tr>
+<tr>
+<td>Filter</td>
+<td><code>df.filter(col("fare") &gt; 300)</code></td>
+<td>like WHERE; import <code>col</code> from <code>pyspark.sql.functions</code></td>
+</tr>
+<tr>
+<td>New column</td>
+<td><code>df.withColumn("platform_commission", col("fare") * 0.10)</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Rename</td>
+<td><code>df.withColumnRenamed("old", "new")</code></td>
+<td>capital R</td>
+</tr>
+<tr>
+<td>Read CSV</td>
+<td><code>spark.read.csv(path, header=True, inferSchema=True)</code></td>
+<td><code>header=True</code> uses the first row as column names; <code>inferSchema=True</code> guesses types (e.g. booking_id long, name string) instead of reading everything as string</td>
+</tr>
+<tr>
+<td>Aggregate</td>
+<td><code>bookings.agg(sum("fare").alias("total_fare"))</code></td>
+<td><code>alias</code> renames the result column</td>
+</tr>
+<tr>
+<td>Filter into a new DataFrame</td>
+<td><code>completed = bookings.filter(col("status") == "completed")</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Group by</td>
+<td><code>completed.groupBy("driver_id").agg(sum("fare").alias("revenue"))</code></td>
+<td>revenue per driver</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td><code>.orderBy(desc("revenue"))</code></td>
+<td><code>desc</code> gives high to low</td>
+</tr>
+<tr>
+<td>Write Parquet</td>
+<td><code>bookings.write.parquet("/home/cloud/Desktop/bookings.parquet")</code></td>
+<td>PostgreSQL can't write Parquet (so CSV was used earlier); Spark can</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>★ <strong>DataFrames are immutable</strong>: <code>df.withColumn(...)</code> or <code>df.withColumnRenamed(...)</code> do <strong>not</strong> change <code>df</code>; they return a new DataFrame. To keep the change, assign it: <code>df = df.withColumn(...)</code>. This is why the commission column vanished after the next <code>show()</code>.</li>
+<li><code>col("fare")</code> is needed when you build a column expression (<code>col("fare") * 0.10</code>, comparisons). Aggregate functions such as <code>sum("fare")</code> accept a column name string directly.</li>
+<li>The Parquet output is not human-readable but DuckDB can query it directly.</li>
+<li>Next live session: Spark internals and architecture, and how data is stored inside Spark.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../lesson-06-data-storage-in-spark/" class="btn btn-neutral float-left" title="Lesson 6: Data Storage in Spark"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../../machine-learning/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../lesson-06-data-storage-in-spark/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../../machine-learning/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

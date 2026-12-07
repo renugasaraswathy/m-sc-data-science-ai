@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Lesson 1: Classification Fundamentals and Model Evaluation - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lesson 1: Classification Fundamentals and Model Evaluation";
+        var mkdocs_page_input_path = "machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Week 03 introduction to classification</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1-foundations-of-machine-learning-and-supervised-learning">1. Foundations of Machine Learning and Supervised Learning</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-core-principles-of-classification">2. Core Principles of Classification</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-evaluating-model-performance">3. Evaluating Model Performance</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-underfitting-overfitting-and-generalisation">4. Underfitting, Overfitting, and Generalisation</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-logistic-regression-model-selection-and-building-reliable-models">5. Logistic Regression, Model Selection, and Building Reliable Models</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Machine learning</li>
+          <li class="breadcrumb-item">Week 03 introduction to classification</li>
+      <li class="breadcrumb-item active">Lesson 1: Classification Fundamentals and Model Evaluation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Machine Learning</a> → <span class="week-crumb">Week 3: Introduction to Classification</span> → Lesson 1: Classification Fundamentals and Model Evaluation</p>
+<hr />
+<h1 id="classification-fundamentals-and-model-evaluation">Classification Fundamentals and Model Evaluation<a class="headerlink" href="#classification-fundamentals-and-model-evaluation" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="1-foundations-of-machine-learning-and-supervised-learning">1. Foundations of Machine Learning and Supervised Learning<a class="headerlink" href="#1-foundations-of-machine-learning-and-supervised-learning" title="Permanent link">&para;</a></h3>
+<h4 id="what-machine-learning-is">What machine learning is<a class="headerlink" href="#what-machine-learning-is" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Traditional approach: a human spells out the rules ("four legs, pointy ears, whiskers,
+  meows → cat").</li>
+<li>Machine learning: show the model thousands of labelled examples and let it <strong>find the
+  rules/patterns itself</strong>, without being explicitly programmed with them.</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Problem statement&lt;br/&gt;(cat or dog?)"] --&gt; B["Collect data"]
+    B --&gt; C["Data preprocessing"]
+    C --&gt; D["Choose algorithm&lt;br/&gt;(decision tree, random forest,&lt;br/&gt;Naive Bayes, SVM, rule-based)"]
+    D --&gt; E["Train the model"]
+    E --&gt; F["Evaluate on new data"]
+    F --&gt; G["Deploy"]</code></pre>
+<h4 id="three-types-of-machine-learning">Three types of machine learning<a class="headerlink" href="#three-types-of-machine-learning" title="Permanent link">&para;</a></h4>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Machine learning"] --&gt; B["Supervised&lt;br/&gt;learn with a teacher (labels) → prediction"]
+    A --&gt; C["Unsupervised&lt;br/&gt;no labels → find patterns / structure"]
+    A --&gt; D["Reinforcement&lt;br/&gt;trial and error with rewards / penalties&lt;br/&gt;(not covered in this course)"]
+    B --&gt; B1["Classification&lt;br/&gt;discrete labels"]
+    B --&gt; B2["Regression&lt;br/&gt;continuous values"]
+    C --&gt; C1["Clustering"]
+    C --&gt; C2["Association rule mining"]</code></pre>
+<h4 id="supervised-vs-unsupervised-learning">Supervised vs unsupervised learning<a class="headerlink" href="#supervised-vs-unsupervised-learning" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Supervised</th>
+<th>Unsupervised</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data given</td>
+<td><code>X</code> <strong>and</strong> class labels <code>Y</code> (labelled)</td>
+<td>only <code>X</code> (unlabelled)</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>predict the label / outcome for new <code>X</code></td>
+<td>discover hidden patterns, structure, distribution</td>
+</tr>
+<tr>
+<td>Algorithms</td>
+<td>classification, regression</td>
+<td>clustering, association rule mining</td>
+</tr>
+<tr>
+<td>Analogy</td>
+<td>student learning with a teacher</td>
+<td>sorting a box of fruit by colour/size on your own</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>★ In supervised learning the <strong>label column <code>Y</code> is the "supervisor" / answer key</strong>. The
+  goal is to learn a function <code>F</code> so that <code>F(X) ≈ Y</code>, then use <code>F</code> on unseen data.</li>
+<li>Unsupervised example: from purchase data you notice customer 101 buys only groceries,
+  102 only tech, 103 baby items → grocery shopper / tech shopper / new parent. No
+  prediction, just a pattern.</li>
+</ul>
+<h4 id="classification-vs-regression">Classification vs regression<a class="headerlink" href="#classification-vs-regression" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Classification</th>
+<th>Regression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predicts</td>
+<td>a <strong>discrete</strong> class label (finite, predefined)</td>
+<td>a <strong>continuous</strong> numerical value</td>
+</tr>
+<tr>
+<td>Typical number of values of <code>Y</code></td>
+<td>small — usually 2 to 10</td>
+<td>infinite</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>spam / not spam, malware / benign, tumour malignant / benign, sentiment positive / negative / neutral, cat / dog / bird</td>
+<td>petrol price, gold price, stock price, salary from age, stopping distance from speed</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Binary classification</strong> — 2 classes. <strong>Multi-class</strong> — 3 or more.</li>
+<li>Classification = find a boundary (a line, plane, or curve) that separates the classes;
+  a new point is labelled by which side of the boundary it falls on.</li>
+</ul>
+<h4 id="practical-points-from-the-live-class">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Target variable decides the task:</strong> numeric target (house or car price) → regression;
+  categorical target → classification. A <em>discrete</em> numeric target such as 1–5 star
+  ratings is also classification.</li>
+<li>★ <strong>A model is just an equation.</strong> Linear/logistic regression is a small equation; a
+  neural network or LLM is the same idea with billions or trillions of learned weights.
+  So <strong>model quality = data quality + training quality</strong> — missing values, untreated
+  outliers and no scaling in → a poor model out.</li>
+<li><strong>Regression output is unbounded</strong> (<code>y = mx + c</code> can take any value if <code>x</code> can), whereas
+  classification works by predicting <strong>probabilities (0 to 1)</strong> and then assigning a class.</li>
+<li><strong>Common algorithms</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Regression</th>
+<th>Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear, polynomial, ridge / lasso regression, support vector regression</td>
+<td>Logistic regression, k-nearest neighbours, Naive Bayes, support vector machine</td>
+</tr>
+<tr>
+<td>Decision tree (also used for classification)</td>
+<td>Decision tree, random forest</td>
+</tr>
+<tr>
+<td>Neural networks</td>
+<td>Neural networks</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Applications:</strong> regression — house price, sales / demand forecasting, temperature,
+  predicting when a machine needs maintenance. Classification — spam detection, disease
+  prediction, customer churn, image classification.</li>
+<li><strong>Churn example:</strong> <em>churn</em> = a customer leaving one provider (telecom, bank) for another.
+  Target = stays / churns; predictors = age, monthly bill, tenure, support calls. Customer
+  ID is only an identifier, so it is not useful as a predictor. The model gives a
+  probability of churn; with a threshold of 0.5 you assign class 1 (churn) if
+  <code>p ≥ 0.5</code>, else 0. ★ The <strong>threshold is set by domain experts</strong>, not fixed.</li>
+<li><strong>Decision boundary:</strong> the learned rule that separates the classes. With clean data it is
+  simple (a straight line); with irregular or messy data it becomes non-linear and
+  wiggly, and a very wiggly boundary is a sign of <strong>overfitting</strong>.</li>
+</ul>
+<hr />
+<h3 id="2-core-principles-of-classification">2. Core Principles of Classification<a class="headerlink" href="#2-core-principles-of-classification" title="Permanent link">&para;</a></h3>
+<h4 id="formal-definition">Formal definition<a class="headerlink" href="#formal-definition" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Start with <strong>training data</strong>: records of <code>(X, Y)</code>.<ul>
+<li><code>X</code> = the <strong>attribute set</strong> (features <code>X1, X2, X3, …</code>) — the model's input.</li>
+<li><code>Y</code> = the <strong>class label</strong> — a predefined category the record belongs to.</li>
+</ul>
+</li>
+<li>Task: learn a function/model <code>F</code> that maps <code>X</code> → <code>Y</code>, as accurately as possible.</li>
+<li>Example — will a customer <strong>stay or unsubscribe</strong>? Attributes: age, billing amount,
+  months on platform, number of support calls.</li>
+</ul>
+<h4 id="class-labels-must-be-exhaustive-and-exclusive">Class labels must be exhaustive and exclusive<a class="headerlink" href="#class-labels-must-be-exhaustive-and-exclusive" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Exhaustive</strong> — every record in the training data has a class label (every outcome
+  fits one of the classes).</li>
+<li><strong>Exclusive</strong> — an object belongs to <strong>only one</strong> class; two records with identical
+  attribute values cannot have different labels.</li>
+</ul>
+<h4 id="real-world-classification-examples">Real-world classification examples<a class="headerlink" href="#real-world-classification-examples" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Classes</th>
+<th>Example attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spam detection</td>
+<td>spam / not spam</td>
+<td>words in the email, sender ID, has attachment</td>
+</tr>
+<tr>
+<td>Tumour detection</td>
+<td>malignant / benign</td>
+<td>tumour size, shape, cell texture, boundary regularity</td>
+</tr>
+<tr>
+<td>Malware detection</td>
+<td>malware / benign</td>
+<td>file attributes</td>
+</tr>
+</tbody>
+</table>
+<h4 id="two-step-process-training-then-testing">Two-step process: training then testing<a class="headerlink" href="#two-step-process-training-then-testing" title="Permanent link">&para;</a></h4>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Labelled data (X, Y)"] --&gt; B["Split into two disjoint sets"]
+    B --&gt; C["Training data"]
+    B --&gt; D["Test data"]
+    C --&gt; E["Learning algorithm&lt;br/&gt;(decision tree, rule-based, ...)"]
+    E --&gt; F["Model F"]
+    F --&gt; G["Feed only X from test data"]
+    D --&gt; G
+    G --&gt; H["Predicted Y"]
+    H --&gt; I["Compare with true Y"]
+    I --&gt; J{"Performance&lt;br/&gt;good enough?"}
+    J --&gt;|"yes"| K["Deploy: inference on new X"]
+    J --&gt;|"no"| L["Improve the model"]
+    L --&gt; E</code></pre>
+<ul>
+<li><strong>Training</strong> builds <code>F</code> from the training set. The model can be a rule, e.g. <em>if age = 60
+  and has loan = true → class high</em>.</li>
+<li><strong>Testing</strong> estimates how well <code>F</code> does on data it has <strong>never seen</strong>.</li>
+<li>The split is conceptual — it's done by random sampling without replacement, not "top
+  rows = train, bottom rows = test".</li>
+<li>★ <strong>Test data must be independent of training data.</strong> Testing on data the model has
+  already seen is cheating — like asking an exam question straight off a lecture slide.
+  A fair exam applies what was learned to something new.</li>
+<li>During testing the true labels are hidden from the model; they're only used afterwards
+  to check the predictions.</li>
+<li>Using the model on new real-world data is called <strong>inference</strong> (deduction).</li>
+</ul>
+<h4 id="practical-points-from-the-live-class_1">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Analogy:</strong> training = studying the books (the historic data), testing = a mock exam,
+  deployment = the real exam on unseen questions. A model needs the same preparation.</li>
+<li><strong>Deployment:</strong> once trained, the model is just an equation of coefficients and
+  hyperparameters. For simple models (linear/logistic) you can write the parameters in
+  code; for complex "black box" models (random forest, ensembles) you <strong>save the trained
+  model as a pickle file</strong> and load it in the backend, where each new observation is
+  passed through it to get a prediction.</li>
+<li><strong>Don't pick the algorithm by looking at the data</strong> — see topic 5 (fit several, compare).</li>
+</ul>
+<hr />
+<h3 id="3-evaluating-model-performance">3. Evaluating Model Performance<a class="headerlink" href="#3-evaluating-model-performance" title="Permanent link">&para;</a></h3>
+<h4 id="traintest-split-ratio">Train/test split ratio<a class="headerlink" href="#traintest-split-ratio" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Common split is <strong>70 / 30</strong> (train / test); 80/20, 90/10, 60/40 also appear. ★ There is
+  no hard rule.</li>
+</ul>
+<h4 id="accuracy-by-counting-classification">Accuracy by counting (classification)<a class="headerlink" href="#accuracy-by-counting-classification" title="Permanent link">&para;</a></h4>
+<p><pre class="mermaid-diagram"><code>flowchart TD
+    A["For each test tuple"] --&gt; B["Predict Y_pred = F(X)"]
+    B --&gt; C{"Y_pred = Y ?"}
+    C --&gt;|"yes"| D["Correct prediction counter + 1"]
+    C --&gt;|"no"| E["Incorrect prediction counter + 1"]</code></pre>
+- With 1000 tuples split 90/10 → 900 train, 100 test → loop runs 100 times. Correct = 100
+  means perfect; 50 / 50 means right half the time.</p>
+<h4 id="evaluating-regression">Evaluating regression<a class="headerlink" href="#evaluating-regression" title="Permanent link">&para;</a></h4>
+<ul>
+<li>A prediction is rarely exactly right, so measure <strong>how far off</strong> it is: <code>Y' − Y</code>
+  (e.g. predicted petrol price 101 vs actual 100 → error 1).</li>
+<li>Over <code>n</code> test samples:<ul>
+<li><strong>Absolute error</strong> = <code>Σ |Y' − Y|</code></li>
+<li><strong>Average absolute error</strong> = <code>(1/n) Σ |Y' − Y|</code></li>
+<li><strong>Squared error</strong> = <code>(1/n) Σ (Y' − Y)²</code> (the lecturer calls it "sum of square
+  error"; with the <code>1/n</code> it is really the <strong>mean squared error</strong>)</li>
+</ul>
+</li>
+</ul>
+<h4 id="confusion-matrix-binary-classification">Confusion matrix (binary classification)<a class="headerlink" href="#confusion-matrix-binary-classification" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Pick one class as <strong>positive</strong> and the other as <strong>negative</strong> (malware = positive,
+  benign = negative).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Predicted positive</strong></th>
+<th><strong>Predicted negative</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Actually positive</strong></td>
+<td><strong>TP</strong> — malware predicted as malware</td>
+<td><strong>FN</strong> — malware predicted as benign</td>
+</tr>
+<tr>
+<td><strong>Actually negative</strong></td>
+<td><strong>FP</strong> — benign predicted as malware</td>
+<td><strong>TN</strong> — benign predicted as benign</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>TP and TN are correct predictions; FP and FN are errors. ★ These four numbers are the
+  fundamental measures — every other classification metric is derived from them.</li>
+</ul>
+<h4 id="metrics-derived-from-the-confusion-matrix">Metrics derived from the confusion matrix<a class="headerlink" href="#metrics-derived-from-the-confusion-matrix" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Formula</th>
+<th>Question it answers</th>
+<th>Also called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accuracy</strong></td>
+<td><code>(TP + TN) / (TP + TN + FP + FN)</code></td>
+<td>Overall, how many predictions were right?</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td><code>TP / (TP + FP)</code></td>
+<td>Of everything I <strong>predicted</strong> positive, how much really was?</td>
+<td>PPV (positive predictive value)</td>
+</tr>
+<tr>
+<td><strong>NPV</strong></td>
+<td><code>TN / (TN + FN)</code></td>
+<td>Of everything I <strong>predicted</strong> negative, how much really was?</td>
+<td>negative predictive value</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td><code>TP / (TP + FN)</code></td>
+<td>Of all the <strong>actual</strong> positives, how many did I catch?</td>
+<td>TPR, sensitivity</td>
+</tr>
+<tr>
+<td><strong>True negative rate</strong></td>
+<td><code>TN / (TN + FP)</code></td>
+<td>Of all the <strong>actual</strong> negatives, how many did I identify?</td>
+<td>specificity</td>
+</tr>
+<tr>
+<td><strong>F1 score</strong></td>
+<td><code>2 × Precision × Recall / (Precision + Recall)</code></td>
+<td>One number balancing precision and recall (their harmonic mean)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>False positive rate</strong></td>
+<td><code>FP / (FP + TN)</code> = <code>1 − specificity</code></td>
+<td>Of all the actual negatives, how many did I wrongly flag?</td>
+<td>FPR</td>
+</tr>
+<tr>
+<td><strong>ROC AUC</strong></td>
+<td>area under the ROC curve</td>
+<td>How well the model separates the classes across <strong>all</strong> thresholds</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Easy way to remember the direction:<ul>
+<li><strong>Precision / NPV</strong> — read the matrix by <strong>column</strong> (what the model <em>predicted</em>).</li>
+<li><strong>Recall / TNR</strong> — read the matrix by <strong>row</strong> (what was <em>actually</em> true).</li>
+</ul>
+</li>
+<li>Multiply accuracy by 100 to get a percentage.</li>
+</ul>
+<h4 id="practical-points-from-the-live-class_2">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>★ <strong>No single metric evaluates a classifier</strong> — check a combination.</li>
+<li><strong>ROC curve</strong> = true positive rate plotted against false positive rate over all possible
+  thresholds; ROC AUC is the area under it (higher is better, max 1).</li>
+<li><strong>FN and FP have different business costs</strong> (churn, positive = customer leaves):<ul>
+<li><strong>False negative</strong> — customer really churns but the model says "stays" → no retention
+  offer, customer lost. <strong>Dangerous</strong>: keeping customers matters more than winning new
+  ones.</li>
+<li><strong>False positive</strong> — customer would have stayed but is flagged as leaving → an
+  unnecessary offer. Costs a little, harmless otherwise.</li>
+<li>Which error to minimise depends on the problem → choose precision vs recall
+  accordingly.</li>
+</ul>
+</li>
+<li>★ <strong>Accuracy misleads on imbalanced data.</strong> If accuracy is high but precision/recall are
+  low, the classes are probably imbalanced. For multi-class problems (often imbalanced)
+  prefer precision and recall (or the true negative rate) over accuracy.</li>
+<li><strong>Metrics must be compared across models</strong> — train every candidate on the <em>same</em>
+  train/test split and compare (see topic 5).</li>
+</ul>
+<h4 id="other-evaluation-criteria-beyond-correctness">Other evaluation criteria (beyond correctness)<a class="headerlink" href="#other-evaluation-criteria-beyond-correctness" title="Permanent link">&para;</a></h4>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Classification model quality"] --&gt; B["Accuracy"]
+    A --&gt; C["Speed"]
+    A --&gt; D["Interpretability"]
+    A --&gt; E["Scalability"]
+    A --&gt; F["Robustness"]
+    C --&gt; C1["Training time"]
+    C --&gt; C2["Prediction time"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Meaning</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Training time and prediction (classification) time</td>
+<td>★ A 99%-accurate model is useless if it's too slow. An intrusion-detection system on millions of packets can't take an hour per prediction; a long training time may be acceptable, slow prediction usually isn't. Deep networks can take days/months to train.</td>
+</tr>
+<tr>
+<td><strong>Interpretability</strong></td>
+<td>Can you understand <em>why</em> the model made a prediction?</td>
+<td><strong>White box</strong> = high interpretability (decision process understandable). <strong>Black box</strong> = low (e.g. complex neural networks). Ideally high.</td>
+</tr>
+<tr>
+<td><strong>Scalability</strong></td>
+<td>How the model behaves on larger data / higher load</td>
+<td>e.g. trained for 100 tuples/min — can it handle far more?</td>
+</tr>
+<tr>
+<td><strong>Robustness</strong></td>
+<td>Can the model cope with noise (and missing values)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="4-underfitting-overfitting-and-generalisation">4. Underfitting, Overfitting, and Generalisation<a class="headerlink" href="#4-underfitting-overfitting-and-generalisation" title="Permanent link">&para;</a></h3>
+<h4 id="train-error-vs-test-error">Train error vs test error<a class="headerlink" href="#train-error-vs-test-error" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Train error</strong> — model trained on the training set <em>and tested on the same training set</em>.</li>
+<li><strong>Test error</strong> — model trained on the training set but tested on the <strong>separate test set</strong>.</li>
+<li>Plot both against <strong>model complexity</strong> (simple → complex):</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Low complexity&lt;br/&gt;UNDERFITTING&lt;br/&gt;high train error, high test error"] --&gt; B["Medium complexity&lt;br/&gt;GOOD FIT&lt;br/&gt;train error ≈ test error, both low"]
+    B --&gt; C["High complexity&lt;br/&gt;OVERFITTING&lt;br/&gt;low train error, high test error"]</code></pre>
+<ul>
+<li>As complexity rises, train error keeps falling (towards zero). Test error falls at first,
+  then starts <strong>rising</strong> again — that turning point is where overfitting begins.</li>
+</ul>
+<h4 id="underfitting-vs-overfitting-vs-good-fit">Underfitting vs overfitting vs good fit<a class="headerlink" href="#underfitting-vs-overfitting-vs-good-fit" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Underfitting</th>
+<th>Good fit</th>
+<th>Overfitting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model complexity</td>
+<td>too simple for the data</td>
+<td>just right</td>
+<td>too complex</td>
+</tr>
+<tr>
+<td>Train error</td>
+<td><strong>high</strong></td>
+<td>low</td>
+<td><strong>very low</strong> (≈ 0)</td>
+</tr>
+<tr>
+<td>Test error</td>
+<td><strong>high</strong></td>
+<td>low (close to train error)</td>
+<td><strong>high</strong></td>
+</tr>
+<tr>
+<td>What's happening</td>
+<td>can't learn the pattern in the data</td>
+<td>learns the true underlying pattern</td>
+<td>memorises training data (rote learning), including noise</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>poor everywhere — not useful</td>
+<td>generalises well</td>
+<td>looks great in training, <strong>fails in the real world</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="overfitting-and-noisy-points">Overfitting and noisy points<a class="headerlink" href="#overfitting-and-noisy-points" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Suppose one positive-class point sits among the other class (a noisy sample).<ul>
+<li><strong>Good boundary</strong> — ignores that noisy point.</li>
+<li><strong>Overfit boundary</strong> — twists around it to classify it "correctly", giving a
+  poor boundary that does worse on new data.</li>
+</ul>
+</li>
+<li>Causes: learning noise, outliers, and minute details instead of the true pattern.</li>
+</ul>
+<h4 id="generalisation">Generalisation<a class="headerlink" href="#generalisation" title="Permanent link">&para;</a></h4>
+<ul>
+<li>★ <strong>Generalisation</strong> = a model's ability to make accurate predictions on <strong>new, unseen
+  samples drawn from the same distribution</strong> as the training data.</li>
+<li>This is the primary goal of supervised learning. A good model:<ul>
+<li>does <strong>not</strong> need zero error — some error is fine;</li>
+<li>has train error ≈ test error, so deploying it gives about the error you measured;</li>
+<li>is judged on an <strong>independent test set</strong>.</li>
+</ul>
+</li>
+<li>Common failure modes to avoid: underfitting (too simple) and overfitting (too complex).
+  How to detect/fix them is covered when specific algorithms are introduced (module 4
+  onwards).</li>
+</ul>
+<hr />
+<h3 id="5-logistic-regression-model-selection-and-building-reliable-models">5. Logistic Regression, Model Selection, and Building Reliable Models<a class="headerlink" href="#5-logistic-regression-model-selection-and-building-reliable-models" title="Permanent link">&para;</a></h3>
+<p><em>(Covered in the live class; the recorded videos do not go into these.)</em></p>
+<h4 id="why-logistic-regression-is-a-classifier-despite-its-name">Why logistic regression is a classifier despite its name<a class="headerlink" href="#why-logistic-regression-is-a-classifier-despite-its-name" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Linear regression: <code>target = mx + c</code>, which can be any number.</li>
+<li>Logistic regression keeps the same linear right-hand side <code>mx</code> (coefficients learned by
+  gradient descent) but puts the <strong>log-odds (logit)</strong> on the left:</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["ln( p / (1 − p) ) = mx"] --&gt; B["p / (1 − p) = e^(mx)"]
+    B --&gt; C["p = e^(mx) / (1 + e^(mx))"]
+    C --&gt; D["e^(mx) is always positive&lt;br/&gt;→ p always lies between 0 and 1"]
+    D --&gt; E["p is a probability&lt;br/&gt;→ apply threshold (e.g. 0.5) → class"]</code></pre>
+<ul>
+<li>★ The back end is a regression, but the <strong>output is a probability, then a class</strong> — so it
+  works as a classification technique. (Likely interview question.)</li>
+<li>Note <code>e^(−1)</code> means <code>1/e</code>, not <code>−e</code>; the exponential is never negative.</li>
+</ul>
+<h4 id="model-selection-fit-many-keep-the-best">Model selection: fit many, keep the best<a class="headerlink" href="#model-selection-fit-many-keep-the-best" title="Permanent link">&para;</a></h4>
+<p><pre class="mermaid-diagram"><code>flowchart LR
+    A["Define problem"] --&gt; B["Collect data"]
+    B --&gt; C["Preprocess +&lt;br/&gt;feature engineering"]
+    C --&gt; D["Train many models&lt;br/&gt;(logistic, kNN, SVM, tree,&lt;br/&gt;random forest, XGBoost, Naive Bayes)"]
+    D --&gt; E["Same test set →&lt;br/&gt;compare evaluation metrics"]
+    E --&gt; F["Best model wins"]
+    F --&gt; G["Tune, then deploy"]</code></pre>
+- ★ You can't choose the algorithm just by looking at the data: simple algorithms often
+  beat complex ones, simple data can overwhelm a complex model at millions of rows and
+  hundreds of attributes, and complex data can suit a simple model. In practice, try
+  several (compute cost and built-in handling of missing values, as in XGBoost, are
+  practical factors), compare, then optimise the winner.</p>
+<h4 id="splitting-the-data">Splitting the data<a class="headerlink" href="#splitting-the-data" title="Permanent link">&para;</a></h4>
+<ul>
+<li>With plenty of data, 70/30 is fine; with <strong>little data keep training larger</strong> than
+  testing ("one book and ten mock tests makes no sense"). Typical: 75–80% train.</li>
+<li><strong>Stratified sampling</strong> keeps the class proportions the same in train and test. Example:
+  95% non-defaulters / 5% defaulters — a purely random split might put all defaulters in
+  train (can't test on them) or all in test (model never learns them; accuracy still
+  looks like 95%). Stratifying keeps ~5% defaulters in both.</li>
+</ul>
+<h4 id="k-fold-cross-validation">K-fold cross-validation<a class="headerlink" href="#k-fold-cross-validation" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Split the <strong>training</strong> data into <code>k</code> parts (e.g. 5). Each part takes one turn as the
+  validation set while the other <code>k − 1</code> parts train the model.</li>
+<li>Mainly used when <strong>data is scarce</strong>; also helps pick the best <strong>hyperparameters</strong>.</li>
+<li>Gives a spread, not one number: fold accuracies 82, 85, 83, 84, 86 → about
+  <strong>84% ± 2%</strong>, showing how stable the model is.</li>
+</ul>
+<h4 id="class-imbalance">Class imbalance<a class="headerlink" href="#class-imbalance" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>What it does</th>
+<th>Drawback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Oversampling</strong></td>
+<td>duplicate minority samples until balanced</td>
+<td>can cause overfitting</td>
+</tr>
+<tr>
+<td><strong>Undersampling</strong></td>
+<td>drop surplus majority samples</td>
+<td>can cause underfitting if the minority is tiny</td>
+</tr>
+<tr>
+<td><strong>SMOTE</strong></td>
+<td>create <em>synthetic</em> minority points (using k-nearest neighbours)</td>
+<td>fabricates data, i.e. tampers with the original</td>
+</tr>
+<tr>
+<td><strong>Class weights</strong></td>
+<td>higher weight on minority, lower on majority (e.g. <code>class_weight</code> in SVM / logistic regression)</td>
+<td>none of the above — data untouched</td>
+</tr>
+<tr>
+<td><strong>Tree-based models</strong></td>
+<td>splitting-based, less sensitive to imbalance</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Example: bank defaulters are often only ~5% of applications.</li>
+</ul>
+<h4 id="regularisation-vs-calibration">Regularisation vs calibration<a class="headerlink" href="#regularisation-vs-calibration" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Regularisation</th>
+<th>Calibration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it acts on</td>
+<td>the <strong>coefficients</strong></td>
+<td>the model's <strong>output</strong> (probabilities)</td>
+</tr>
+<tr>
+<td>Goal</td>
+<td>stop a complex model overfitting (and chasing outliers)</td>
+<td>keep predicted probabilities sensible and reliable</td>
+</tr>
+<tr>
+<td>How</td>
+<td>penalise/shrink large coefficients: <strong>L1 = Lasso</strong> (can shrink to zero), <strong>L2 = Ridge</strong></td>
+<td>check outputs, e.g. a true defaulter should not get <code>p = 0.1</code>; <strong>retrain regularly</strong> as data patterns drift (financial models often quarterly)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Regularisation matters because a model that gives very high coefficients to some
+  variables starts capturing individual data points and outliers instead of the
+  <strong>pattern</strong>.</li>
+<li>The lecturer linked an "overconfident" model to overfitting. (Added note: formally, a
+  calibrated model's predicted probabilities match real frequencies — of cases given 0.8,
+  about 80% are positive.)</li>
+</ul>
+<h4 id="handling-outliers-dont-just-delete-them">Handling outliers (don't just delete them)<a class="headerlink" href="#handling-outliers-dont-just-delete-them" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Outliers are not removed unless they are clearly erroneous.</li>
+<li><strong>Cap</strong> impossible values (a heart rate of 20,000 → cap to a plausible value like 72–80).</li>
+<li>If the value is valid, <strong>scale it down</strong>: min-max, standardisation, robust scaling,
+  log transformation. Re-check the outlier count after every transformation.</li>
+<li>Order of preprocessing steps isn't fixed; replace "unknown" with null and impute later.</li>
+</ul>
+<h4 id="worked-example-bank-marketing-data-logistic-regression">Worked example: bank marketing data (logistic regression)<a class="headerlink" href="#worked-example-bank-marketing-data-logistic-regression" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Data: ~45,000 customers (age, job, marital status, education, balance, housing, loan,
+  contact, duration, campaign, previous outcome …). Target = subscribed to a term
+  product or not (renamed <code>is_subscribed</code>, mapped to 0/1).</li>
+<li>Class balance: ~39,900 "no" vs ~5,200 "yes" → only ~11–12% subscribed.</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Raw data"] --&gt; B["Numeric features"]
+    A --&gt; C["Categorical features"]
+    B --&gt; B1["Impute (median)"] --&gt; B2["StandardScaler"]
+    C --&gt; C1["Impute (most frequent)"] --&gt; C2["One-hot encode"]
+    B2 --&gt; D["ColumnTransformer"]
+    C2 --&gt; D
+    D --&gt; E["LogisticRegression(max_iter=1000)"]
+    E --&gt; F["Probabilities → class (≥ 0.5 = 1)"]</code></pre>
+<ul>
+<li>Pipeline: <code>train_test_split</code> → numeric and categorical pipelines → <code>ColumnTransformer</code>
+  → logistic regression. Imputing by median/mean/mode is done, but better grouped by
+  category rather than blindly.</li>
+<li>Results: accuracy ≈ 0.90, but <strong>precision ≈ 0.63, recall ≈ 0.33, F1 ≈ 0.43</strong>, with
+  ~900 misclassifications. ROC AUC looked high too — both misleading because of the
+  imbalance.</li>
+<li>★ Lesson: with imbalanced data, judge by <strong>precision and recall</strong>, then improve with class
+  weights (e.g. weight 1 for the majority class and higher for the minority).</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/" class="btn btn-neutral float-left" title="Lesson 1: Data Fundamentals and Preprocessing"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-04-decision-trees/lesson-01-decision-trees/" class="btn btn-neutral float-right" title="Lesson 1: Decision Trees">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-04-decision-trees/lesson-01-decision-trees/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
