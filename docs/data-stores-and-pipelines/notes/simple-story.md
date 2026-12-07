@@ -19,6 +19,7 @@ flowchart LR
     B --> C["Data warehouse"]
     C --> D["Data lake"]
     D --> E["Lakehouse"]
+    E --> F["Pipelines: Bronze, Silver, Gold"]
 ```
 
 - The running example: **a shop that keeps growing** and keeps outgrowing its record-keeping.
@@ -89,8 +90,129 @@ flowchart LR
 - **BASE**: **B**asically **A**vailable (always answers, maybe stale), **S**oft state (state may change over time), **E**ventual consistency (becomes consistent later). Chosen for scalability and speed.
 - **Distributed systems** spread data over many machines: no single point of failure, scale by adding machines, fault tolerance, replication.
 - **CAP theorem**: Consistency, Availability, Partition tolerance. A distributed system can't maximise all three at once. This is why BASE exists.
+- In practice partitions always happen, so the real choice is **CP** (correct data first: banking, ticket booking, payments) or **AP** (always answer: likes, search, recommendations). One application mixes both.
 
 Go deeper: [ACID vs BASE Models](../week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models.md)
+
+---
+
+### 5. Modern warehouses: cloud, elastic and parallel
+
+```mermaid
+flowchart LR
+    Q["Query"] --> L["Leader node"]
+    L --> N1["Node 1"]
+    L --> N2["Node 2"]
+    L --> N3["Node 3"]
+    N1 --> R["Combined answer"]
+    N2 --> R
+    N3 --> R
+```
+
+- Old warehouses (Teradata, Exadata) were costly, slow to scale, structured-only and batch-only, with compute and storage bundled together.
+- **Modern warehouses** (Snowflake, Redshift, BigQuery) are cloud-native and elastic, keep **compute and storage separate**, handle semi-structured data, query the lake directly, and can even run ML in SQL.
+- **MPP** (massively parallel processing): the data is split across nodes, each with its own CPU, memory and storage (**shared-nothing**). A leader node splits the query, the nodes work locally, and the leader combines the partial results.
+- **Snowflake**: storage, compute (one virtual warehouse per team) and cloud services are separate layers, so teams don't slow each other. **Redshift**: AWS's MPP warehouse, provisioned or serverless, with **Spectrum** to query S3 in place.
+- Integrating with a lake: external tables, caching, or **ELT** (load raw first, transform inside the warehouse).
+
+Go deeper: [What Makes a Warehouse Modern](../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern.md), [MPP Architecture](../week-02-modern-data-warehousing/lesson-02-mpp-architecture.md), [Snowflake](../week-02-modern-data-warehousing/lesson-03-snowflake.md), [Amazon Redshift](../week-02-modern-data-warehousing/lesson-04-amazon-redshift.md), [Financial Services Use Case](../week-02-modern-data-warehousing/lesson-05-financial-services-use-case.md)
+
+---
+
+### 6. Lakes and lakehouses, organised in layers
+
+```mermaid
+flowchart LR
+    A["Bronze<br/>raw, as-is"] --> B["Silver<br/>cleaned"] --> C["Gold<br/>business-ready"]
+```
+
+- A **data lake** stores everything raw and cheaply, but has no ACID, shaky schemas, slow queries and awkward BI.
+- A **lakehouse** (Delta Lake, Iceberg, Hudi) adds ACID, schema enforcement/evolution, indexing and caching on top of lake storage.
+- **Medallion architecture** keeps the lake tidy: **Bronze** keeps raw data untouched (so you can always reprocess), **Silver** cleans and merges it, **Gold** aggregates it for dashboards and ML.
+
+Go deeper: [Data Lake and Lakehouse](../week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse.md), [Medallion Architecture](../week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture.md)
+
+---
+
+### 7. The file format matters
+
+| Format | Layout | Best for |
+|---|---|---|
+| **CSV** | Row, no types | Small data, sharing |
+| **Avro** | Row, binary, schema inside | Streaming and fast ingestion |
+| **Parquet** | Columnar, compressed, schema | General analytics |
+| **ORC** | Columnar, smallest | Heavy Hive / Hadoop analytics |
+
+- On 1 million taxi rows, Parquet is about 4 times smaller than CSV and about 5 times faster to query.
+- A Parquet file is split into **row groups**, each holding a chunk per column, with statistics in the file footer. A query skips row groups and columns it doesn't need.
+- **Predicate pushdown** skips row groups using their min/max statistics; **projection pushdown** reads only the needed columns.
+- Don't confuse **partitioning** (which data to scan), **indexing** (how to find records) and **columnar layout** (which attributes to read).
+
+Go deeper: [File Formats](../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc.md)
+
+---
+
+### 8. Object storage and Spark: where data lives, how it is processed
+
+- **Cloud object storage** (S3, GCS, ADLS) holds data as objects (data + metadata + key), scales without limit, is cheap, and extremely durable.
+- **Apache Spark** processes big data in parallel and mostly in memory: batch, streaming, ML, graphs and SQL in one engine, with fault tolerance through lineage. A **driver** plans, a **cluster manager** assigns resources, **executors** on worker nodes run the tasks.
+
+Go deeper: [Cloud Object Storage](../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage.md), [Apache Spark](../week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark.md)
+
+---
+
+### 9. Putting it all together: the ride-booking stack
+
+```mermaid
+flowchart LR
+    APP["App"] --> PG["PostgreSQL<br/>row store, OLTP"]
+    PG -->|"CSV snapshot"| S3["MinIO / S3<br/>raw lake"]
+    S3 --> PQ["Parquet<br/>columnar"]
+    PQ --> AN["DuckDB / Redshift<br/>OLAP"]
+```
+
+- **Workload decides layout**: point lookups and transactions suit rows; scans and aggregations suit columns. The logical table stays the same; only the physical layout and compute change.
+- One application uses **all three stores**: transactional database, raw lake, analytical engine. Keeping analytics off the transactional server stops heavy reports slowing live bookings.
+- The clickstream case study runs the whole chain: raw events in S3 (Bronze) → Spark cleans them into Parquet (Silver) → aggregates answer business questions (Gold).
+
+Go deeper: [Cloud Object Storage, live class topic](../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage.md), [Clickstream Analytics Use Case](../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case.md)
+
+---
+
+### 10. The enterprise data stack and distributed design
+
+```mermaid
+flowchart LR
+    A["Ingest"] --> B["Store"] --> C["Process"] --> D["Analyse"]
+    E["Orchestrate"] -.-> A
+    E -.-> C
+    F["Govern and secure"] -.-> B
+    F -.-> D
+```
+
+- The **modern data stack** covers ingestion (batch or streaming), storage (lake, warehouse, lakehouse), processing (Spark, dbt, Flink), analytics and BI, **orchestration** (Airflow) and **governance** (catalogues, lineage, PII masking).
+- Applications moved from **monoliths** (one block, one server, one database) to **microservices** (small independent services, each scalable and deployable alone). Data moved the same way: **distributed processing** splits data across many nodes and a master coordinates the workers.
+- Where it runs: **on-premises** (full control, big up-front cost, slow scaling), **cloud-native** (elastic, managed, pay as you go), **hybrid** (sensitive data in-house, analytics in the cloud) or **multi-cloud** (avoid lock-in, best service each).
+- **AWS, Azure and GCP** offer the same lifecycle under different names (Kinesis / Event Hubs / Pub/Sub, S3 / ADLS / GCS, Redshift / Synapse / BigQuery, QuickSight / Power BI / Looker). Glue, Databricks and Dataproc all run Spark.
+- Case study: a logistics company on AWS, in five layers (apps, core systems, integration and events, data and analytics, security and cost).
+
+Go deeper: [The Modern Data Stack](../week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack.md), [Distributed and Decoupled Architectures](../week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures.md), [On-Premises, Cloud-Native and Hybrid](../week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure.md), [Cloud Data Ecosystems](../week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp.md), [Logistics Use Case on AWS](../week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws.md)
+
+---
+
+### 11. Spark internals: lazy plans and DataFrames
+
+```mermaid
+flowchart LR
+    T["Transformations<br/>lazy: filter, select, groupBy"] --> A["Action<br/>show, count, write"] --> R["Spark runs the whole plan"]
+```
+
+- Spark is a **processing engine, not storage**: it reads from S3, HDFS, databases or Kafka, works in memory (spilling to disk if needed), and writes results back out. **Cache** reused data so it isn't recomputed.
+- **RDD** = low-level, immutable, fault-tolerant distributed data (rebuilt from its lineage). **DataFrame** = the same with named columns and a schema, optimised by Catalyst, and the normal choice for ETL and analytics.
+- ★ **Transformations are lazy** (they only build the plan); an **action** triggers execution. DataFrames are **immutable**: every transformation returns a new one, so assign it to keep the change.
+- Hands-on flow in the live class: create or read a DataFrame, inspect the schema, filter, add columns, group and aggregate, then write **Parquet**.
+
+Go deeper: [Data Storage in Spark](../week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark.md), [RDDs, DataFrames, Transformations and Actions](../week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions.md)
 
 ---
 
@@ -109,3 +231,23 @@ Go deeper: [ACID vs BASE Models](../week-01-foundations-of-data-storage-paradigm
 | ACID | Strict transaction guarantees |
 | BASE | Relaxed guarantees for speed and scale |
 | CAP | The trade-off for distributed systems |
+| MPP | Many nodes working on parts of a query in parallel |
+| Shared-nothing | Each node uses only its own CPU, memory and storage |
+| Compute / storage separation | Scale processing and storage independently |
+| ELT | Load raw data first, transform inside the warehouse |
+| Medallion (Bronze / Silver / Gold) | Raw, cleaned, business-ready layers |
+| Object storage | Files stored as objects with data, metadata and a key (S3) |
+| Parquet | Columnar, compressed file format with schema |
+| Row group | A horizontal slice of a Parquet file |
+| Partitioning | Organising data so a query scans only a subset |
+| Spark | Distributed, in-memory data-processing engine |
+| MinIO / DuckDB | Free S3-like store / free analytical engine for practice |
+| Predicate / projection pushdown | Skip row groups by filter / read only needed columns |
+| Data stack | Ingest, store, process, analyse, orchestrate, govern |
+| Orchestration | Scheduling and monitoring workflows (Airflow) |
+| PII masking | Hiding personal data from users who shouldn't see it |
+| Monolith / microservices | One tightly coupled app / many small independent services |
+| Hybrid / multi-cloud | On-prem plus cloud / more than one cloud provider |
+| RDD / DataFrame | Low-level distributed data / the same with columns and schema |
+| Lazy evaluation | Spark builds a plan and runs it only when an action is called |
+| Transformation / action | A lazy step / the call that triggers execution |

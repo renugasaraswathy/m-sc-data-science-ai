@@ -59,3 +59,21 @@ flowchart TB
 | Streaming Analytics (viewership, ad clicks) | Columnar DB | Analytics on millions of views: how long users watched, what was skipped | Netflix (Presto, Redshift) |
 | Log Analysis/Application Monitoring | Columnar DB | Ingests logs from servers, enables time-series queries for DevOps | Apache Druid, Amazon Redshift |
 | Business Intelligence Reports | Columnar DB | BI tools like Tableau or Power BI run queries for trends, KPIs | BigQuery, Snowflake |
+
+#### Practical points from the live class
+- ★ **Same logical table, different physical layout.** The table you query is identical; only the storage layout and compute strategy change.
+
+| | Row-oriented | Column-oriented |
+|---|---|---|
+| Mental model | "Give me this **record**" | "Give me this **attribute** across many records" |
+| Shape of query | Few rows × many columns | Many rows × few columns |
+| Fits | Point lookups, INSERT / UPDATE / DELETE, transactions | Scans, aggregations, analytical projections |
+| Example | `SELECT * FROM bookings WHERE booking_id = 101` | `SELECT city, SUM(fare) FROM bookings GROUP BY city` |
+
+- The revenue-by-city query needs only 2 of 7 columns. A row store still reads all 7 for every row (wasted I/O); a column store reads just `city` and `fare`.
+- On disk, data is stored in **pages**, not literal rows or columns. A row store keeps a record's values together in a page, so one page read returns the whole record (fast point lookup). A column store keeps each column's values together, so a scan reads fewer pages.
+- **OLTP access path**: application → SQL → index or page lookup → read/write row → `COMMIT` or `ROLLBACK`.
+- Every query, including an UPDATE, starts with a **scan or lookup**, so both layouts are really about reducing I/O.
+- Is OLTP always row-based? Mostly yes, but the line is about workload, not a rule: PostgreSQL, Oracle and MySQL can run simple aggregations too. At very large scale you move analytics to a column-oriented engine.
+- Analytics usually touch only a few columns of a wide table; a query that needs *all* columns behaves like a transactional lookup.
+- Design principle: ★ **efficient storage cannot be separated from the queries the system must execute.** Workload → access pattern → physical layout → architecture.

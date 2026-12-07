@@ -102,3 +102,8 @@ flowchart LR
 
 - Solving the data swamp problem — by adding ACID transactions, time travel, indexing/caching, and schema evolution on top of a data lake — is what leads to the Lakehouse architecture
 - A Lakehouse blends the strengths of both: the Data Lake's ability to store all data types cheaply and at scale, with the Data Warehouse's reliability, structure, and query performance
+
+#### Practical points from the live class
+- ★ A **data lake is where raw data lands first**, as-is (CSV stays CSV, location data stays JSON). Later, for convenience, it is often converted to a columnar format such as Parquet before analysis.
+- **Warehouse vs lake in one line**: warehouses mostly hold *structured* data; today most new data (logs, images, video) is unstructured, so the lake takes the raw material and the warehouse holds the cleaned, structured part. Warehouses and cloud lakes (e.g. S3) are both repositories, but only the lake accepts any type.
+- **Typical flow for a large company**: store everything raw in the lake → pull out the transactional data into OLTP databases and the analytical data into OLAP → derive insights.
