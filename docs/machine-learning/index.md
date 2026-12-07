@@ -18,6 +18,22 @@ title: Overview
 
 - [Lesson 1: Classification Fundamentals and Model Evaluation](week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation.md)
 
+**Week 4: Decision Trees**
+
+- [Lesson 1: Decision Trees](week-04-decision-trees/lesson-01-decision-trees.md)
+
+**Week 5: Rule-Based Classification**
+
+- [Lesson 1: Rule-Based Classification](week-05-rule-based-classification/lesson-01-rule-based-classification.md)
+
+**Week 6: k-Nearest Neighbours**
+
+- [Lesson 1: k-Nearest Neighbours](week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours.md)
+
+**Week 7: Ensemble Learning**
+
+- [Lesson 1: Ensemble Learning](week-07-ensemble-learning/lesson-01-ensemble-learning.md)
+
 **Notes**
 
 - [The Simple Story](notes/simple-story.md)
