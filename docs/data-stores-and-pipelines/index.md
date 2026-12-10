@@ -40,6 +40,15 @@ title: Overview
 - [Lesson 6: Data Storage in Spark](week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark.md)
 - [Lesson 7: RDDs, DataFrames, Transformations and Actions](week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions.md)
 
+**Week 5: Modern Table Formats and Distributed Computing**
+
+- [Lesson 1: Why Modern Table Formats](week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats.md)
+- [Lesson 2: Apache Iceberg](week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg.md)
+- [Lesson 3: Delta Lake](week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake.md)
+- [Lesson 4: Apache Hudi](week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi.md)
+- [Lesson 5: Demo on Hudi and Delta Lake](week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake.md)
+- [Lesson 6: Distributed Computing, Hadoop and Spark Internals](week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals.md)
+
 **Notes**
 
 - [The Simple Story](notes/simple-story.md)

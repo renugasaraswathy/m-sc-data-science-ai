@@ -216,6 +216,44 @@ Go deeper: [Data Storage in Spark](../week-04-data-infrastructure-and-spark-inte
 
 ---
 
+### 12. Distributed computing, Hadoop and Spark's engine room
+
+```mermaid
+flowchart LR
+    A["One machine"] --> B["Many machines<br/>distributed computing"] --> C["Hadoop<br/>HDFS + MapReduce + YARN"] --> D["Spark<br/>in memory"]
+```
+
+- Data outgrew one machine (volume, velocity, variety), so we use **many cheap machines working as one** (distributed computing). The hard parts are storage, task assignment, failures and **network communication**; a load balancer helps use every node.
+- **Hadoop** solved this with **HDFS** (storage, with a name node holding the metadata and 3 replicas of each block) and **MapReduce** (processing: send the **program to the data**). **YARN** later split resource management from job management because the job tracker became a bottleneck.
+- MapReduce writes every intermediate result to disk. **Spark keeps them in memory** (10x to 100x faster). Spark ≈ MapReduce (an engine), **not** Hadoop (storage too).
+- Inside Spark: your code becomes a **DAG** (plan) of lazy transformations; an action runs it. The **DAG scheduler** cuts it into **stages** at shuffles, the **task scheduler** sends tasks to **executors** (close to the data, retrying failures). **RDDs** are immutable partitions that can be rebuilt from their lineage.
+
+Go deeper: [Distributed Computing, Hadoop and Spark Internals](../week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals.md)
+
+---
+
+### 13. Modern table formats: giving the lake database powers
+
+```mermaid
+flowchart TB
+    Q["Spark, Flink, Trino"] --> T["Table format<br/>Iceberg / Delta Lake / Hudi"] --> F["Parquet files on S3"]
+```
+
+- A raw lake is a folder of files: no ACID, updates mean rewriting files, no history, slow planning. S3 is object storage, not a real file system. A **table format** adds a **metadata ledger** that makes the files behave like a database table, so the **lakehouse** needs no second copy in a warehouse.
+
+| | Iceberg | Delta Lake | Hudi |
+|---|---|---|---|
+| Made by | Netflix | Databricks | Uber |
+| Best known for | Engine independence, hidden partitioning, columns tracked by ID | `_delta_log` transaction log, batch + streaming in one table | Fast record-level upserts, incremental queries |
+| Updates | Snapshots, copy-on-write or merge-on-read | MERGE, UPDATE, DELETE | Copy on Write (read-heavy) or Merge on Read (write-heavy) |
+
+- All three give **ACID, schema evolution, time travel and data skipping** (via statistics). Delta adds **Change Data Feed, OPTIMIZE and Z-ORDER**; Iceberg adds **partition evolution**; Hudi adds a **timeline with rollback** and automatic table maintenance.
+- In the demo, only the format name changes (`hudi` or `delta`); an upsert is `MERGE` in Delta and `write.operation = upsert` in Hudi, and unknown values in a new column become `NULL`.
+
+Go deeper: [Why Modern Table Formats](../week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats.md), [Apache Iceberg](../week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg.md), [Delta Lake](../week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake.md), [Apache Hudi](../week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi.md), [Demo on Hudi and Delta Lake](../week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
@@ -251,3 +289,16 @@ Go deeper: [Data Storage in Spark](../week-04-data-infrastructure-and-spark-inte
 | RDD / DataFrame | Low-level distributed data / the same with columns and schema |
 | Lazy evaluation | Spark builds a plan and runs it only when an action is called |
 | Transformation / action | A lazy step / the call that triggers execution |
+| Distributed computing | Many computers working together as one system |
+| Commodity hardware | Ordinary, low-cost machines used to build a cluster |
+| HDFS / name node | Hadoop's distributed storage / the node holding file metadata |
+| MapReduce / YARN | Hadoop's disk-based processing engine / its resource manager |
+| DAG | The plan of lazy steps Spark builds before running |
+| Stage / shuffle | A set of tasks needing no data movement / the data exchange between stages |
+| Executor | A process on a worker node that runs Spark tasks |
+| Lineage | The recipe that lets Spark rebuild a lost RDD |
+| Table format | Metadata layer that turns lake files into a database-like table |
+| Snapshot / time travel | A saved version of a table / querying an older version |
+| Upsert | Update if the key exists, else insert |
+| CoW / MoR | Rewrite files on update / log updates and merge on read |
+| Hidden partitioning | Query by value; the format finds the partition |
