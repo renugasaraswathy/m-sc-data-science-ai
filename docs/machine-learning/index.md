@@ -34,6 +34,18 @@ title: Overview
 
 - [Lesson 1: Ensemble Learning](week-07-ensemble-learning/lesson-01-ensemble-learning.md)
 
+**Week 8: Regression**
+
+- [Lesson 1: Linear Regression](week-08-regression/lesson-01-linear-regression.md)
+
+**Week 9: Introduction to Clustering**
+
+- [Lesson 1: Introduction to Clustering](week-09-introduction-to-clustering/lesson-01-introduction-to-clustering.md)
+
+**Week 10: K-means Clustering**
+
+- [Lesson 1: K-means Clustering](week-10-k-means-clustering/lesson-01-k-means-clustering.md)
+
 **Notes**
 
 - [The Simple Story](notes/simple-story.md)

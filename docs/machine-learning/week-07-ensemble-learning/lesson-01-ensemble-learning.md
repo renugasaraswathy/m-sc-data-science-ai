@@ -55,6 +55,11 @@ flowchart TD
     - **Bagging** (bootstrap aggregation) → attacks **variance** (overfitting) and pushes the model into the sweet spot.
     - **Boosting** → attacks **bias**: combines **weak** classifiers into a strong, complex one.
 
+#### Practical points from the live class
+- **Wisdom of the crowd, in numbers**: one model can easily be wrong, but it is much less likely that most of 5 different models are wrong **in the same way**. It is not zero chance, just a lower chance. Class-representative elections work the same way: many votes do more justice than one person's personal choice.
+- **Example**: Model 1 predicts 0, Models 2 and 3 predict 1 → the majority vote gives class **1**.
+- **Why one tree is not enough**: a single decision tree tends to overfit. Pruning and hyperparameter tuning help, but with poorly preprocessed data or outliers even a tuned model can still overfit. Many models that each see a different **subset of rows and features** are very unlikely to **all** overfit in the same way.
+
 ---
 
 ### 2. Bagging and the Need for Random Forests
@@ -104,6 +109,14 @@ flowchart TD
 - Bags are all subsets of the same data, so they look alike → the same top feature wins at the root every time → the **trees come out very similar (correlated)**.
 - Similar trees make **weak aggregation**: averaging copies of the same mistake does not help much.
 - ★ Fix: force the trees to be **different** → **random forest**.
+
+#### Practical points from the live class
+- **The base models need not be trees.** In the lecturer's example, bagging is given a decision tree, an SVM and a kNN. Each gets its own random sample, all are trained **in parallel**, and the final class is the majority vote (tree 0, SVM 0, kNN 1 → **0**). You can also use many copies of one model type with different hyperparameters.
+- ★ **Random forest = bagging where every model is a decision tree.** Swap one tree for logistic regression and it is no longer a random forest.
+- **Rows**: each sample is drawn **with replacement**, so rows can repeat.
+- **Regression**: average the predicted values. **Classification**: majority vote.
+
+> **Added note:** in scikit-learn, `BaggingClassifier` bags many copies of **one** base estimator. Mixing different model types (tree + SVM + kNN) is done with a **voting ensemble** (`VotingClassifier`). The combining idea is the same.
 
 ---
 
@@ -155,6 +168,14 @@ flowchart TD
 
 - **Interpretability slides**: one decision tree is highly interpretable → bagged trees less → random forest even less (you would have to trace 100 trees).
 
+#### Practical points from the live class
+- ★ **Why sample features as well as rows?** Not every feature is useful (100 features does not mean 100 good ones), and a tree fed everything gets complex. If every tree sees the same features, many trees come out with the **same structure**, so voting adds nothing. Giving each tree different rows **and** different features makes the 500 trees see very different data. If they still agree, the answer is more likely to be right.
+- **Two levels of randomness** (the reason it is called a black box):
+    1. **Rows**: each sample has about `n` rows, with repeats, so sample sizes differ slightly.
+    2. **Features**: each tree gets a different subset (tree 1 might get 60 features, tree 2 75). A feature is not repeated **within** a tree; rows can be.
+- **Can we still explain it?** You cannot list the features each of 500 trees used. But a forest has **feature importance**: the **average over all the trees**, so it is stable. If annual income is used as the top feature by about 400 of 500 trees, it gets a high importance.
+- **Key hyperparameters** (the same names as for a decision tree): number of trees (`n_estimators`, controls ensemble size and cost), `max_features` (features considered at each split), `max_depth`, `min_samples_split`.
+
 ---
 
 ### 4. Boosting and AdaBoost: A Sequential Approach to Learning
@@ -192,6 +213,36 @@ flowchart TD
 - AdaBoost was proposed in **1997**. Other well-known boosting algorithms: **gradient boosting, XGBoost, LightGBM**.
 - Homework from the lecture: check in scikit-learn how many trees AdaBoost uses by default.
 
+#### Practical points from the live class
+- **Boosting in plain words**: the **whole training set** goes to Model 1 (no bootstrap samples, no feature subsets). Model 1 is a **weak learner**: a plain baseline model with no tuning. Its mistakes get **higher weights** (weights are just positive numbers), so Model 2 pays more attention to those points. Model 2 makes fewer mistakes, the still-wrong points get heavier again, and so on to Model 50. The last model has learned the most from everyone's mistakes. It is the best of the chain, though not perfect.
+
+```mermaid
+flowchart LR
+    A["Full training data"] --> B["Model 1<br/>weak learner"]
+    B --> C["Errors get<br/>higher weights"]
+    C --> D["Model 2<br/>focuses on those errors"]
+    D --> E["Weights updated again"]
+    E --> F["Model 3 ... Model N"]
+    F --> G["Weighted vote<br/>= final prediction"]
+```
+
+> **Added note:** the lecturer simplified the weights as "1 for correct, rising for wrong". In standard AdaBoost all samples **start with equal weight** (1/n), the misclassified ones are raised and the rest lowered, then the weights are renormalised.
+
+- ★ **Does boosting overfit?** Yes, it can, because the models keep learning the training mistakes (this includes noise). Controls: **XGBoost** has **regularisation** parameters (L1 and L2 penalties and a minimum-gain-to-split `gamma`), plus the **learning rate** and the **number of rounds**.
+
+> **Added note:** the lecture called `alpha` the learning rate. In XGBoost the learning rate is `eta` (`learning_rate`); `alpha` is the **L1** penalty, `lambda` the **L2** penalty, and `gamma` the minimum loss reduction needed to split.
+
+- **Boosting family**: AdaBoost, gradient boosting, **XGBoost** (extreme gradient boosting), **LightGBM** (light gradient boosting), **CatBoost** (categorical boosting). The mechanism is the same; the details differ (for example, XGBoost offers regularisation parameters). **By default these libraries use decision trees** as the weak learners. To boost other model types, build a **custom pipeline** of models yourself.
+- **Weighted vote** (boosting) vs **majority vote** (bagging): models with better performance get more say in the final answer.
+- **Is boosting always better than bagging? No.** There is no rule that one method wins for every dataset. Bagging gives each model a very different data distribution (a wide variety of row and feature combinations); boosting keeps re-working the same data.
+- **Exam analogy** (the lecturer's): **bagging** = sitting 10 different mock tests with different questions before the real exam. **Boosting** = taking one very exam-like paper again and again, fixing your mistakes each time. Both help.
+
+| Comparison point | Bagging | Boosting |
+|---|---|---|
+| Data handling | bootstrap samples | the same data, with **re-weighted** observations; no samples created |
+| Combination | majority vote | weighted vote |
+| Parallelism | highly parallelisable | essentially sequential |
+
 #### Bagging vs boosting
 | | Bagging (e.g. random forest) | Boosting (e.g. AdaBoost) |
 |---|---|---|
@@ -213,3 +264,41 @@ flowchart TD
     C --> C1["AdaBoost<br/>(stumps)"]
     C --> C2["Gradient boosting, XGBoost, LightGBM"]
 ```
+
+---
+
+### 5. Hands-On: Random Forest vs AdaBoost
+
+*(Covered in the live class; the recorded videos do not go into this.)*
+
+#### Practical workflow for ensembles
+```mermaid
+flowchart TD
+    A["Split into train / validation / test"] --> B["Build a baseline model"]
+    B --> C["Evaluate"]
+    C --> D["Hyperparameter-tune the estimators"]
+    D --> E["Compare and keep the best"]
+```
+
+- **Classification**: look at accuracy **together with** precision, recall, F1 and ROC AUC.
+- **Regression**: MAE, MSE, RMSE, R², adjusted R².
+
+#### Demo: bank marketing data (`bank-full.csv`)
+- **Set-up**: inspect data types, missing values and **class imbalance**; rename the target; drop unneeded columns; split numeric and categorical features.
+- **Preprocessing pipeline** (a `ColumnTransformer`): numeric → **median** imputation; categorical → **most-frequent (mode)** imputation, then **one-hot encoding**.
+- **Split**: 80% train / 20% test with `stratify=y`, so the class proportions stay the same in both parts.
+- **Random forest**: 150 trees, `class_weight="balanced"`, `n_jobs=-1` (use all CPU cores). **AdaBoost**: decision-tree base estimator, 100 sequential trees, learning rate 0.5. **Neither was hyperparameter-tuned**, so the numbers are only a baseline.
+
+| Metric | Result |
+|---|---|
+| Accuracy | random forest higher (about 89%) |
+| Precision | **AdaBoost** higher |
+| Recall, F1, ROC AUC | **random forest** higher |
+
+- ★ The data is **imbalanced**, so accuracy flatters the model. Precision, recall and F1 matter more, and most wrong predictions come from the **minority class**. Random forest had high precision but modest recall, so it missed many real positives (**false negatives**).
+- **Feature importance** (`model.feature_importances_`, matched with the feature names from the preprocessing pipeline and sorted):
+    - **Random forest** ranked **balance** and **age** highest, then day, campaign, pdays.
+    - **AdaBoost** ranked **day** and **pdays** highest.
+    - Different algorithms weigh features differently, which is one reason their predictions differ. Importances can also change after tuning.
+
+> **Added note:** impurity-based importances tend to favour features with many distinct values (balance, age, day). Treat them as a guide, not proof of cause and effect.

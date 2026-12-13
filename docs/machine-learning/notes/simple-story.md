@@ -183,8 +183,79 @@ flowchart TD
 - **Bagging**: give each tree a random **bootstrap** sample (with replacement), train them independently, take a **majority vote**. No tree sees all the data, so none memorises it.
 - **Random forest** = bagging + a **random subset of features**, so the trees stop copying each other. Strong and robust, but memory-heavy and hard to interpret.
 - **Boosting**: start with **weak** models (decision stumps, depth 1). Each new model focuses on the samples the last one got wrong, and better models get a bigger say. **AdaBoost** is the basic version.
+- Bagging can mix model types; **random forest** is bagging where **every** model is a tree. Boosting libraries (**XGBoost**, **LightGBM**, **CatBoost**) use trees by default, and XGBoost adds **regularisation** to curb overfitting.
+- Neither is always better: compare them on your own data (on imbalanced data, look at precision, recall and F1, not accuracy).
 
 Go deeper: [Week 7, Ensemble Learning](../week-07-ensemble-learning/lesson-01-ensemble-learning.md)
+
+---
+
+### 8. Regression: predict a number
+Classification picks a category. **Regression predicts a number**: *how much profit will this startup make? what will this flat cost?*
+
+```mermaid
+flowchart TD
+    A["Pick a line<br/>y = θ0 + θ1·x"] --> B["Measure the error<br/>(cost function)"]
+    B --> C["Nudge θ0, θ1 downhill<br/>(gradient descent)"]
+    C --> D{"Error stopped<br/>shrinking?"}
+    D -->|"no"| B
+    D -->|"yes"| E["Best-fit line"]
+```
+
+- The model is a **line** (one feature) or a **plane** (many features). The numbers it learns are the **intercept** and the **coefficients** (weights). A bigger coefficient means the feature matters more, once features are scaled.
+- **Error**: for each point, predicted minus actual (the **residual**). Add up the **squared** errors and average them to get the **cost** (mean squared error). Squaring stops + and − errors cancelling, punishes big misses, and is smooth to optimise.
+- **Gradient descent**: like walking downhill in fog. Check the slope, take a small step down, repeat until you reach the bottom of the bowl. The **learning rate** is the step size: too small is slow, too big overshoots.
+- **Before fitting**: encode categories, scale features, and avoid features that strongly overlap with each other. The assumptions are **linearity, independence, constant spread of residuals and no multicollinearity**.
+- **How good is it?** MAE, MSE and RMSE (smaller is better, but no fixed threshold) and **R²** (the share of variation explained, higher is better).
+
+Go deeper: [Week 8, Linear Regression](../week-08-regression/lesson-01-linear-regression.md)
+
+---
+
+### 9. Clustering: find the groups when there are no answers
+So far every example had an answer key. In **clustering** there is **no label**: the algorithm just finds **groups of similar points**.
+
+```mermaid
+flowchart LR
+    A["Unlabelled data"] --> B["Scale the features"]
+    B --> C["Measure distance<br/>between points"]
+    C --> D["Group nearby points"]
+    D --> E["Judge the groups<br/>(silhouette and others)"]
+```
+
+- **Goal**: points **in** a cluster are very alike; points in **different** clusters are very different. *Mall example: bargain shoppers (many cheap items) vs luxury buyers (one very expensive item).*
+- **Similarity is a choice**: the same students group differently by department, gender or hostel. The same data can show 2, 4 or 6 clusters depending on how closely you look.
+- **Ways to cluster**: **hard** (one cluster per point) vs **soft** (a point can partly belong to several); **flat** (k-means) vs **hierarchical** (a tree called a dendrogram).
+- **Shapes of clusters**: centre-based (round, like k-means), connected chains, or dense regions (DBSCAN, any shape).
+- **Distance**: Euclidean (straight line), Manhattan (city blocks), cosine (angle, used for text). **Scale first**, otherwise big numbers dominate.
+- **No best algorithm**: try several and compare with the **silhouette score** (higher is better), Davies-Bouldin (lower is better) or Calinski-Harabasz (higher is better).
+- **Watch out for**: huge data (distances between every pair), many features, and clusters that **drift** over time.
+- Uses: customer segmentation, grouping documents, recommendations, creating labels for other models.
+
+Go deeper: [Week 9, Introduction to Clustering](../week-09-introduction-to-clustering/lesson-01-introduction-to-clustering.md)
+
+---
+
+### 10. K-means: the simplest way to cluster
+You choose **k**. K-means places **k centres**, then repeats two moves until nothing changes.
+
+```mermaid
+flowchart TD
+    A["Drop k centroids at random"] --> B["Every point joins its<br/>nearest centroid"]
+    B --> C["Move each centroid to the<br/>average of its points"]
+    C --> D{"Anything changed?"}
+    D -->|"yes"| B
+    D -->|"no"| E["Done"]
+```
+
+- **What it minimises**: the **sum of squared distances** from each point to its centroid (SSE). Each round the SSE can only go down or stay the same, so it **always stops**.
+- **But** it is greedy, so it may stop at a **mediocre** answer that depends on the random start, and it **never warns you**.
+- **Fixes**: run it many times and keep the lowest SSE, or use **k-means++** to spread the starting centroids out.
+- **Weak spots**: you must pick **k**; it likes **round, similar-sized, similar-density** clusters; **outliers** drag centroids; empty clusters can appear. A bigger `k` plus **merging** afterwards can rescue odd shapes.
+- **Good habits**: **scale** the features, remove outliers, choose `k` with the elbow method or the silhouette score, and ask a **domain expert** whether the clusters make sense.
+- Fast (cost grows linearly with the number of points), simple, and a sensible first clustering to try.
+
+Go deeper: [Week 10, K-means Clustering](../week-10-k-means-clustering/lesson-01-k-means-clustering.md)
 
 ---
 
@@ -229,3 +300,25 @@ Go deeper: [Week 7, Ensemble Learning](../week-07-ensemble-learning/lesson-01-en
 | Boosting / AdaBoost | A chain of weak models, each fixing the last one's mistakes |
 | Decision stump | A decision tree of depth 1 (a weak learner) |
 | Bias / variance | Error from a model too simple / too sensitive to the data |
+| Hypothesis function | The function `F(x)` the model learns to predict `y` |
+| Intercept / coefficient (weight) | Where the line starts / how much `y` moves per unit of `x` |
+| Residual | Prediction error of one data point (predicted minus actual) |
+| Cost function (MSE) | Average squared error; the number we try to minimise |
+| Gradient descent | Repeated small steps downhill on the cost until the minimum |
+| Learning rate (α) | Size of each step in gradient descent |
+| Multicollinearity | Predictors that are strongly correlated with each other |
+| R² | Share of the target's variation the model explains (higher is better) |
+| Clustering / cluster | Grouping unlabelled points by similarity / one such group |
+| Unsupervised learning | Learning from data that has no labels |
+| Hard / soft clustering | One cluster per point / a point can belong to several |
+| Dendrogram | Tree showing how hierarchical clustering merges or splits groups |
+| Centroid | The average point of a cluster |
+| Proximity (distance) matrix | Table of the distance between every pair of points |
+| Cosine similarity | How similar the direction of two vectors is (1 = same) |
+| Silhouette score | How well each point fits its own cluster vs the next nearest (higher is better) |
+| Cluster drift | Groups changing over time, so the model needs recalibrating |
+| k-means | Clustering that repeats "assign to nearest centroid, move centroid to the mean" |
+| SSE | Sum of squared distances from points to their centroids; k-means minimises it |
+| Local / global optimum | A good-enough answer reached from one start / the best possible answer |
+| k-means++ | A smarter, spread-out choice of starting centroids |
+| Elbow method | Plotting SSE against `k` and picking where the drop flattens |
