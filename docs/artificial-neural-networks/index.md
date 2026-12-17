@@ -62,6 +62,15 @@ title: Overview
 - [Lesson 4: Practical Strategies for Good Generalisation](week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation.md)
 - [Lesson 5: Module Summary](week-07-regularisation-and-generalisation/lesson-05-module-summary.md)
 
+**Week 8: Convolutional Neural Networks**
+
+- [Lesson 1: Introduction to Convolutional Neural Networks](week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks.md)
+- [Lesson 2: The Convolution Operation](week-08-convolutional-neural-networks/lesson-02-the-convolution-operation.md)
+- [Lesson 3: Filters, Stride, Padding and Pooling](week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling.md)
+- [Lesson 4: Building a CNN](week-08-convolutional-neural-networks/lesson-04-building-a-cnn.md)
+- [Lesson 5: CNN Architectures](week-08-convolutional-neural-networks/lesson-05-cnn-architectures.md)
+- [Lesson 6: Module Summary](week-08-convolutional-neural-networks/lesson-06-module-summary.md)
+
 **Notes**
 
 - [From ANN to LLMs: Parameters, Layers, Activations and Training](notes/from-ann-to-llms.md)

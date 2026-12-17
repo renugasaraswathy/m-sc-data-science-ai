@@ -158,6 +158,31 @@ Go deeper: [Week 7, Generalisation, Underfitting, Overfitting and Bias-Variance]
 
 ---
 
+### 6. Images need a smarter network
+A fully connected network treats an image as a flat list of numbers. It ignores which pixels are neighbours and needs **millions of weights**. A **convolutional neural network (CNN)** uses what we know about images: patterns are **local** and **repeat** everywhere.
+
+```mermaid
+flowchart LR
+    A["Image"] --> B["Conv + ReLU<br/>(slide small filters)"]
+    B --> C["Pool<br/>(shrink)"]
+    C --> D["Repeat<br/>(edges → shapes → objects)"]
+    D --> E["Flatten"]
+    E --> F["Fully connected<br/>layers"]
+    F --> G["Prediction"]
+```
+
+- **Filter (kernel)**: a tiny grid of learnable weights, like a pattern detector. It **slides** over the image; at each spot it multiplies and adds to say "how much does this patch look like my pattern?".
+- **Weight sharing**: the **same** filter is used at every position, so the pattern is found **wherever** it is, with far fewer parameters.
+- **Feature map**: the grid of responses from one filter. **One filter = one feature map.** A layer has many filters, so its output **depth = number of filters**.
+- **Stride** (how far the filter jumps) and **padding** (zeros around the border) control the **output size**. **Pooling** (keep the max or average of a small region) shrinks the map and ignores tiny shifts.
+- Going deeper, the picture gets **smaller but richer**: early layers see edges, middle layers textures, deep layers object parts.
+- **Flatten**, then ordinary fully connected layers make the final decision. Filters are learned by the same **backprop + optimiser** loop as any other weight.
+- **Famous models**: **LeNet** (CNNs work) → **AlexNet** (they scale, with ReLU, GPUs and dropout) → **VGG** (depth helps) → **ResNet** (skip connections make very deep networks trainable) → **MobileNet / EfficientNet** (small and efficient).
+
+Go deeper: [Week 8, Introduction to CNNs](../week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks.md) · [Week 8, The Convolution Operation](../week-08-convolutional-neural-networks/lesson-02-the-convolution-operation.md) · [Week 8, Filters, Stride, Padding and Pooling](../week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling.md) · [Week 8, Building a CNN](../week-08-convolutional-neural-networks/lesson-04-building-a-cnn.md) · [Week 8, CNN Architectures](../week-08-convolutional-neural-networks/lesson-05-cnn-architectures.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
@@ -193,3 +218,14 @@ Go deeper: [Week 7, Generalisation, Underfitting, Overfitting and Bias-Variance]
 | Early stopping / patience | Stopping when validation stops improving / how many epochs to wait first |
 | Checkpoint | A saved copy of the model's weights during training |
 | Data augmentation | Creating label-preserving variations of training examples |
+| CNN | Convolutional neural network: a network that slides small shared filters over an image |
+| Filter / kernel | A small grid of learnable weights that detects one pattern |
+| Convolution | Sliding a filter over the input, multiplying and adding at each position |
+| Feature map | The grid of responses from one filter (where its pattern appears) |
+| Channel | One layer of depth in an image or feature map (RGB has 3) |
+| Weight sharing | Reusing the same filter at every position |
+| Stride | How many pixels the filter moves each step |
+| Padding | Extra border pixels (usually zeros) around the input |
+| Pooling | Summarising a small region by its max or average |
+| Flatten | Reshaping feature maps into one long vector |
+| Residual (skip) connection | Adding a layer's input to its output so deep networks train easily |
