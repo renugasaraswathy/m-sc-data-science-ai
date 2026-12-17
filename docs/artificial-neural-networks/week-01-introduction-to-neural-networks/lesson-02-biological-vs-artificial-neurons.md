@@ -96,3 +96,29 @@ flowchart LR
   votes become the input evidence for the next committee, which asks more complex
   questions, until the final layer can answer the real question (e.g. "is this a
   cat?").
+
+#### Why not all the same weights? *(added for intuition)*
+- Nobody tells a layer what each neuron should look at. The specialisation is
+  **emergent**: it comes from random starting weights plus gradient descent.
+- If every neuron in a layer started with the **same weights**, they would give the same
+  output, receive the same gradient, and get the same update. They would stay exact
+  copies forever, so a layer of 100 neurons would act like one neuron (the
+  **symmetry problem**). In the analogy: a committee where every voter has the same
+  opinion.
+
+```mermaid
+flowchart LR
+    A["Random different<br/>starting weights"] --> B["Different outputs<br/>per neuron"]
+    B --> C["Different gradients<br/>per neuron"]
+    C --> D["Different updates"]
+    D --> E["Neurons specialise in<br/>different patterns"]
+```
+
+- Only the **weights** need to be random. Biases can start at 0.
+- Initialising everything to 0 is the worst case: identical neurons, and often zero
+  gradients, so nothing learns.
+- ★ The loss function then rewards each neuron for finding something useful, which is
+  how the "committee of specialists" forms. In practice roles are often messy and
+  overlapping; the clean "edge detector" picture is most true for early layers of image
+  models.
+- Go deeper: [Week 5, Lesson 3: Gradient Flow and Initialisation](../week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation.md) (Xavier and He initialisation choose the *scale* of the randomness).

@@ -55,6 +55,11 @@ flowchart LR
   extract from raw data.
 - The model only learns parameters, not representations — it can't discover its own
   way of representing the data.
+- Weak on **unstructured data** (pixels, audio, free text): there are no ready-made
+  columns, and a single pixel means nothing on its own.
+- No **hierarchy of concepts**: nothing builds pixels → edges → shapes → objects.
+- Each domain needs its own hand-built feature pipeline, so work doesn't transfer.
+- Performance **plateaus** as data grows, while large networks keep improving.
 
 #### Deep Learning
 - Deep Learning = Machine Learning with deep neural networks: networks built from
@@ -66,6 +71,38 @@ flowchart LR
     - High-dimensional representation learning
     - End-to-end differentiable optimization
     - Large-scale optimization with millions of parameters
+
+#### Classical ML vs ANN: why move to ANNs
+- ★ ANNs are not "better ML". They trade **simplicity and interpretability** for the
+  ability to **learn features from raw data**.
+
+```mermaid
+flowchart LR
+    subgraph T["Classical ML"]
+        direction LR
+        A1["Raw data"] --> A2["Human designs features"] --> A3["Model: features → output"]
+    end
+    subgraph N["ANN / deep learning"]
+        direction LR
+        B1["Raw data"] --> B2["Layers learn features"] --> B3["Output"]
+    end
+```
+
+| | Classical ML | ANN |
+|---|---|---|
+| Features | Hand-crafted | Learned by the layers |
+| Best on | Small/medium **tabular** data | Images, text, audio, very large datasets |
+| Data needed | Hundreds to thousands of rows can work | Usually a lot |
+| Compute | Light, trains in seconds | Heavy, often GPUs |
+| Interpretability | Often good (trees, coefficients) | Mostly a black box |
+| Tuning | Few knobs | Many (architecture, learning rate, initialisation, ...) |
+
+- Example: predicting which A/B test variant wins from a table of metrics (conversion,
+  sessions, device split) is tabular, so gradient-boosted trees or regression usually beat
+  an ANN and are easier to explain. Classifying experiment hypothesis text or reading
+  screenshots has no ready-made columns, so an ANN (or a pretrained model) fits.
+- The ideas are old (the perceptron dates from the 1950s). They became practical once
+  **data, GPUs and training tricks** arrived together (see section 2 below).
 
 #### Relationship between AI, ML and DL
 - Each is nested inside the one before it — DL is a subset of ML, which is a subset
