@@ -203,6 +203,63 @@ Go deeper: [Week 9, Sequence Models and Why Feed-Forward Fails](../week-09-seque
 
 ---
 
+### 8. Is it any good? Evaluating honestly
+Training is not the finish line. **Accuracy alone can fool you**, so we check four things.
+
+```mermaid
+flowchart LR
+    A["Correct?<br/>precision, recall, F1"] --> B["Confident honestly?<br/>calibration"] --> C["Stable?<br/>robustness"] --> D["Unsure when it should be?<br/>uncertainty"]
+```
+
+- Draw the **confusion matrix** and read every metric off it. Metrics change with the **threshold**.
+- Watch **training vs validation loss**: when validation loss turns up, the model is overfitting (accuracy often hides it). **Flat minima** generalise better than **sharp** ones.
+- **Calibration**: "80% sure" should be right about 80% of the time. A reliability curve and **ECE** measure it, **temperature scaling** can fix it.
+- **Robustness**: add small noise to test inputs. A **gradual** decline is healthy, a **sharp collapse** is not. **Entropy** of the softmax shows how unsure it is.
+
+Go deeper: [Week 10, Classification Metrics](../week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics.md) · [Week 10, Loss Surfaces and Overfitting](../week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting.md) · [Week 10, Calibration](../week-10-model-evaluation-and-performance-metrics/lesson-04-calibration.md) · [Week 10, Robustness and Uncertainty](../week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty.md)
+
+---
+
+### 9. Why isn't it learning? Diagnosing the inside
+When training goes wrong, look **inside**, in this order.
+
+| Check | Healthy | Warning sign |
+|---|---|---|
+| **Gradients** | every layer gets some | early layers near 0 (vanishing), huge spikes (exploding) |
+| **Activations** | spread out, ~40-60% zeros for ReLU | most ReLUs dead, sigmoid/tanh piled at the limits |
+| **Weights** | similar across layers, smooth norm growth | flat norm (frozen layer), rapid growth (unstable) |
+
+- Most problems are found in the first two checks, and the **learning rate is the first suspect**. Then initialisation, normalisation, gradient clipping.
+- **TensorBoard** shows these signals live, and **experiment tracking** keeps a record of every run.
+
+Go deeper: [Week 11, Gradient Flow](../week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics.md) · [Week 11, Activations](../week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics.md) · [Week 11, Parameters](../week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics.md) · [Week 11, Debugging Workflow](../week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools.md)
+
+---
+
+### 10. Tuning the knobs, and making it repeatable
+Only a few **hyperparameters** matter: **learning rate** (first!), **batch size**, **model size** and **regularisation**. They interact.
+
+- **Learning rate**: too small is slow, too big diverges. **Batch size**: small is noisy, large is smooth.
+- Don't tune by hand: **grid search** (every combination, wasteful), **random search** (a good default), **Bayesian optimisation** (learns from past trials: Optuna, Hyperopt).
+- Tune on the **validation** set, use **early stopping**, save the **best checkpoint**, and touch the **test set once**.
+- **Reproducibility**: fix **seeds** and **splits**, log the settings. Start with a **simple baseline**.
+
+Go deeper: [Week 12, Learning Rate and Batch Size](../week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size.md) · [Week 12, Automated Search](../week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search.md) · [Week 12, Reproducibility and Workflow](../week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow.md)
+
+---
+
+### 11. Can we trust it? Explanations, fairness and what's next
+A black-box model needs a reason, and it must treat groups fairly.
+
+- **Interpretable** models are understandable by design (linear model, small tree). **Explainable** means adding **post-hoc** tools to a complex model.
+- Tools: **saliency maps** and **Grad-CAM** (where the model looked), **LIME** and **SHAP** (which features pushed this prediction). They show **influence, not cause**.
+- **Bias** comes mostly from data. **Accuracy is not fairness**: compare results **per group** (demographic parity, equal opportunity, equalised odds) and mitigate in the data, training or decisions.
+- Looking ahead: **transformers**, **diffusion models**, and a push for **efficiency, multimodality and responsibility**.
+
+Go deeper: [Week 13, Explainability Methods](../week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods.md) · [Week 13, Bias and Fairness](../week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai.md) · [Week 13, Emerging Trends](../week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
@@ -259,3 +316,24 @@ Go deeper: [Week 9, Sequence Models and Why Feed-Forward Fails](../week-09-seque
 | Gate | A learned 0-to-1 switch controlling how much information passes |
 | Attention | Weighting every part of the sequence by how relevant it is right now |
 | Transformer | A model built only on attention, processing the whole sequence in parallel |
+| Confusion matrix | A 2x2 table of right and wrong predictions for each class |
+| Precision / recall / F1 | How often "positive" is right / how many real positives were caught / their balance |
+| Flat / sharp minimum | A wide, forgiving valley / a narrow pit in the loss surface |
+| Calibration | Whether stated confidence matches how often the model is right |
+| ECE | Expected calibration error: the average gap between confidence and accuracy |
+| Temperature scaling | Softening the logits to fix overconfidence without changing accuracy |
+| Perturbation / sensitivity curve | A small input change / accuracy plotted against noise strength |
+| Entropy | How spread out the probabilities are (high = unsure) |
+| Vanishing / exploding gradients | Gradients shrinking to nothing / blowing up as they go backwards |
+| Dead ReLU / saturation | A neuron stuck outputting 0 / sigmoid or tanh stuck at its limits |
+| Weight norm | One number summarising the size of a layer's weights |
+| TensorBoard | A live dashboard for loss, gradients and weights during training |
+| Hyperparameter | A setting you choose before training (learning rate, batch size) |
+| Batch size | How many samples are used for one gradient update |
+| Grid / random / Bayesian search | Try all combinations / random ones / use past results to choose the next |
+| Seed / reproducibility | A fixed starting point for randomness / getting the same result on a rerun |
+| Interpretability / explainability | Understandable by design / explained after training |
+| Saliency map / Grad-CAM | Heat map of input pixels / of image regions that drove the answer |
+| LIME / SHAP | Local surrogate model / game-theory credit for each feature's push |
+| Fairness metric | A per-group measure such as demographic parity or equal opportunity |
+| Transformer / diffusion model | Attention-only sequence model / generator that denoises step by step |

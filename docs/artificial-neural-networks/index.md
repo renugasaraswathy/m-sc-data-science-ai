@@ -80,6 +80,42 @@ title: Overview
 - [Lesson 5: Attention and Transformers](week-09-sequence-models/lesson-05-attention-and-transformers.md)
 - [Lesson 6: Module Summary](week-09-sequence-models/lesson-06-module-summary.md)
 
+**Week 10: Model Evaluation and Performance Metrics**
+
+- [Lesson 1: Introduction to Model Evaluation](week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation.md)
+- [Lesson 2: Why Evaluation Matters and Classification Metrics](week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics.md)
+- [Lesson 3: Loss Surfaces, Minima and Overfitting Patterns](week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting.md)
+- [Lesson 4: Calibration](week-10-model-evaluation-and-performance-metrics/lesson-04-calibration.md)
+- [Lesson 5: Robustness and Uncertainty](week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty.md)
+- [Lesson 6: Module Summary](week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary.md)
+
+**Week 11: Model Diagnostics and Debugging**
+
+- [Lesson 1: Introduction to Model Diagnostics](week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics.md)
+- [Lesson 2: Gradient Flow Diagnostics](week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics.md)
+- [Lesson 3: Activation Diagnostics](week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics.md)
+- [Lesson 4: Parameter Diagnostics](week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics.md)
+- [Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking](week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools.md)
+- [Lesson 6: Module Summary](week-11-model-diagnostics-and-debugging/lesson-06-module-summary.md)
+
+**Week 12: Hyperparameter Tuning and Experiment Control**
+
+- [Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control](week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning.md)
+- [Lesson 2: Learning Rate and Batch Size](week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size.md)
+- [Lesson 3: Automated Hyperparameter Search](week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search.md)
+- [Lesson 4: Running a Hyperparameter Tuning Experiment](week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment.md)
+- [Lesson 5: Reproducibility and a Systematic Experimentation Workflow](week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow.md)
+- [Lesson 6: Module Summary](week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary.md)
+
+**Week 13: Explainability, Responsible AI and Future Trends**
+
+- [Lesson 1: Introduction to Explainability, Responsible AI and Future Trends](week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai.md)
+- [Lesson 2: Why Explainability Matters](week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters.md)
+- [Lesson 3: Explainability Methods](week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods.md)
+- [Lesson 4: Bias, Fairness and Responsible AI](week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai.md)
+- [Lesson 5: Emerging Trends in Deep Learning](week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning.md)
+- [Lesson 6: Module Summary and Course Wrap-up](week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary.md)
+
 **Notes**
 
 - [From ANN to LLMs: Parameters, Layers, Activations and Training](notes/from-ann-to-llms.md)
