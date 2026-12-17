@@ -46,6 +46,10 @@ title: Overview
 
 - [Lesson 1: K-means Clustering](week-10-k-means-clustering/lesson-01-k-means-clustering.md)
 
+**Week 11: Hierarchical Clustering**
+
+- [Lesson 1: Hierarchical Clustering](week-11-hierarchical-clustering/lesson-01-hierarchical-clustering.md)
+
 **Notes**
 
 - [The Simple Story](notes/simple-story.md)

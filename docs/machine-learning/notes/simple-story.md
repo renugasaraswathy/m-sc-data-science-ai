@@ -254,8 +254,35 @@ flowchart TD
 - **Weak spots**: you must pick **k**; it likes **round, similar-sized, similar-density** clusters; **outliers** drag centroids; empty clusters can appear. A bigger `k` plus **merging** afterwards can rescue odd shapes.
 - **Good habits**: **scale** the features, remove outliers, choose `k` with the elbow method or the silhouette score, and ask a **domain expert** whether the clusters make sense.
 - Fast (cost grows linearly with the number of points), simple, and a sensible first clustering to try.
+- **Choosing `k`**: plot the SSE for `k = 1…10` and take the **elbow**, and/or take the `k` with the best **silhouette score**. If the plot shows the groups **mixing**, k-means is a poor fit whatever `k` you pick (try DBSCAN for odd shapes, a Gaussian mixture for overlap).
 
 Go deeper: [Week 10, K-means Clustering](../week-10-k-means-clustering/lesson-01-k-means-clustering.md)
+
+---
+
+### 11. Hierarchical clustering: build the whole tree, then cut it
+No `k` needed up front. Build a **tree of nested clusters** (a dendrogram), then **cut it** at the level you want (*Earth → continents → countries → states*).
+
+```mermaid
+flowchart TD
+    A["Hierarchical clustering"] --> B["Agglomerative (bottom-up)<br/>every point alone, keep merging<br/>the two closest clusters"]
+    A --> C["Divisive (top-down)<br/>one big cluster, keep splitting<br/>(bisecting k-means)"]
+    B --> D["Dendrogram"]
+    C --> D
+    D --> E["Cut at a big vertical gap<br/>= number of clusters"]
+```
+
+- **Dendrogram**: leaves are the points; the height of a merge shows how **different** the merged groups were. Low merge = similar, high merge = dissimilar.
+- **Bisecting k-means**: split the cluster with the **highest SSE** in two using k-means, again and again. It is **greedy**: a split can never be undone.
+- **Agglomerative** needs a **proximity matrix** (distance between every pair) and a rule for the distance between two *clusters*, the **linkage**:
+    - **Single**: closest pair (finds odd shapes, but chains and hates noise).
+    - **Complete**: farthest pair (compact clusters, less noise-sensitive).
+    - **Average**: mean of all pairs. **Ward**: merge the pair that raises SSE the least.
+- **Choosing the number of clusters**: cut through the **longest vertical gap**, then cross-check with the **silhouette score** and the elbow method.
+- **Costs**: at least `n²` time and memory, so it **does not scale** to huge data. **Scale** the features first and watch outliers.
+- *Running example*: group shoppers on **recency, frequency and spend** (RFM) and cut the dendrogram into 4 customer segments.
+
+Go deeper: [Week 11, Hierarchical Clustering](../week-11-hierarchical-clustering/lesson-01-hierarchical-clustering.md)
 
 ---
 
@@ -322,3 +349,8 @@ Go deeper: [Week 10, K-means Clustering](../week-10-k-means-clustering/lesson-01
 | Local / global optimum | A good-enough answer reached from one start / the best possible answer |
 | k-means++ | A smarter, spread-out choice of starting centroids |
 | Elbow method | Plotting SSE against `k` and picking where the drop flattens |
+| Agglomerative / divisive | Hierarchical clustering built bottom-up (merge) / top-down (split) |
+| Bisecting k-means | Divisive clustering: repeatedly split the highest-SSE cluster with k-means (`k = 2`) |
+| Linkage | The rule for the distance between two clusters (single, complete, average, Ward) |
+| Ward's method | Merge the two clusters whose union raises the total SSE the least |
+| Inertia / WCSS | scikit-learn's name for k-means' within-cluster sum of squares (SSE) |

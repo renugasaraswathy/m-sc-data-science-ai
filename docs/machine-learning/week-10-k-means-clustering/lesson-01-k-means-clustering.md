@@ -64,6 +64,19 @@ Any one, or a combination, of:
 
 > **Added note:** the lecturer quotes scikit-learn's default maximum as 100. In current scikit-learn the default `max_iter` is **300**, and the default initialisation is **k-means++**.
 
+#### Practical points from the live class
+- **Intuition**: similarity = **proximity**. *Mall example*: a tight group of 5 customers who spend little on many items are **budget spenders**; others spend a lot on few items (**luxury**) or a moderate amount on a moderate number (**moderate**). With no labels, the pattern in the data separates them.
+- **Vs hierarchical**: hierarchical clustering builds a whole tree and you read `k` from it; k-means is the simplest method but you must pass **`k`** (the `n_clusters` hyperparameter) **before fitting**.
+- **Walk-through** (3 groups of ×, + and −, `k = 3`):
+    1. Start with a random split into 3 groups and compute each group's **centroid** (its geometric centre).
+    2. Measure the **Euclidean distance** from every point to every centroid. A point that is closer to another centroid is **mis-assigned**, so it moves to that cluster.
+    3. The clusters changed shape, so the **centroids shift**. Recompute the distances and reassign again.
+    4. Repeat until **no point changes cluster and the centroids stop moving**. That is **convergence**.
+- The assign-then-update loop is the **expectation / maximisation** idea (the lecturer's wording): assign points, then re-estimate the centres.
+- **Convergence** can take only 2 or 3 iterations on easy data.
+
+> **Added note:** the lecturer described the start as "randomly creating cluster boundaries". In the standard algorithm (and in the steps above) the random part is the **starting centroids**; the clusters then follow from nearest-centroid assignment.
+
 ---
 
 ### 2. K-means Objective Function and Convergence
@@ -106,6 +119,10 @@ flowchart LR
 - **Same data, different results**: with three natural clusters, a bad start can return three clusters that cut the data in the wrong places.
 - ⚠ **k-means gives no error for a bad result.** Even if you pass `k = 3` on data that is really one blob, it will happily return three clusters. In 2-D you can see this; in **n dimensions it is very hard to spot**.
 - So k-means is **sensitive to the initial centroids** and guarantees only a **local** optimum.
+
+#### Practical points from the live class
+- The objective is the **within-cluster sum of squares (WCSS)**. In scikit-learn it is called **`inertia_`**. A lower value means points sit closer to their centroids.
+- Why it never rises: with centroids fixed, picking the **nearest** centroid minimises each point's squared distance; with assignments fixed, the **mean** minimises the squared distance within each cluster. Neither step increases WCSS, and there are only finitely many assignments, so it settles at a **stable assignment (a local optimum)**.
 
 ---
 
@@ -152,6 +169,15 @@ k-means minimises SSE around centres, which gives it biases:
     - **Split "loose" clusters** (high SSE).
     - **Merge** clusters that are very close.
 
+#### Practical points from the live class
+- **Reproducibility**: run **multiple initialisations** and keep the fit with the **lowest inertia**; set **`random_state`** so results repeat; compare cluster profiles across runs.
+- **Outliers** pull the centroids, and **scaling** matters because it is distance-based.
+- **Shapes**: k-means suits **circular, spherical or elliptical** clusters. For irregular shapes use **DBSCAN** (density-based); for heavily **mixed** points use a **Gaussian mixture model** (soft clustering).
+- **Q&A: how do I know if the shape suits k-means?** Plot the data (the training data, in practice). If you could still see **separable groups with the colours removed**, k-means will work well. If the groups are curved, non-linear, or **overlap and mix**, k-means is unlikely to give a good result (not *always* a failure).
+- ★ **When unsure, try several algorithms**, tune each, and pick the one with the best **silhouette score**. Clustering has no confusion matrix; the silhouette score plays the role that F1 or accuracy plays in supervised learning.
+
+> **Added note:** the lecturer linked "huge data" to a big distance matrix. k-means only computes point-to-centroid distances (`N × K`), not all pairs, which is why it scales much better than hierarchical clustering (`N × N`).
+
 ---
 
 ### 4. Strengths, Limitations, Complexity and Best Practices
@@ -191,3 +217,38 @@ flowchart LR
 - **Choosing `k`**: use the **elbow method** and the **silhouette score** to find good candidates (covered in later modules).
 - **Initialise smartly** (k-means++) or **run several times**.
 - **Interpret the clusters with a domain expert**, to check the patterns make sense in context.
+
+---
+
+### 5. Choosing `k`, Workflow and a Worked Demo
+
+*(Covered in the live class.)*
+
+#### Elbow method
+```mermaid
+flowchart LR
+    A["For k = 1…10"] --> B["Fit k-means,<br/>record WCSS (inertia)"]
+    B --> C["Plot WCSS against k"]
+    C --> D["Pick the elbow:<br/>where the steep fall flattens"]
+```
+- WCSS **always falls** as `k` grows. The elbow is the point after which extra clusters barely reduce it.
+
+#### Silhouette coefficient
+- `s = (b − a) / max(a, b)`, where **`a`** = mean distance from the point to the **other points in its own cluster** and **`b`** = mean distance to the points of the **nearest other cluster**.
+- Well-separated data has `b > a`. **Near +1** = well separated, **near 0** = overlapping, **negative** = probably in the wrong cluster. Choose the `k` with the **highest** score.
+
+> **Added note:** the live class described `b` as the distance to the nearest cluster's **centroid**. The standard definition uses the **mean distance to that cluster's points**.
+
+#### Practical workflow
+1. Inspect feature meanings, missing values, outliers and duplicates.
+2. Choose features that represent similarity.
+3. **Scale** them (outliers have a big effect on a distance-based method).
+4. Pick `k` (elbow + silhouette), run k-means.
+5. **Summarise each cluster** (counts, averages) and record the preprocessing, `k` and random seed so it is reproducible.
+
+#### Worked demo: Online Retail customers (same data as the Week 11 lesson)
+- Cleaning: remove cancelled invoices (`InvoiceNo` starting with `C`), keep `Quantity > 0` and `UnitPrice > 0`; some `CustomerID` and `Description` values are missing and need handling.
+- Build **customer-level features** (recency, frequency, monetary, quantity, products), then **StandardScaler** (mean 0, standard deviation 1).
+- Loop `n_clusters` over 2…10 with `KMeans` (from `sklearn.cluster`), collect `inertia_` and silhouette scores, and plot both. **Both pointed to `k = 4`** (the elbow's steep drop ends around 4 to 5).
+- Fit `KMeans(n_clusters=4)`, then **profile each cluster** (mean of each feature, customers per cluster, average spend).
+- **Lesson from the plot**: the scatter plot showed the clusters **mixing** and not clearly separable, so k-means was **not a great fit** for this data even with a "best" `k`. This is where a GMM or another method could be tried.
