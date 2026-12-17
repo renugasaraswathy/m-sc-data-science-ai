@@ -71,6 +71,15 @@ title: Overview
 - [Lesson 5: CNN Architectures](week-08-convolutional-neural-networks/lesson-05-cnn-architectures.md)
 - [Lesson 6: Module Summary](week-08-convolutional-neural-networks/lesson-06-module-summary.md)
 
+**Week 9: Sequence Models**
+
+- [Lesson 1: Introduction to Sequence Models](week-09-sequence-models/lesson-01-introduction-to-sequence-models.md)
+- [Lesson 2: Sequence Models and Why Feed-Forward Networks Fail](week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail.md)
+- [Lesson 3: Recurrent Neural Networks](week-09-sequence-models/lesson-03-recurrent-neural-networks.md)
+- [Lesson 4: LSTM and GRU](week-09-sequence-models/lesson-04-lstm-and-gru.md)
+- [Lesson 5: Attention and Transformers](week-09-sequence-models/lesson-05-attention-and-transformers.md)
+- [Lesson 6: Module Summary](week-09-sequence-models/lesson-06-module-summary.md)
+
 **Notes**
 
 - [From ANN to LLMs: Parameters, Layers, Activations and Training](notes/from-ann-to-llms.md)

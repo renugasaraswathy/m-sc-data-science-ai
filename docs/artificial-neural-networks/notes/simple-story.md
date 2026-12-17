@@ -183,6 +183,26 @@ Go deeper: [Week 8, Introduction to CNNs](../week-08-convolutional-neural-networ
 
 ---
 
+### 7. When order matters: sequences
+Text, speech and time series only make sense **in order** ("dog bites man" is not "man bites dog"). A feed-forward network sees all inputs at once, with **no memory**, so it cannot use order. **Sequence models** read **one step at a time** and carry a **memory** forward.
+
+```mermaid
+flowchart LR
+    A["RNN<br/>hidden state as memory"] --> B["LSTM / GRU<br/>gates decide what to keep"]
+    B --> C["Attention<br/>look back where it matters"]
+    C --> D["Transformer<br/>attention only, in parallel"]
+```
+
+- **RNN**: at each step, mix the **new input** with the **previous hidden state** (the memory), using the **same weights every step**. Training sends gradients **back through time**.
+- **Problem**: gradients **shrink** over many steps, so a plain RNN **forgets the early part** of a long sequence.
+- **LSTM**: adds a **cell state** (long-term memory) and **gates**: **forget** (what to drop), **input** (what to add), **output** (what to show). **GRU**: a lighter version with **two gates** and one state. Start with a GRU, move to an LSTM if you need more.
+- **Still limited**: steps must run **one after another** (slow), and the whole past is squeezed into **one fixed-size state**.
+- **Attention**: instead of remembering everything, the model **looks at all the words and weights the relevant ones**. A **transformer** uses attention **only**, reads the whole sequence **in parallel**, and powers modern generative AI.
+
+Go deeper: [Week 9, Sequence Models and Why Feed-Forward Fails](../week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail.md) · [Week 9, Recurrent Neural Networks](../week-09-sequence-models/lesson-03-recurrent-neural-networks.md) · [Week 9, LSTM and GRU](../week-09-sequence-models/lesson-04-lstm-and-gru.md) · [Week 9, Attention and Transformers](../week-09-sequence-models/lesson-05-attention-and-transformers.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
@@ -229,3 +249,13 @@ Go deeper: [Week 8, Introduction to CNNs](../week-08-convolutional-neural-networ
 | Pooling | Summarising a small region by its max or average |
 | Flatten | Reshaping feature maps into one long vector |
 | Residual (skip) connection | Adding a layer's input to its output so deep networks train easily |
+| Sequence model | A network that reads data in order, one step at a time, and keeps a memory |
+| RNN | Recurrent neural network: reuses one cell each step, passing a hidden state forward |
+| Hidden state | The network's running memory of the sequence so far |
+| Unrolling | Drawing an RNN as one copy of the cell per time step (same weights) |
+| BPTT | Backpropagation through time: gradients flow from later steps to earlier ones |
+| LSTM | RNN with a cell state and forget, input and output gates for long-term memory |
+| GRU | A lighter gated RNN with an update and a reset gate |
+| Gate | A learned 0-to-1 switch controlling how much information passes |
+| Attention | Weighting every part of the sequence by how relevant it is right now |
+| Transformer | A model built only on attention, processing the whole sequence in parallel |
