@@ -54,6 +54,14 @@ title: Overview
 - [Lesson 5: Stability and Convergence](week-06-optimisation-algorithms/lesson-05-stability-and-convergence.md)
 - [Lesson 6: Module Summary](week-06-optimisation-algorithms/lesson-06-module-summary.md)
 
+**Week 7: Regularisation and Generalisation**
+
+- [Lesson 1: Introduction to Regularisation and Generalisation](week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation.md)
+- [Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance](week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance.md)
+- [Lesson 3: Regularisation Techniques](week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques.md)
+- [Lesson 4: Practical Strategies for Good Generalisation](week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation.md)
+- [Lesson 5: Module Summary](week-07-regularisation-and-generalisation/lesson-05-module-summary.md)
+
 **Notes**
 
 - [From ANN to LLMs: Parameters, Layers, Activations and Training](notes/from-ann-to-llms.md)

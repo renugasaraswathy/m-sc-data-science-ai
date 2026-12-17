@@ -25,6 +25,15 @@ flowchart LR
 
 ---
 
+### Why neural networks at all?
+- **Classical ML** needs a human to design the features first (what to measure from the raw data). **Neural networks** learn their own features from raw data (pixels, text, audio).
+- The trade-off: they need more data and compute, and are harder to explain. On small **tabular** data, classical ML is often still the better choice.
+- They only took off once **data, GPUs and training tricks** arrived together.
+
+Go deeper: [Week 1, Evolution of AI, ML and Deep Learning](../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning.md)
+
+---
+
 ### 1. Build the guesser
 
 ```mermaid
@@ -69,7 +78,7 @@ flowchart RL
 ```
 
 - **Backpropagation** works backwards from the error and tells every weight "you pushed the answer too high, so go down a bit".
-- A **derivative** is the slope: how much the output changes if one input moves a little. The **gradient** is the slopes of all the weights together, the blame number telling you which way is downhill.
+- A **derivative** is the slope: how much the output changes if one input moves a little. The **gradient** is the slopes of all the weights together, the blame number telling you which way is downhill (its sign gives the direction, its size says how much that weight matters).
 - The **chain rule** makes backprop possible: to get a weight's blame, multiply the slopes of each step between that weight and the error.
 - A **computational graph** is the calculation drawn as boxes and arrows. The forward pass goes along the arrows, backprop goes back along them.
 - Two things can go wrong: the blame fades to nothing (**vanishing gradient**) or blows up (**exploding gradient**).
@@ -121,9 +130,38 @@ Go deeper: [Week 6, Gradient Descent and Momentum](../week-06-optimisation-algor
 
 ---
 
+### 5. Make it work on new data
+Low training loss is not the goal. A network can **memorise** its training data and fail on anything new. The goal is **generalisation**: doing well on data it has **never seen**.
+
+```mermaid
+flowchart LR
+    A["Train"] --> B["Compare training loss<br/>with validation loss"]
+    B --> C{"Both high?"}
+    C -->|"yes: UNDERfitting"| D["More capacity or better features"]
+    B --> E{"Training low,<br/>validation high?"}
+    E -->|"yes: OVERfitting"| F["Regularise"]
+```
+
+- **Split the data**: **train** (learn), **validation** (tune, and decide when to stop), **test** (one final honest check). For time-ordered data, split by **time**, never randomly.
+- **Underfitting** = too simple (high **bias**). **Overfitting** = too complex, memorises noise (high **variance**). Good models sit in between. You cannot calculate the sweet spot, so you **try configurations** and watch the validation curve.
+- **Symptoms of overfitting**: training loss keeps falling while validation loss flattens or **rises**, validation scores jump around, and the model is confident but fragile.
+- **The toolkit** (each attacks overfitting differently):
+    - **L2**: add a penalty on squared weights, so weights stay small. **L1**: penalise absolute weights, so some become exactly 0 (a simpler model).
+    - **Dropout**: randomly switch off neurons **during training only**, so none can be relied on alone.
+    - **Batch normalisation**: re-centre and re-scale the values between layers. Mainly for stable, faster training, with a side benefit for generalisation.
+    - **Early stopping**: stop when the validation loss stops improving and keep the best checkpoint. Do it always.
+    - **Data augmentation**: flip, rotate or otherwise vary examples **without changing the label**.
+- **Set-up matters too**: smaller batches add helpful noise, a tiny learning rate lets the model memorise, a huge model overfits.
+- **Don't pile everything on**. Diagnose first (underfit or overfit? data problem? too big a model?), then add **one technique at a time** and re-check the validation curve.
+
+Go deeper: [Week 7, Generalisation, Underfitting, Overfitting and Bias-Variance](../week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance.md) · [Week 7, Regularisation Techniques](../week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques.md) · [Week 7, Practical Strategies for Good Generalisation](../week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
+| Feature engineering | A human choosing what to measure from raw data (classical ML needs it, ANNs learn it) |
 | Weight | How much an input matters |
 | Layer | A group of neurons that pass answers forward together |
 | Activation | The bend between layers |
@@ -139,3 +177,19 @@ Go deeper: [Week 6, Gradient Descent and Momentum](../week-06-optimisation-algor
 | Initialisation | How the weights are set before training (Xavier, He) |
 | Epoch | One full pass over the training data |
 | Minimum / saddle / plateau | Valley bottom / flat but not a valley / very flat stretch |
+| Generalisation | Doing well on data the model has never seen |
+| Training / generalisation error | Error on the data it learned from / on unseen data |
+| Underfitting / overfitting | Too simple to learn the pattern / so flexible it memorises noise |
+| Model capacity | How expressive the network is (its depth and width) |
+| Bias / variance | Error from over-simple assumptions / from being too sensitive to the training data |
+| Validation / test set | Data for tuning and deciding when to stop / for one final check |
+| Regularisation | Constraining learning so the model prefers simpler solutions |
+| λ (lambda) | How strongly the penalty counts against fitting the data |
+| L2 (weight decay) / L1 | Penalty on squared weights (shrinks them) / on absolute weights (zeroes some) |
+| Sparsity | Many weights being exactly 0 |
+| Dropout | Randomly switching off neurons during training |
+| Co-adaptation | Neurons depending on each other instead of learning independently useful features |
+| Batch normalisation | Re-centring and re-scaling a layer's inputs per mini-batch |
+| Early stopping / patience | Stopping when validation stops improving / how many epochs to wait first |
+| Checkpoint | A saved copy of the model's weights during training |
+| Data augmentation | Creating label-preserving variations of training examples |
