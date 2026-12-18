@@ -50,6 +50,14 @@ title: Overview
 
 - [Lesson 1: Hierarchical Clustering](week-11-hierarchical-clustering/lesson-01-hierarchical-clustering.md)
 
+**Week 12: DBSCAN and BIRCH**
+
+- [Lesson 1: DBSCAN and BIRCH](week-12-dbscan-and-birch/lesson-01-dbscan-and-birch.md)
+
+**Week 13: Association Rule Mining**
+
+- [Lesson 1: Association Rule Mining](week-13-association-rule-mining/lesson-01-association-rule-mining.md)
+
 **Notes**
 
 - [The Simple Story](notes/simple-story.md)
