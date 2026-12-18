@@ -50,6 +50,13 @@ flowchart LR
 - Three key traits: **scalability** (grow when needed), **elasticity** (grow *and shrink* with usage), **on-demand** (available instantly).
 - **Why it really exists:** not faster servers, but problems the old way couldn't solve: you had to **predict demand** in advance (too little crashes, too much wastes money), servers took **weeks** to arrive, **people** couldn't scale like software, and **failure** was certain. Cloud takes over the operational burden so teams focus on their product. The price: less control, provider dependency and a new pricing model.
 
+**Worked example (the "predict demand" problem)**
+- Formula: utilisation = used capacity / built capacity; idle = 1 - utilisation
+- A company expects 10,000 users a day and, to be safe, builds for 100,000 (10x the forecast).
+- Traffic turns out to be only 20,000: 20,000 / 100,000 = 20% used, so **80% of the servers sit idle** (money wasted).
+- Traffic jumps to 1 million instead: 1,000,000 / 100,000 = 10x the capacity, so the system is slow or crashes.
+- Either way the old way loses. In the cloud capacity follows real demand, so you don't need to be right in advance.
+
 ---
 
 ### 2. Why it matters

@@ -147,8 +147,9 @@ Structure (same as the reference):
   summarises (relative paths, e.g. `../week-03-.../lesson-02-....md`). Use real links
   to lesson files only; there are no week pages.
 - A **Glossary** table at the end (word → plain meaning).
-- Keep it short and simple: no formulas or worked examples that belong in the lessons,
-  and no detail that isn't also in the lesson notes. Add new material in place and
+- Keep it short and simple, but for exam revision each major idea also carries its **key
+  formulas** and a **short worked example with real numbers** (recompute every number),
+  taken from the lesson notes. No detail that isn't also in the lesson notes. Add new material in place and
   keep the story's order matching the course order.
 - Link it from the course `index.md` under a bold **Notes** label (a plain bullet list,
   like the ANN course does).

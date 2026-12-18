@@ -75,6 +75,10 @@ flowchart TB
 - **Columnar** stores each column separately: a query that sums one column across millions of rows reads only that column. Ideal for analytics and BI.
 - Rule of thumb: banking, orders and healthcare records → RDBMS. Dashboards, segmentation, logs and streaming analytics → columnar.
 
+**Worked example (same bookings table, two query shapes)**
+- Point lookup: `SELECT * FROM bookings WHERE booking_id = 101` needs one whole record, so the row store wins.
+- Aggregation: `SELECT city, SUM(fare) FROM bookings GROUP BY city` needs only 2 columns. On a 100-column table, a row store reads all 100 columns of every row; a column store reads 2, which is 2/100 = **2%** of the data.
+
 Go deeper: [RDBMS vs Columnar Databases](../week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases.md)
 
 ---
@@ -115,6 +119,20 @@ flowchart LR
 - **Snowflake**: storage, compute (one virtual warehouse per team) and cloud services are separate layers, so teams don't slow each other. **Redshift**: AWS's MPP warehouse, provisioned or serverless, with **Spectrum** to query S3 in place.
 - Integrating with a lake: external tables, caching, or **ELT** (load raw first, transform inside the warehouse).
 
+**Formula**
+- Rows per node = total rows / number of nodes (even split)
+
+**Worked example (speed-up from MPP)**
+1. A query scans 10 billion rows; one machine would take hours.
+2. Split over 50 nodes: 10,000,000,000 / 50 = **200 million rows per node**, all scanned at once.
+3. Each node returns a small partial result and the leader combines them, so the same query takes minutes.
+
+**Worked example (partial results)**
+```sql
+SELECT region, SUM(sales) FROM orders WHERE year = 2025 GROUP BY region;
+```
+- Node 1 holds North and East, Node 2 holds South, Node 3 holds West. Each computes its own totals locally; the leader just collects them into the final table. Nothing large crosses the network because the data is already partitioned by region.
+
 Go deeper: [What Makes a Warehouse Modern](../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern.md), [MPP Architecture](../week-02-modern-data-warehousing/lesson-02-mpp-architecture.md), [Snowflake](../week-02-modern-data-warehousing/lesson-03-snowflake.md), [Amazon Redshift](../week-02-modern-data-warehousing/lesson-04-amazon-redshift.md), [Financial Services Use Case](../week-02-modern-data-warehousing/lesson-05-financial-services-use-case.md)
 
 ---
@@ -148,6 +166,26 @@ Go deeper: [Data Lake and Lakehouse](../week-03-data-lakes-and-lakehouse-foundat
 - **Predicate pushdown** skips row groups using their min/max statistics; **projection pushdown** reads only the needed columns.
 - Don't confuse **partitioning** (which data to scan), **indexing** (how to find records) and **columnar layout** (which attributes to read).
 
+**Worked example (NYC taxi, 1 million rows)**
+
+| | CSV | Avro | Parquet | ORC |
+|---|---|---|---|---|
+| Size | about 250 MB | about 120 MB | about 60 MB | about 55 MB |
+| Query time | 3.2 s | 2.5 s | 0.6 s | 0.5 s |
+| Write time | 0.8 s | 0.9 s | 1.4 s | 1.5 s |
+
+1. Size ratio: 250 / 60 = **about 4.2 times smaller** (a 76% saving).
+2. Speed ratio: 3.2 / 0.6 = **about 5.3 times faster** to query.
+3. The trade-off: Parquet is slower to write (1.4 s vs 0.8 s), so it pays off for read-heavy analytics.
+
+**Worked example (pushdown)**
+```sql
+SELECT driver, fare FROM bookings WHERE year = 2026 AND fare > 5000
+```
+1. **Partition pruning**: read only the `year=2026` folder.
+2. **Predicate pushdown**: a row group whose footer says fare min 500 and max 1,500 cannot hold fare > 5,000, so it is skipped.
+3. **Projection pushdown**: of all the columns, read only the `driver` and `fare` column chunks.
+
 Go deeper: [File Formats](../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc.md)
 
 ---
@@ -175,6 +213,15 @@ flowchart LR
 - One application uses **all three stores**: transactional database, raw lake, analytical engine. Keeping analytics off the transactional server stops heavy reports slowing live bookings.
 - The clickstream case study runs the whole chain: raw events in S3 (Bronze) → Spark cleans them into Parquet (Silver) → aggregates answer business questions (Gold).
 
+**Worked example (clickstream conversion rate, Gold layer)**
+- Conversion rate = purchase events / add-to-cart events
+- 47,605 purchases / 47,943 add-to-cart = 0.993, so about **99%**.
+
+**Sample query (DuckDB reading the raw CSV in MinIO / S3)**
+```sql
+SELECT * FROM read_csv_auto('s3://<bucket>/ride_bookings.csv');
+```
+
 Go deeper: [Cloud Object Storage, live class topic](../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage.md), [Clickstream Analytics Use Case](../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case.md)
 
 ---
@@ -196,6 +243,12 @@ flowchart LR
 - **AWS, Azure and GCP** offer the same lifecycle under different names (Kinesis / Event Hubs / Pub/Sub, S3 / ADLS / GCS, Redshift / Synapse / BigQuery, QuickSight / Power BI / Looker). Glue, Databricks and Dataproc all run Spark.
 - Case study: a logistics company on AWS, in five layers (apps, core systems, integration and events, data and analytics, security and cost).
 
+**Worked example (why spread the data over nodes)**
+1. One server holds 100 TB; a query for one region takes about 24 hours.
+2. Spread the data over 10 nodes (10 TB each) and run the query on all of them in parallel: 24 h / 10 = 2.4 h, so about **2 h 24 min** (the lecture rounded this to about 2 h 40 min).
+3. Indexing and caching can cut it further, to about an hour or less.
+- Same idea at larger scale: 1 billion transactions over a 100-node cluster = 1,000,000,000 / 100 = **10 million records per node**.
+
 Go deeper: [The Modern Data Stack](../week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack.md), [Distributed and Decoupled Architectures](../week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures.md), [On-Premises, Cloud-Native and Hybrid](../week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure.md), [Cloud Data Ecosystems](../week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp.md), [Logistics Use Case on AWS](../week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws.md)
 
 ---
@@ -212,6 +265,15 @@ flowchart LR
 - ★ **Transformations are lazy** (they only build the plan); an **action** triggers execution. DataFrames are **immutable**: every transformation returns a new one, so assign it to keep the change.
 - Hands-on flow in the live class: create or read a DataFrame, inspect the schema, filter, add columns, group and aggregate, then write **Parquet**.
 
+**Worked example (lazy plan on an RDD)**
+```python
+rdd  = spark.sparkContext.parallelize([1, 2, 3, 4, 5])
+rdd2 = rdd.map(lambda x: x * 2)   # transformation: nothing runs yet
+rdd2.collect()                    # action: runs now, gives [2, 4, 6, 8, 10]
+```
+- Even numbers, squared: `[1..6]` → filter `x % 2 == 0` → `[2, 4, 6]` → map `x * x` → `[4, 16, 36]`; `count` = **3**.
+- Word count: `flatMap` (split lines into words) → `map` to `(word, 1)` → `reduceByKey(a + b)` gives pairs such as `(PySpark, 2)`.
+
 Go deeper: [Data Storage in Spark](../week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark.md), [RDDs, DataFrames, Transformations and Actions](../week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions.md)
 
 ---
@@ -227,6 +289,11 @@ flowchart LR
 - **Hadoop** solved this with **HDFS** (storage, with a name node holding the metadata and 3 replicas of each block) and **MapReduce** (processing: send the **program to the data**). **YARN** later split resource management from job management because the job tracker became a bottleneck.
 - MapReduce writes every intermediate result to disk. **Spark keeps them in memory** (10x to 100x faster). Spark ≈ MapReduce (an engine), **not** Hadoop (storage too).
 - Inside Spark: your code becomes a **DAG** (plan) of lazy transformations; an action runs it. The **DAG scheduler** cuts it into **stages** at shuffles, the **task scheduler** sends tasks to **executors** (close to the data, retrying failures). **RDDs** are immutable partitions that can be rebuilt from their lineage.
+
+**Worked example (why one machine is not enough)**
+- A 10 TB dataset on a 1 TB machine must be processed in 10 / 1 = **about 10 rounds**, writing intermediate results to disk each time.
+- A 1 GB file split over 4 machines = 1 GB / 4 = **250 MB per machine**, all working at once.
+- Hadoop keeps **3 replicas** of each HDFS block, so losing one node loses no data. Spark is about **10x to 100x faster** than MapReduce because it keeps intermediate results in memory.
 
 Go deeper: [Distributed Computing, Hadoop and Spark Internals](../week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals.md)
 
@@ -249,6 +316,22 @@ flowchart TB
 
 - All three give **ACID, schema evolution, time travel and data skipping** (via statistics). Delta adds **Change Data Feed, OPTIMIZE and Z-ORDER**; Iceberg adds **partition evolution**; Hudi adds a **timeline with rollback** and automatic table maintenance.
 - In the demo, only the format name changes (`hudi` or `delta`); an upsert is `MERGE` in Delta and `write.operation = upsert` in Hudi, and unknown values in a new column become `NULL`.
+
+**Worked example (the SQL you should recognise)**
+```sql
+-- Upsert: update the row if the key exists, else insert it
+MERGE INTO target USING source ON target.id = source.id
+WHEN MATCHED THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *;
+
+-- Time travel: read an older version of the table
+SELECT * FROM orders VERSION AS OF 3;
+
+-- Compact and cluster files so queries skip more data
+OPTIMIZE big_table ZORDER BY (user_id, country);
+```
+- Iceberg time travel: `SELECT * FROM sales TIMESTAMP AS OF '2025-08-20 10:00';`
+- Hidden partitioning: just query `WHERE order_date = '2025-08-31'`; Iceberg finds the right partition, so you never have to know the folder layout.
 
 Go deeper: [Why Modern Table Formats](../week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats.md), [Apache Iceberg](../week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg.md), [Delta Lake](../week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake.md), [Apache Hudi](../week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi.md), [Demo on Hudi and Delta Lake](../week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake.md)
 
