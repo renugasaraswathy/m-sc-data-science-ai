@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Lesson 2: The Convolution Operation - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lesson 2: The Convolution Operation";
+        var mkdocs_page_input_path = "artificial-neural-networks/week-08-convolutional-neural-networks/lesson-02-the-convolution-operation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Week 08 convolutional neural networks</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Lesson 2: The Convolution Operation</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1-what-is-a-convolution">1. What is a Convolution?</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-how-convolution-works">2. How Convolution Works</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-feature-maps-extracting-patterns-from-images">3. Feature Maps: Extracting Patterns from Images</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-channels-and-multiple-filters">4. Channels and Multiple Filters</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Artificial neural networks</li>
+          <li class="breadcrumb-item">Week 08 convolutional neural networks</li>
+      <li class="breadcrumb-item active">Lesson 2: The Convolution Operation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../../">Artificial Neural Networks</a> → <span class="week-crumb">Week 8: Convolutional Neural Networks</span> → Lesson 2: The Convolution Operation</p>
+<hr />
+<h1 id="the-convolution-operation">The Convolution Operation<a class="headerlink" href="#the-convolution-operation" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="1-what-is-a-convolution">1. What is a Convolution?<a class="headerlink" href="#1-what-is-a-convolution" title="Permanent link">&para;</a></h3>
+<h4 id="the-problem-it-solves">The problem it solves<a class="headerlink" href="#the-problem-it-solves" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Meaningful information in an image is <strong>not in single pixels</strong>. Edges, corners and small textures come from <strong>relationships between neighbouring pixels</strong>. These are <strong>local patterns</strong>.</li>
+<li>A fully connected layer processes all pixels together. The <strong>same pattern at a different location</strong> looks like a completely different input, so learning is inefficient and needs many parameters.</li>
+</ul>
+<h4 id="the-idea">The idea<a class="headerlink" href="#the-idea" title="Permanent link">&para;</a></h4>
+<ul>
+<li>A convolution uses a <strong>small grid of learnable weights</strong> called a <strong>filter</strong> (also called a <strong>kernel</strong>; the two words mean the same thing).</li>
+<li>The filter is applied to <strong>small regions</strong> of the image, and the <strong>same filter is reused at every location</strong>.</li>
+<li>★ Think of it as <strong>local pattern matching</strong>: at each place the filter is compared with the local pixels. A <strong>close match gives a strong response</strong>, a poor match gives a weak one.</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Small filter&lt;br/&gt;(learnable weights)"] --&gt; B["Slide over the image"]
+    B --&gt; C["At each position:&lt;br/&gt;compare filter with local patch"]
+    C --&gt; D["Strong response = pattern present&lt;br/&gt;Weak response = pattern absent"]</code></pre>
+<hr />
+<h3 id="2-how-convolution-works">2. How Convolution Works<a class="headerlink" href="#2-how-convolution-works" title="Permanent link">&para;</a></h3>
+<h4 id="the-components">The components<a class="headerlink" href="#the-components" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Input</strong></td>
+<td>an image or a feature map</td>
+</tr>
+<tr>
+<td><strong>Filter / kernel</strong></td>
+<td>a small grid of <strong>learnable weights</strong> (much smaller than the image)</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>a new grid called a <strong>feature map</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="one-location-multiply-and-add">One location: multiply and add<a class="headerlink" href="#one-location-multiply-and-add" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Place the filter over a patch. <strong>Multiply each filter value by the matching pixel, then add everything up</strong>. That gives <strong>one output number</strong>: how well the filter matches that patch. (This is a <strong>dot product</strong>.)</li>
+</ul>
+<p>Worked example: a 3 × 3 patch and a 3 × 3 filter.</p>
+<div class="highlight"><pre><span></span><code>Patch        Filter
+1 2 1        1 0 -1
+0 1 0        1 0 -1
+2 1 2        1 0 -1
+</code></pre></div>
+<p>Multiply matching cells, row by row, then add:</p>
+<p><code>(1·1 + 2·0 + 1·−1) + (0·1 + 1·0 + 0·−1) + (2·1 + 1·0 + 2·−1) = 0 + 0 + 0 = 0</code></p>
+<p>(The exact number does not matter. What matters is that it measures the <strong>strength of the match</strong>.)</p>
+<blockquote>
+<p><strong>Added note:</strong> this filter (<code>1 0 -1</code> in every row) is a <strong>vertical-edge detector</strong>: it responds when the left side is brighter than the right side. It is a good example of a "pattern" a filter can encode.</p>
+</blockquote>
+<h4 id="sliding-the-filter">Sliding the filter<a class="headerlink" href="#sliding-the-filter" title="Permanent link">&para;</a></h4>
+<ul>
+<li>After one location, <strong>shift the filter</strong> and repeat at every valid position. The filter weights <strong>never change</strong> while it moves. This reuse is <strong>weight sharing</strong>.</li>
+<li>Collecting all the outputs gives the <strong>output feature map</strong>.</li>
+</ul>
+<p>Worked example: a 4 × 4 image with the same 3 × 3 filter (stride 1).</p>
+<div class="highlight"><pre><span></span><code>Image            Output (2 × 2)
+1 2 1 1          0 2
+0 1 0 0          0 1
+2 1 2 1
+1 1 1 1
+</code></pre></div>
+<p>The filter visits <strong>4 positions</strong> (top-left, top-right, bottom-left, bottom-right), so the output is 2 × 2.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Place filter&lt;br/&gt;on a patch"] --&gt; B["Multiply matching values"]
+    B --&gt; C["Add them up:&lt;br/&gt;ONE number"]
+    C --&gt; D["Slide filter one step"]
+    D --&gt; A
+    C --&gt; E["All numbers together&lt;br/&gt;= feature map"]</code></pre>
+<h4 id="why-this-is-powerful">Why this is powerful<a class="headerlink" href="#why-this-is-powerful" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>Local connectivity</strong> captures spatial structure.</li>
+<li><strong>Weight sharing</strong> drastically cuts the number of parameters.</li>
+<li>Because the same filter is used everywhere, the model detects a pattern <strong>regardless of its position</strong>.</li>
+</ol>
+<blockquote>
+<p><strong>Added note:</strong> in deep-learning libraries the operation is technically <strong>cross-correlation</strong> (the filter is <em>not</em> flipped, unlike the strict mathematical convolution). Because the filter values are <strong>learned</strong>, the difference does not matter, so everyone just says "convolution".</p>
+</blockquote>
+<h4 id="practical-points-from-the-live-class">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Convolution is a known operation from maths</strong> (advanced maths courses cover it). In a CNN we use it on a matrix of pixel values.</li>
+<li><strong>Reading the output</strong>: a <strong>higher value</strong> means the filter and that image patch are <strong>well matched</strong> (like a high dot product between two aligned vectors). A <strong>low value</strong> means a weak match or none.</li>
+<li><strong>Intuition with a circle</strong>: if the filter's numbers are arranged like a curve, then over a part of the image that contains a curve of the same shape the output is <strong>high</strong>; over a different part it is <strong>low</strong>. So the filter tells you <strong>which regions contain the pattern</strong>.</li>
+<li><strong>"What is the reference for a high value?"</strong> (a student question):<ul>
+<li>There is <strong>no fixed reference or threshold</strong>. It is <strong>relative</strong>, just like intermediate dot products in an MLP, which are never compared to anything. They only matter through the <strong>final outcome</strong>.</li>
+<li>The filter values are <strong>learned during training</strong> so that they help reduce the final loss. Early in training the filter may look like a straight line; after more passes it becomes more curved and matches the shape better.</li>
+</ul>
+</li>
+<li><strong>There is no output "for the kernel"</strong>: the output is a product of the kernel and the input image region.</li>
+<li><strong>Filter size</strong>: there is <strong>no rule</strong>. The region of the image you look at must have <strong>exactly the same size as the kernel</strong>, because you multiply matching elements.<ul>
+<li>A 3 × 3 image with a <strong>2 × 2</strong> kernel gives a <strong>2 × 2</strong> output.</li>
+<li>A 3 × 3 image with a <strong>3 × 3</strong> kernel gives a <strong>1 × 1</strong> output (one value, because one placement covers the whole image).</li>
+<li>A 3 × 3 image with a <strong>1 × 1</strong> kernel gives a <strong>3 × 3</strong> output.</li>
+</ul>
+</li>
+<li><strong>The big picture of the flow</strong>: image → convolution layer (filter) → feature map → flatten → MLP layers → output. The convolution layer is the first stage; later stages are usually the familiar fully connected layers.</li>
+<li><strong>At the end of the day</strong> (Arindam's question): a CNN trained on many images learns filters; at test time those learned filters respond to patterns, and the later layers turn that into a decision such as "house" or "circle".</li>
+</ul>
+<hr />
+<h3 id="3-feature-maps-extracting-patterns-from-images">3. Feature Maps: Extracting Patterns from Images<a class="headerlink" href="#3-feature-maps-extracting-patterns-from-images" title="Permanent link">&para;</a></h3>
+<h4 id="what-a-feature-map-is">What a feature map is<a class="headerlink" href="#what-a-feature-map-is" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The <strong>collection of all output values</strong> from one filter. It encodes <strong>where in the image a particular pattern is detected</strong>.</li>
+<li>It works as a <strong>spatial response map</strong>: <strong>high values</strong> = strong match, <strong>low values</strong> = weak or none.</li>
+<li>Its layout <strong>matches locations in the original image</strong>, so it keeps information about <strong>where</strong> a pattern occurs, not just whether it occurs.</li>
+</ul>
+<h4 id="one-filter-one-feature-map">One filter, one feature map<a class="headerlink" href="#one-filter-one-feature-map" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Each filter is trained to detect a <strong>specific pattern</strong> (a vertical edge, a horizontal edge, a simple texture). <strong>One filter produces exactly one feature map.</strong></li>
+<li>Applying <strong>multiple filters</strong> to the same image gives <strong>multiple feature maps</strong>, each highlighting a different aspect.</li>
+</ul>
+<h4 id="what-a-feature-map-is-not">What a feature map is <em>not</em><a class="headerlink" href="#what-a-feature-map-is-not" title="Permanent link">&para;</a></h4>
+<ul>
+<li>It is <strong>not an image in the usual sense</strong>: it does not hold pixel brightness. It holds the <strong>response of a learned filter</strong>.</li>
+<li>In deeper layers the maps become <strong>more abstract</strong>, representing <strong>combinations of simpler patterns</strong>. Feature maps are <strong>learned representations</strong>, not raw data.</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Input image"] --&gt; B["Filter 1: vertical edges"]
+    A --&gt; C["Filter 2: horizontal edges"]
+    A --&gt; D["Filter 3: a texture"]
+    B --&gt; E["Feature map 1"]
+    C --&gt; F["Feature map 2"]
+    D --&gt; G["Feature map 3"]</code></pre>
+<h4 id="practical-points-from-the-live-class_1">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Feature map = the output grid you get after applying the kernel.</strong> Where it is high, that part of the image resembles the pattern in the kernel more than other regions do.</li>
+<li><strong>Are the feature maps connected to each other?</strong> (a student question) Right now they are <strong>independent</strong>; they are <strong>combined later</strong>, usually by flattening and passing them to an MLP.</li>
+</ul>
+<hr />
+<h3 id="4-channels-and-multiple-filters">4. Channels and Multiple Filters<a class="headerlink" href="#4-channels-and-multiple-filters" title="Permanent link">&para;</a></h3>
+<h4 id="real-images-have-channels">Real images have channels<a class="headerlink" href="#real-images-have-channels" title="Permanent link">&para;</a></h4>
+<ul>
+<li>A <strong>grayscale</strong> image has <strong>1 channel</strong>. An <strong>RGB</strong> image has <strong>3</strong> (red, green, blue). So an image is a <strong>3D volume</strong>: height × width × depth (channels), not just a flat grid.</li>
+<li>Intermediate feature maps also have many channels.</li>
+</ul>
+<h4 id="one-filter-spans-all-input-channels">One filter spans all input channels<a class="headerlink" href="#one-filter-spans-all-input-channels" title="Permanent link">&para;</a></h4>
+<ul>
+<li>A single filter has a <strong>separate set of weights for each input channel</strong>.</li>
+<li>At a location it convolves <strong>each channel independently</strong>, then <strong>sums the results across channels</strong> into <strong>one number</strong>.</li>
+<li>★ <strong>Multiple input channels change how the filter computes, not how many feature maps it makes. One filter still gives exactly one feature map.</strong></li>
+</ul>
+<p>Example from the live class: an input of <strong>5 × 5 × 6</strong> (6 channels) needs a filter such as <strong>2 × 2 × 6</strong>. Sliding it over the image gives <strong>one</strong> feature map.</p>
+<h4 id="multiple-filters-per-layer">Multiple filters per layer<a class="headerlink" href="#multiple-filters-per-layer" title="Permanent link">&para;</a></h4>
+<ul>
+<li>One filter can detect only <strong>one type</strong> of pattern. A real layer uses <strong>many filters</strong>, each learning a <strong>different pattern</strong>.</li>
+<li>The layer then outputs a <strong>stack of feature maps</strong>.</li>
+<li>★ <strong>Output depth = number of filters.</strong></li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Input&lt;br/&gt;H × W × C"] --&gt; B["K filters&lt;br/&gt;each F × F × C"]
+    B --&gt; C["Output&lt;br/&gt;H' × W' × K"]</code></pre>
+<h4 id="depth-in-a-cnn">Depth in a CNN<a class="headerlink" href="#depth-in-a-cnn" title="Permanent link">&para;</a></h4>
+<ul>
+<li>As we go deeper, <strong>spatial size usually shrinks</strong> but <strong>depth (number of feature maps) usually grows</strong>. This is a shift from <strong>precise spatial detail</strong> to <strong>richer, more abstract representation</strong>.</li>
+</ul>
+<blockquote>
+<p><strong>Added note:</strong> "depth" is used in two ways. The <strong>depth of a layer's output</strong> is the <strong>number of filters</strong> (feature maps). The <strong>depth of the network</strong> is the <strong>number of layers</strong>. The live class compared the first to "hidden layers"; keep the two meanings apart.</p>
+</blockquote>
+<h4 id="parameter-count-of-a-convolutional-layer">Parameter count of a convolutional layer<a class="headerlink" href="#parameter-count-of-a-convolutional-layer" title="Permanent link">&para;</a></h4>
+<p><code>parameters = (F × F × C_in) × K + K</code> (weights for each of K filters, plus one bias per filter), where <code>F</code> is the filter size, <code>C_in</code> the input channels and <code>K</code> the number of filters. It does <strong>not</strong> depend on the image height or width.</p>
+<h4 id="practical-points-from-the-live-class_2">Practical points from the live class<a class="headerlink" href="#practical-points-from-the-live-class_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Images in practice are <strong>tensors</strong> (height × width × channels), not matrices. RGB has 3 channels, but there can be more.</li>
+<li><strong>Where do filter values come from?</strong> They are <strong>learned</strong> (see Lesson 3). For now just assume the kernel holds some numbers.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../lesson-01-introduction-to-convolutional-neural-networks/" class="btn btn-neutral float-left" title="Lesson 1: Introduction to Convolutional Neural Networks"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../lesson-03-filters-stride-padding-and-pooling/" class="btn btn-neutral float-right" title="Lesson 3: Filters, Stride, Padding and Pooling">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../lesson-01-introduction-to-convolutional-neural-networks/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../lesson-03-filters-stride-padding-and-pooling/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

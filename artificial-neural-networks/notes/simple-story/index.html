@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The Simple Story - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Simple Story";
+        var mkdocs_page_input_path = "artificial-neural-networks/notes/simple-story.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Notes</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">The Simple Story</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-whole-course-in-one-loop">The whole course in one loop</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#why-neural-networks-at-all">Why neural networks at all?</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1-build-the-guesser">1. Build the guesser</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-measure-how-wrong-it-is">2. Measure how wrong it is</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-find-who-to-blame">3. Find who to blame</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-fix-the-weights-smartly">4. Fix the weights smartly</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-make-it-work-on-new-data">5. Make it work on new data</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-images-need-a-smarter-network">6. Images need a smarter network</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-when-order-matters-sequences">7. When order matters: sequences</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-is-it-any-good-evaluating-honestly">8. Is it any good? Evaluating honestly</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#9-why-isnt-it-learning-diagnosing-the-inside">9. Why isn't it learning? Diagnosing the inside</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#10-tuning-the-knobs-and-making-it-repeatable">10. Tuning the knobs, and making it repeatable</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#11-can-we-trust-it-explanations-fairness-and-whats-next">11. Can we trust it? Explanations, fairness and what's next</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#glossary">Glossary</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 convolutional neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Lesson 2: The Convolution Operation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-convolutional-neural-networks/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Artificial neural networks</li>
+          <li class="breadcrumb-item">Notes</li>
+      <li class="breadcrumb-item active">The Simple Story</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Artificial Neural Networks</a> → Notes → The Simple Story</p>
+<hr />
+<h1 id="the-simple-story">The Simple Story<a class="headerlink" href="#the-simple-story" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="the-whole-course-in-one-loop">The whole course in one loop<a class="headerlink" href="#the-whole-course-in-one-loop" title="Permanent link">&para;</a></h3>
+<p>Training a neural network is one loop, repeated millions of times.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Guess"] --&gt; B["How wrong?"]
+    B --&gt; C["Who is to blame?"]
+    C --&gt; D["Fix the weights"]
+    D --&gt; A</code></pre>
+<ul>
+<li>The running example: <strong>teaching a robot to guess house prices</strong> from size, rooms and location.</li>
+</ul>
+<hr />
+<h3 id="why-neural-networks-at-all">Why neural networks at all?<a class="headerlink" href="#why-neural-networks-at-all" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Classical ML</strong> needs a human to design the features first (what to measure from the raw data). <strong>Neural networks</strong> learn their own features from raw data (pixels, text, audio).</li>
+<li>The trade-off: they need more data and compute, and are harder to explain. On small <strong>tabular</strong> data, classical ML is often still the better choice.</li>
+<li>They only took off once <strong>data, GPUs and training tricks</strong> arrived together.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Week 1, Evolution of AI, ML and Deep Learning</a></p>
+<hr />
+<h3 id="1-build-the-guesser">1. Build the guesser<a class="headerlink" href="#1-build-the-guesser" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Neuron&lt;br/&gt;weighs each input"] --&gt; B["One neuron&lt;br/&gt;= one straight line"]
+    B --&gt;|"too simple"| C["Layers of neurons&lt;br/&gt;many small guessers"]
+    C --&gt; D["Activation function&lt;br/&gt;lets the network bend"]</code></pre>
+<ul>
+<li>A <strong>neuron</strong> takes numbers (size, rooms, location) and decides how much each one matters. Those importance values are the <strong>weights</strong>. The <strong>bias</strong> is a baseline nudge added on top (it shifts the line).</li>
+<li>Inside the neuron: multiply each input by its weight, add them up (a <strong>dot product</strong>), add the bias, then pass the result through an activation.</li>
+<li>The <strong>perceptron</strong> is the simplest neuron: weighted sum, then a yes/no <strong>step</strong> decision. It draws one <strong>straight line</strong>, so it only works when the data is <strong>linearly separable</strong>. It fails on <strong>XOR</strong>.</li>
+<li>The <strong>logistic neuron</strong> is the same, but uses the <strong>sigmoid</strong> to output a smooth probability between 0 and 1, which makes it learnable with gradients.</li>
+<li><strong>Layers</strong> of neurons pass their answers on to the next layer. Together they form a <strong>multilayer perceptron (MLP)</strong>, also called a <strong>feed-forward network</strong>: <strong>input layer</strong> (the raw numbers), <strong>hidden layers</strong> (the middle guessers), <strong>output layer</strong> (the final answer).</li>
+<li>Sending data through the layers to get a prediction is the <strong>forward pass</strong>.</li>
+<li>An <strong>activation function</strong> sits between layers. Without it, many layers would still collapse into one straight line. The common ones:<ul>
+<li><strong>ReLU</strong>: <code>max(0, z)</code>. Cheap, and the usual choice for hidden layers.</li>
+<li><strong>Sigmoid</strong>: squashes to 0-1. Used for yes/no probabilities.</li>
+<li><strong>Tanh</strong>: squashes to -1 to 1.</li>
+<li><strong>Softmax</strong>: turns scores into probabilities that add up to 1. Used for choosing among categories.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Formulas</strong>
+- Neuron: <code>z = x · w + b = Σ xᵢwᵢ + b</code>, then <code>output = f(z)</code> (<code>f</code> = the activation).
+- A whole layer: <code>z⁽ˡ⁾ = W⁽ˡ⁾ a⁽ˡ⁻¹⁾ + b⁽ˡ⁾</code>, then <code>a⁽ˡ⁾ = f(z⁽ˡ⁾)</code>.
+- Perceptron: <code>ŷ = sign(wᵀx + b)</code>. On a mistake (<code>y(wᵀx + b) ≤ 0</code>): <code>w ← w + η·y·x</code>, <code>b ← b + η·y</code>.
+- Sigmoid: <code>σ(z) = 1 / (1 + e⁻ᶻ)</code> (0 to 1). Tanh: <code>(eᶻ − e⁻ᶻ) / (eᶻ + e⁻ᶻ)</code> (−1 to 1). ReLU: <code>max(0, z)</code>.
+- Softmax: <code>softmax(zᵢ) = e^(zᵢ) / Σⱼ e^(zⱼ)</code> (all outputs add up to 1).
+- Parameters in a dense layer: <code>weights (inputs × neurons) + biases (one per neuron)</code>.
+- Without activations, layers collapse: <code>W₂(W₁x + b₁) + b₂ = (W₂W₁)x + (W₂b₁ + b₂)</code>, still one straight line.</p>
+<p><strong>Worked example</strong>
+- One neuron: <code>x = (2, 1, −1)</code>, <code>w = (3, −2, 4)</code>, <code>b = 0.5</code>.
+    1. Dot product: <code>2·3 + 1·(−2) + (−1)·4 = 6 − 2 − 4 = 0</code>
+    2. Add the bias: <code>z = 0 + 0.5 = 0.5</code>
+    3. Activate: sigmoid <code>≈ 0.62</code>, tanh <code>≈ 0.46</code>, ReLU <code>= 0.5</code>
+- The same score through each activation:</p>
+<table>
+<thead>
+<tr>
+<th><code>z</code></th>
+<th>Sigmoid</th>
+<th>Tanh</th>
+<th>ReLU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>≈ 0.88</td>
+<td>≈ 0.96</td>
+<td>2</td>
+</tr>
+<tr>
+<td>−2</td>
+<td>≈ 0.12</td>
+<td>≈ −0.96</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Softmax on logits <code>(2, 1, 0.1)</code>: <code>e^z = (7.39, 2.72, 1.11)</code>, sum <code>= 11.21</code>, so probabilities <code>≈ (0.66, 0.24, 0.10)</code>. They add up to 1 and class 1 wins.</li>
+<li>Perceptron update: <code>w = (1, 1)</code>, <code>b = 0</code>, <code>η = 1</code>, point <code>x = (−1, 0.5)</code> with true label <code>y = +1</code>.<ol>
+<li><code>z = 1·(−1) + 1·0.5 + 0 = −0.5</code>, so the guess is <code>−1</code>. Wrong.</li>
+<li><code>w ← (1, 1) + 1·(+1)·(−1, 0.5) = (0, 1.5)</code>, <code>b ← 0 + 1 = 1</code></li>
+<li>Check: <code>z = 0·(−1) + 1.5·0.5 + 1 = 1.75 &gt; 0</code>, so it is now <code>+1</code>. Fixed.</li>
+</ol>
+</li>
+<li>Parameter count for 2 inputs → 3 → 3 → 1: <code>(2·3 + 3) + (3·3 + 3) + (3·1 + 1) = 9 + 12 + 4 =</code> <strong>25</strong>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Week 1, Components and Feed-forward Networks</a> · <a href="../../week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Week 3, The Perceptron</a> · <a href="../../week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Week 3, Linear Separability and XOR</a> · <a href="../../week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Week 3, The Logistic Neuron</a> · <a href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Week 4, The Multilayer Perceptron</a> · <a href="../../week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Week 4, Activation Functions</a></p>
+<hr />
+<h3 id="2-measure-how-wrong-it-is">2. Measure how wrong it is<a class="headerlink" href="#2-measure-how-wrong-it-is" title="Permanent link">&para;</a></h3>
+<ul>
+<li>The first guesses are bad, because the weights start random.</li>
+<li>The <strong>loss</strong> is one number for "how wrong". Lower is better.</li>
+<li>Common losses: <strong>MSE</strong> for predicting numbers (prices), <strong>cross-entropy</strong> for choosing categories.</li>
+</ul>
+<p><strong>Formulas</strong>
+- MSE: <code>MSE = (1/n) Σ (y − ŷ)²</code>. For one point the starting gradient is <code>∂E/∂ŷ = 2(ŷ − y)</code>.
+- Cross-entropy (true class <code>y</code>): <code>CE = −log(p_y)</code>.
+- Softmax + cross-entropy together: <code>loss = −z_y + log Σⱼ e^(zⱼ)</code>. Its gradient is simply <code>p − y</code> (predicted probability minus target).</p>
+<p><strong>Worked example</strong>
+- MSE: true <code>y = 5</code>, predictions <code>4</code> and <code>2</code>. Errors squared: <code>(5 − 4)² = 1</code> and <code>(5 − 2)² = 9</code>. Average <code>= (1 + 9) / 2 =</code> <strong>5</strong>.
+- Cross-entropy, by the probability given to the true class:</p>
+<table>
+<thead>
+<tr>
+<th><code>p</code> for the true class</th>
+<th>Loss <code>−log(p)</code></th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.90</td>
+<td>≈ 0.11</td>
+<td>almost perfect</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>≈ 0.69</td>
+<td>unsure</td>
+</tr>
+<tr>
+<td>0.01</td>
+<td>≈ 4.6</td>
+<td>confidently wrong, loss shoots up</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Softmax + cross-entropy on logits <code>(2, 1, 0.1)</code>, true class 1: <code>p₁ ≈ 0.66</code>, so <code>CE = −log(0.66) ≈ 0.42</code>. Check with the combined form: <code>−2 + log(11.21) = −2 + 2.42 = 0.42</code>.</li>
+<li>Why not MSE for classes: true label 1, confidently wrong at <code>p = 0.01</code>. MSE gradient is about <code>0.99 × 0.01 ≈ 0</code> (stuck), cross-entropy gradient is <code>p − y = −0.99</code> (strong correction).</li>
+</ul>
+<p>Go deeper: <a href="../../week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Week 5, Loss Functions</a></p>
+<hr />
+<h3 id="3-find-who-to-blame">3. Find who to blame<a class="headerlink" href="#3-find-who-to-blame" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart RL
+    A["Error at the output"] --&gt; B["Last layer:&lt;br/&gt;your share of the blame"]
+    B --&gt; C["Earlier layers:&lt;br/&gt;your share"]
+    C --&gt; D["Every weight gets&lt;br/&gt;a blame number = gradient"]</code></pre>
+<ul>
+<li><strong>Backpropagation</strong> works backwards from the error and tells every weight "you pushed the answer too high, so go down a bit".</li>
+<li>A <strong>derivative</strong> is the slope: how much the output changes if one input moves a little. The <strong>gradient</strong> is the slopes of all the weights together, the blame number telling you which way is downhill (its sign gives the direction, its size says how much that weight matters).</li>
+<li>The <strong>chain rule</strong> makes backprop possible: to get a weight's blame, multiply the slopes of each step between that weight and the error.</li>
+<li>A <strong>computational graph</strong> is the calculation drawn as boxes and arrows. The forward pass goes along the arrows, backprop goes back along them.</li>
+<li>Two things can go wrong: the blame fades to nothing (<strong>vanishing gradient</strong>) or blows up (<strong>exploding gradient</strong>).</li>
+<li>Good <strong>starting weights</strong> (Xavier / He initialisation) and ReLU help prevent both.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Derivative (slope): <code>df/dw = lim (h→0) [f(w + h) − f(w)] / h</code>. Power rule: <code>d(wⁿ)/dw = n·wⁿ⁻¹</code>, so <code>w² → 2w</code>.
+- Gradient: <code>∇f = (∂f/∂x₁, ∂f/∂x₂, …, ∂f/∂xₙ)</code>. It points uphill, so we step the opposite way.
+- Chain rule: <code>dy/dx = (dy/du) · (du/dx)</code>. In a network: <code>∂E/∂w = ∂E/∂z · ∂z/∂w</code>.
+- Backprop through a tiny network (<code>z₁ = w₁x + b₁</code>, <code>h = σ(z₁)</code>, <code>z₂ = w₂h + b₂</code>): <code>∂E/∂w₂ = ∂E/∂z₂ · h</code>, <code>∂E/∂h = ∂E/∂z₂ · w₂</code>, <code>∂E/∂z₁ = ∂E/∂h · σ′(z₁)</code>, <code>∂E/∂w₁ = ∂E/∂z₁ · x</code>.
+- Initialisation (variance of the starting weights): Xavier <code>1 / n_in</code> (sigmoid, tanh), He <code>2 / n_in</code> (ReLU).</p>
+<p><strong>Worked example</strong>
+- The <code>w²</code> slope: <code>(w + h)² − w² = 2wh + h²</code>; divide by <code>h</code> to get <code>2w + h</code>; let <code>h → 0</code> to get <code>2w</code>. Check at <code>w = 3</code>: <code>3 → 3.01</code> moves <code>9 → 9.0601</code>, so the slope <code>≈ 0.0601 / 0.01 = 6.01 ≈ 2·3 = 6</code>.
+- Gradient of <code>f(x, y) = x² + y²</code>: <code>∇f = (2x, 2y)</code>, so at <code>(1, 1)</code> it is <code>(2, 2)</code>.
+- Chain rule: <code>u = 3x</code>, <code>y = u²</code>, at <code>x = 2</code>: <code>u = 6</code>, <code>dy/du = 2u = 12</code>, <code>du/dx = 3</code>, so <code>dy/dx = 12 × 3 =</code> <strong>36</strong>.
+- Full backprop, no biases, ReLU: <code>x = 2</code>, <code>w₁ = 1</code>, <code>w₂ = 1</code>, target 10, <code>E = (ŷ − 10)²</code>.
+    1. Forward (save every value): <code>z₁ = 2</code>, <code>h = 2</code>, <code>ŷ = 2</code>, <code>E = 64</code>.
+    2. Backward: <code>∂E/∂ŷ = 2(2 − 10) = −16</code>.
+    3. <code>∂E/∂w₂ = −16 × h = −32</code>. <code>∂E/∂h = −16 × w₂ = −16</code>.
+    4. ReLU slope is 1 (since <code>z₁ &gt; 0</code>), so <code>∂E/∂z₁ = −16</code>, and <code>∂E/∂w₁ = −16 × x = −32</code>.
+    5. Both gradients are negative, so both weights should go up. With <code>η = 0.01</code>: both become <code>1.32</code>, new <code>ŷ ≈ 3.48</code>, <code>E ≈ 42</code> (down from 64).
+- Vanishing / exploding: each layer multiplies the signal. <code>0.5²⁰ ≈ 10⁻⁶</code> (vanishes), <code>1.5²⁰ ≈ 3,300</code> (explodes). Sigmoid's slope never exceeds <code>0.25</code>, ReLU's is 0 or 1.
+- He initialisation: 100 inputs → variance <code>2/100 = 0.02</code> (std <code>≈ 0.14</code>); 1,000 inputs → variance <code>0.002</code>. More inputs, smaller weights.</p>
+<p>Go deeper: <a href="../../week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Week 2, Calculus for Neural Networks</a> · <a href="../../week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Week 5, Backpropagation</a> · <a href="../../week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Week 5, Gradient Flow and Initialisation</a> · <a href="../../week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Week 5, Vanishing and Exploding Gradients</a></p>
+<hr />
+<h3 id="4-fix-the-weights-smartly">4. Fix the weights smartly<a class="headerlink" href="#4-fix-the-weights-smartly" title="Permanent link">&para;</a></h3>
+<p>An <strong>optimiser</strong> is the rule that turns each weight's gradient into a weight update. <strong>Helpers</strong> make any optimiser work better or more safely.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    G["Gradient&lt;br/&gt;from backprop"] --&gt; O["Optimiser&lt;br/&gt;SGD, momentum, RMSProp, Adam"]
+    O --&gt; W["Weight update"]
+    H["Helpers&lt;br/&gt;learning rate, mini-batch,&lt;br/&gt;schedule, clipping"] -.-&gt; O</code></pre>
+<h4 id="the-optimisers">The optimisers<a class="headerlink" href="#the-optimisers" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Gradient descent</strong>: step downhill by <code>slope × step size</code>. The basic one. It comes in three flavours, depending on how much data you use per step:<ul>
+<li><strong>Batch</strong>: all the data. Accurate but slow.</li>
+<li><strong>SGD</strong> (stochastic): one example. Fast but erratic.</li>
+<li><strong>Mini-batch</strong>: a small group, about 32. The default.</li>
+</ul>
+</li>
+<li><strong>SGD + momentum</strong>: keep rolling in the same direction, so the <strong>zig-zag</strong> across narrow valleys cancels out.</li>
+<li><strong>RMSProp</strong>: shrink the step for weights whose gradients are big, grow it for weights whose gradients are small.</li>
+<li><strong>Adam</strong>: momentum + RMSProp, so each weight gets its own direction and step size. It uses <strong>bias correction</strong> to fix its slow start. Use it as your default. A popular recipe is Adam first, then SGD + momentum to fine-tune.</li>
+</ul>
+<h4 id="terrain-words">Terrain words<a class="headerlink" href="#terrain-words" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Loss landscape</strong>: the hilly field of loss values you are walking over.</li>
+<li><strong>Local / global minimum</strong>: a valley bottom / the lowest valley of all.</li>
+<li><strong>Saddle point</strong>: flat but not a valley, like a horse saddle. You can get stuck there.</li>
+<li><strong>Plateau</strong>: a very flat stretch where progress crawls.</li>
+<li><strong>Sharp vs flat minimum</strong>: flat valleys tend to work better on new data.</li>
+<li><strong>Noisy vs smooth convergence</strong>: mini-batches make the loss curve wobble. That is normal, so watch the overall trend.</li>
+<li><strong>Epoch</strong>: one full pass over all the training data.</li>
+</ul>
+<h4 id="the-helpers">The helpers<a class="headerlink" href="#the-helpers" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Learning rate</strong>: the step size every optimiser uses. Too small is slow, too big overshoots.</li>
+<li><strong>Batch size</strong>: how many examples per step. Small is noisy but explores well, large is smooth but may settle in sharp minima. 32-256 is typical.</li>
+<li><strong>Schedules</strong>: big steps early, small steps late. The common types:<ul>
+<li><strong>Step decay</strong>: keep the step size fixed, then drop it sharply at set points (0.1 → 0.01 → 0.001).</li>
+<li><strong>Exponential decay</strong>: shrink it by a fixed factor every epoch, so it falls smoothly.</li>
+<li><strong>Cosine annealing</strong>: start high and fall along a smooth curve to nearly zero at the end.</li>
+<li><strong>Warm-up</strong>: start very small and rise for the first few steps, then decay. Important for transformers.</li>
+</ul>
+</li>
+<li><strong>Gradient clipping</strong>: stops one huge step from wrecking training. By <strong>value</strong> it caps each number, by <strong>norm</strong> it scales the whole gradient down and keeps its direction (more common).</li>
+</ul>
+<p><strong>Formulas</strong>
+- Gradient descent: <code>θ_new = θ_old − η · ∇L</code> (<code>η</code> = learning rate).
+- Momentum: <code>v_t = β·v_{t−1} + (1 − β)·∇L</code>, then <code>θ_t = θ_{t−1} − η·v_t</code> (typical <code>β = 0.9</code>).
+- RMSProp: <code>E[g²]_t = β·E[g²]_{t−1} + (1 − β)·g_t²</code>, then <code>θ_t = θ_{t−1} − η·g_t / √(E[g²]_t + ε)</code> (defaults <code>β = 0.9</code>, <code>η = 0.001</code>, <code>ε = 10⁻⁸</code>).
+- Adam: <code>m_t = β₁m_{t−1} + (1 − β₁)g</code>, <code>v_t = β₂v_{t−1} + (1 − β₂)g²</code>, bias correction <code>m̂ = m_t / (1 − β₁ᵗ)</code>, <code>v̂ = v_t / (1 − β₂ᵗ)</code>, update <code>θ ← θ − η·m̂ / (√v̂ + ε)</code>.
+- Schedules: step decay <code>0.1 → 0.01 → 0.001</code> at set epochs. Exponential decay <code>η_t = η₀·γᵗ</code> (standard form; the lesson only names the factor <code>γ</code>). Cosine annealing falls along a cosine curve from high to near 0.
+- Clip by norm: if <code>‖g‖ &gt; τ</code>, use <code>g × τ / ‖g‖</code> (same direction). Clip by value: cap each number at <code>τ</code>.</p>
+<p><strong>Worked example</strong>
+- Gradient descent on <code>L(θ) = (θ − 3)²</code> (gradient <code>2(θ − 3)</code>), start <code>θ = 0</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th><code>η = 0.1</code></th>
+<th><code>η = 1.1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td><code>θ = 0</code>, gradient −6</td>
+<td><code>θ = 0</code>, gradient −6</td>
+</tr>
+<tr>
+<td>After 1 update</td>
+<td><code>θ = 0.6</code> (gradient −4.8)</td>
+<td><code>θ = 6.6</code> (gradient +7.2)</td>
+</tr>
+<tr>
+<td>After 2 updates</td>
+<td><code>θ = 1.08</code>, creeping to 3</td>
+<td><code>θ = −1.32</code>, overshooting more each time (diverges)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Mini-batch updates: 6,400 samples with batch 64 → 100 updates per epoch; batch 32 → 200.</li>
+<li>Momentum on the same <code>L</code>, <code>η = 0.1</code>, <code>β = 0.9</code>, start <code>v = 0</code>, <code>θ = 0</code>:<ol>
+<li><code>g = −6</code>, <code>v = 0.9·0 + 0.1·(−6) = −0.6</code>, <code>θ = 0 − 0.1·(−0.6) = 0.06</code></li>
+<li><code>g = 2(0.06 − 3) = −5.88</code>, <code>v = 0.9·(−0.6) + 0.1·(−5.88) = −1.128</code>, <code>θ = 0.06 + 0.1128 = 0.1728</code></li>
+<li><code>v</code> keeps growing in size (−0.6 → −1.13 → −1.58) because the gradients agree: it builds speed.</li>
+</ol>
+</li>
+<li>RMSProp, two weights with steady gradients 100 and 0.01, <code>η = 0.001</code>: plain SGD steps are <code>0.001 × 100 = 0.1</code> and <code>0.001 × 0.01 = 0.00001</code> (very unequal). RMSProp divides each gradient by about its own size, so both steps are about <code>0.001</code>.</li>
+<li>Adam, first step (<code>t = 1</code>), <code>g = −6</code>, <code>β₁ = 0.9</code>, <code>β₂ = 0.999</code>, <code>η = 0.001</code>:<ol>
+<li><code>m = 0.1·(−6) = −0.6</code>, <code>v = 0.001·36 = 0.036</code> (both start too small, because they begin at 0)</li>
+<li>Bias correction: <code>m̂ = −0.6 / 0.1 = −6</code>, <code>v̂ = 0.036 / 0.001 = 36</code></li>
+<li><code>θ ← θ − 0.001 · (−6) / (√36) = θ + 0.001</code>. A step of size about <code>η</code>, as intended.</li>
+</ol>
+</li>
+<li>Schedule values: step decay <code>0.1</code> for 30 epochs, then <code>0.01</code>, then <code>0.001</code>. Exponential with <code>η₀ = 0.1</code>, <code>γ = 0.9</code>: epoch 1 <code>0.09</code>, epoch 2 <code>0.081</code>, epoch 10 <code>≈ 0.035</code>.</li>
+<li>Clip by norm, <code>τ = 5</code>: gradient <code>(30, 40)</code> has norm <code>√(900 + 1600) = 50</code>, so scale by <code>5/50</code> to get <code>(3, 4)</code>. Same direction, smaller size. Clip by value, <code>τ = 5</code>: <code>(30, −2)</code> becomes <code>(5, −2)</code>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Week 6, Gradient Descent and Momentum</a> · <a href="../../week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Week 6, Adaptive Optimisers</a> · <a href="../../week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Week 6, Learning Rate Scheduling</a> · <a href="../../week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Week 6, Stability and Convergence</a></p>
+<hr />
+<h3 id="5-make-it-work-on-new-data">5. Make it work on new data<a class="headerlink" href="#5-make-it-work-on-new-data" title="Permanent link">&para;</a></h3>
+<p>Low training loss is not the goal. A network can <strong>memorise</strong> its training data and fail on anything new. The goal is <strong>generalisation</strong>: doing well on data it has <strong>never seen</strong>.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Train"] --&gt; B["Compare training loss&lt;br/&gt;with validation loss"]
+    B --&gt; C{"Both high?"}
+    C --&gt;|"yes: UNDERfitting"| D["More capacity or better features"]
+    B --&gt; E{"Training low,&lt;br/&gt;validation high?"}
+    E --&gt;|"yes: OVERfitting"| F["Regularise"]</code></pre>
+<ul>
+<li><strong>Split the data</strong>: <strong>train</strong> (learn), <strong>validation</strong> (tune, and decide when to stop), <strong>test</strong> (one final honest check). For time-ordered data, split by <strong>time</strong>, never randomly.</li>
+<li><strong>Underfitting</strong> = too simple (high <strong>bias</strong>). <strong>Overfitting</strong> = too complex, memorises noise (high <strong>variance</strong>). Good models sit in between. You cannot calculate the sweet spot, so you <strong>try configurations</strong> and watch the validation curve.</li>
+<li><strong>Symptoms of overfitting</strong>: training loss keeps falling while validation loss flattens or <strong>rises</strong>, validation scores jump around, and the model is confident but fragile.</li>
+<li><strong>The toolkit</strong> (each attacks overfitting differently):<ul>
+<li><strong>L2</strong>: add a penalty on squared weights, so weights stay small. <strong>L1</strong>: penalise absolute weights, so some become exactly 0 (a simpler model).</li>
+<li><strong>Dropout</strong>: randomly switch off neurons <strong>during training only</strong>, so none can be relied on alone.</li>
+<li><strong>Batch normalisation</strong>: re-centre and re-scale the values between layers. Mainly for stable, faster training, with a side benefit for generalisation.</li>
+<li><strong>Early stopping</strong>: stop when the validation loss stops improving and keep the best checkpoint. Do it always.</li>
+<li><strong>Data augmentation</strong>: flip, rotate or otherwise vary examples <strong>without changing the label</strong>.</li>
+</ul>
+</li>
+<li><strong>Set-up matters too</strong>: smaller batches add helpful noise, a tiny learning rate lets the model memorise, a huge model overfits.</li>
+<li><strong>Don't pile everything on</strong>. Diagnose first (underfit or overfit? data problem? too big a model?), then add <strong>one technique at a time</strong> and re-check the validation curve.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Regularised loss: <code>total loss = data loss + λ · (penalty on complexity)</code>.
+- L2 penalty: <code>λ Σ wᵢ²</code> (its gradient adds <code>2λw</code>, which is why it is called weight decay). L1 penalty: <code>λ Σ |wᵢ|</code>.
+- Dropout: multiply each neuron's output by a random mask (<code>1</code> = keep with probability <code>p</code>, <code>0</code> = drop). Inverted dropout divides by <code>p</code> during training, so inference needs no change.
+- Batch norm over a mini-batch of <code>m</code> values: <code>μ = (1/m) Σ xᵢ</code>, <code>σ² = (1/m) Σ (xᵢ − μ)²</code>, <code>x̂ᵢ = (xᵢ − μ) / √(σ² + ε)</code>, <code>yᵢ = γ·x̂ᵢ + β</code> (<code>γ</code>, <code>β</code> are learned).
+- Error split: <code>expected error = bias² + variance + irreducible noise</code>.</p>
+<p><strong>Worked example</strong>
+- L1 vs L2: weights <code>w = (3, −1, 0.5)</code>, <code>λ = 0.1</code>.
+    - L2 penalty: <code>0.1 × (9 + 1 + 0.25) = 1.025</code>. L1 penalty: <code>0.1 × (3 + 1 + 0.5) = 0.45</code>.
+    - L2 gradient extra <code>2λw = (0.6, −0.2, 0.1)</code>: the big weight is pulled down hardest, but none is forced to exactly 0. L1 keeps pushing small weights all the way to 0.
+- Dropout with keep probability <code>p = 0.8</code>: outputs <code>(1, 2, 3, 4)</code>, random mask <code>(1, 0, 1, 1)</code>. Masked: <code>(1, 0, 3, 4)</code>. Divide by <code>0.8</code>: <code>(1.25, 0, 3.75, 5)</code>.
+- Batch norm: batch <code>(1, 3, 5, 7)</code>.
+    1. <code>μ = 4</code>, deviations <code>(−3, −1, 1, 3)</code>, <code>σ² = (9 + 1 + 1 + 9)/4 = 5</code>.
+    2. <code>x̂ = deviation / √5 ≈ (−1.34, −0.45, 0.45, 1.34)</code> (zero mean, unit variance).
+    3. With <code>γ = 2</code>, <code>β = 1</code>: <code>y ≈ (−1.68, 0.11, 1.89, 3.68)</code>.
+- Early stopping, patience 3: validation loss by epoch <code>0.50, 0.42, 0.38, 0.40, 0.41, 0.43</code>. Best is epoch 3 (<code>0.38</code>). Epochs 4, 5, 6 do not beat it, so the patience counter reaches 3 and training stops. Restore the epoch-3 checkpoint.
+- Bias-variance, for example <code>bias² = 0.04</code>, <code>variance = 0.09</code>, <code>noise = 0.01</code>: expected error <code>= 0.14</code>. A simpler model lowers variance but raises bias, and the other way round.</p>
+<p>Go deeper: <a href="../../week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Week 7, Generalisation, Underfitting, Overfitting and Bias-Variance</a> · <a href="../../week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Week 7, Regularisation Techniques</a> · <a href="../../week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Week 7, Practical Strategies for Good Generalisation</a></p>
+<hr />
+<h3 id="6-images-need-a-smarter-network">6. Images need a smarter network<a class="headerlink" href="#6-images-need-a-smarter-network" title="Permanent link">&para;</a></h3>
+<p>A fully connected network treats an image as a flat list of numbers. It ignores which pixels are neighbours and needs <strong>millions of weights</strong>. A <strong>convolutional neural network (CNN)</strong> uses what we know about images: patterns are <strong>local</strong> and <strong>repeat</strong> everywhere.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Image"] --&gt; B["Conv + ReLU&lt;br/&gt;(slide small filters)"]
+    B --&gt; C["Pool&lt;br/&gt;(shrink)"]
+    C --&gt; D["Repeat&lt;br/&gt;(edges → shapes → objects)"]
+    D --&gt; E["Flatten"]
+    E --&gt; F["Fully connected&lt;br/&gt;layers"]
+    F --&gt; G["Prediction"]</code></pre>
+<ul>
+<li><strong>Filter (kernel)</strong>: a tiny grid of learnable weights, like a pattern detector. It <strong>slides</strong> over the image; at each spot it multiplies and adds to say "how much does this patch look like my pattern?".</li>
+<li><strong>Weight sharing</strong>: the <strong>same</strong> filter is used at every position, so the pattern is found <strong>wherever</strong> it is, with far fewer parameters.</li>
+<li><strong>Feature map</strong>: the grid of responses from one filter. <strong>One filter = one feature map.</strong> A layer has many filters, so its output <strong>depth = number of filters</strong>.</li>
+<li><strong>Stride</strong> (how far the filter jumps) and <strong>padding</strong> (zeros around the border) control the <strong>output size</strong>. <strong>Pooling</strong> (keep the max or average of a small region) shrinks the map and ignores tiny shifts.</li>
+<li>Going deeper, the picture gets <strong>smaller but richer</strong>: early layers see edges, middle layers textures, deep layers object parts.</li>
+<li><strong>Flatten</strong>, then ordinary fully connected layers make the final decision. Filters are learned by the same <strong>backprop + optimiser</strong> loop as any other weight.</li>
+<li><strong>Famous models</strong>: <strong>LeNet</strong> (CNNs work) → <strong>AlexNet</strong> (they scale, with ReLU, GPUs and dropout) → <strong>VGG</strong> (depth helps) → <strong>ResNet</strong> (skip connections make very deep networks trainable) → <strong>MobileNet / EfficientNet</strong> (small and efficient).</li>
+</ul>
+<p><strong>Formulas</strong>
+- Convolution at one spot: multiply the filter and the matching patch cell by cell, then add (a dot product).
+- Output size: <code>output = floor((n + 2p − f) / s) + 1</code> (<code>n</code> = input size, <code>f</code> = filter size, <code>p</code> = padding, <code>s</code> = stride). "Same" padding for odd <code>f</code> and stride 1: <code>p = (f − 1) / 2</code>.
+- Conv layer parameters: <code>(f × f × input channels + 1) × number of filters</code> (the <code>+1</code> is each filter's bias).
+- Max pooling keeps the largest value of a region, average pooling the mean. Neither has parameters.
+- Flatten: <code>H × W × C</code> feature maps become a vector of length <code>H·W·C</code>.</p>
+<p><strong>Worked example</strong>
+- One spot: patch <code>[[1,2,1],[0,1,0],[2,1,2]]</code>, filter <code>[[1,0,−1],[1,0,−1],[1,0,−1]]</code>: <code>(1 + 0 − 1) + (0 + 0 + 0) + (2 + 0 − 2) = 0</code>. A low value means a weak match (this filter is a vertical-edge detector).
+- Sliding the same filter over a 4 × 4 image (stride 1) gives 4 positions and a 2 × 2 output:</p>
+<div class="highlight"><pre><span></span><code>Image            Output (2 × 2)
+1 2 1 1          0 2
+0 1 0 0          0 1
+2 1 2 1
+1 1 1 1
+</code></pre></div>
+<ul>
+<li>Output size from the formula:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th><code>n</code></th>
+<th><code>f</code></th>
+<th><code>p</code></th>
+<th><code>s</code></th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>3</td>
+<td>0</td>
+<td>1</td>
+<td><code>(7 − 3)/1 + 1 = 5</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>3</td>
+<td>0</td>
+<td>2</td>
+<td><code>(7 − 3)/2 + 1 = 3</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>3</td>
+<td>1</td>
+<td>1</td>
+<td><code>(8 + 2 − 3)/1 + 1 = 8</code> (same size)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Pooling: a 2 × 2 region <code>(1, 3, 2, 4)</code> gives max <code>= 4</code>, average <code>= 2.5</code>. A 2 × 2 pool with stride 2 halves height and width, depth unchanged.</li>
+<li>Parameters: a 224 × 224 × 3 image has <code>150,528</code> inputs, so one fully connected layer of 1,000 neurons needs about <code>150 million</code> weights. A conv layer of 64 filters of 3 × 3 on 3 channels needs only <code>3·3·3·64 + 64 = 1,792</code>. That is weight sharing.</li>
+<li>Shape walk-through (28 × 28 grey image, 10 classes): conv 3×3, 16 filters, padding 1 → <code>28×28×16</code> → pool → <code>14×14×16</code> → conv 3×3, 32 filters, padding 1 → <code>14×14×32</code> → pool → <code>7×7×32</code> → flatten <code>7·7·32 = 1,568</code> → dense 64 → 10 softmax. Size falls, depth rises.</li>
+</ul>
+<p>Go deeper: <a href="../../week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Week 8, Introduction to CNNs</a> · <a href="../../week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Week 8, The Convolution Operation</a> · <a href="../../week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Week 8, Filters, Stride, Padding and Pooling</a> · <a href="../../week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Week 8, Building a CNN</a> · <a href="../../week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Week 8, CNN Architectures</a></p>
+<hr />
+<h3 id="7-when-order-matters-sequences">7. When order matters: sequences<a class="headerlink" href="#7-when-order-matters-sequences" title="Permanent link">&para;</a></h3>
+<p>Text, speech and time series only make sense <strong>in order</strong> ("dog bites man" is not "man bites dog"). A feed-forward network sees all inputs at once, with <strong>no memory</strong>, so it cannot use order. <strong>Sequence models</strong> read <strong>one step at a time</strong> and carry a <strong>memory</strong> forward.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["RNN&lt;br/&gt;hidden state as memory"] --&gt; B["LSTM / GRU&lt;br/&gt;gates decide what to keep"]
+    B --&gt; C["Attention&lt;br/&gt;look back where it matters"]
+    C --&gt; D["Transformer&lt;br/&gt;attention only, in parallel"]</code></pre>
+<ul>
+<li><strong>RNN</strong>: at each step, mix the <strong>new input</strong> with the <strong>previous hidden state</strong> (the memory), using the <strong>same weights every step</strong>. Training sends gradients <strong>back through time</strong>.</li>
+<li><strong>Problem</strong>: gradients <strong>shrink</strong> over many steps, so a plain RNN <strong>forgets the early part</strong> of a long sequence.</li>
+<li><strong>LSTM</strong>: adds a <strong>cell state</strong> (long-term memory) and <strong>gates</strong>: <strong>forget</strong> (what to drop), <strong>input</strong> (what to add), <strong>output</strong> (what to show). <strong>GRU</strong>: a lighter version with <strong>two gates</strong> and one state. Start with a GRU, move to an LSTM if you need more.</li>
+<li><strong>Still limited</strong>: steps must run <strong>one after another</strong> (slow), and the whole past is squeezed into <strong>one fixed-size state</strong>.</li>
+<li><strong>Attention</strong>: instead of remembering everything, the model <strong>looks at all the words and weights the relevant ones</strong>. A <strong>transformer</strong> uses attention <strong>only</strong>, reads the whole sequence <strong>in parallel</strong>, and powers modern generative AI.</li>
+</ul>
+<p><strong>Formulas</strong>
+- RNN (same weights every step): <code>hₜ = f(xₜ, hₜ₋₁)</code>, usually <code>hₜ = tanh(Wₓ·xₜ + W_h·hₜ₋₁ + b)</code>, output <code>yₜ = W_y·hₜ + c</code>.
+- LSTM (<code>σ</code> = sigmoid, <code>⊙</code> = element-wise product): forget <code>f = σ(W_f[hₜ₋₁, xₜ] + b_f)</code>, input <code>i = σ(W_i[hₜ₋₁, xₜ] + b_i)</code>, output <code>o = σ(W_o[hₜ₋₁, xₜ] + b_o)</code>, candidate <code>c̃ = tanh(W_c[hₜ₋₁, xₜ] + b_c)</code>.
+    - Memory: <code>Cₜ = f ⊙ Cₜ₋₁ + i ⊙ c̃</code>. Output state: <code>Hₜ = o ⊙ tanh(Cₜ)</code>.
+- GRU: <code>z = σ(W_z[hₜ₋₁, xₜ])</code>, <code>r = σ(W_r[hₜ₋₁, xₜ])</code>, <code>h̃ = tanh(W[r ⊙ hₜ₋₁, xₜ])</code>, <code>hₜ = (1 − z) ⊙ hₜ₋₁ + z ⊙ h̃</code>.</p>
+<p><strong>Worked example</strong>
+- RNN step with single numbers: <code>Wₓ = 0.5</code>, <code>W_h = 0.8</code>, <code>b = 0</code>, input <code>xₜ = 1</code>, previous memory <code>hₜ₋₁ = 0.5</code>: <code>hₜ = tanh(0.5·1 + 0.8·0.5) = tanh(0.9) ≈ 0.72</code>.
+- Why a plain RNN forgets: gradients are multiplied once per step. At <code>0.5</code> per step over 20 steps, <code>0.5²⁰ ≈ 10⁻⁶</code>, so the early words get almost no learning signal.
+- LSTM cell with single numbers: <code>Cₜ₋₁ = 2</code>, forget <code>f = 0.5</code>, input <code>i = 0.8</code>, candidate <code>c̃ = 0.5</code>, output <code>o = 0.9</code>.
+    1. <code>Cₜ = 0.5·2 + 0.8·0.5 = 1 + 0.4 = 1.4</code> (keep half the old memory, add a bit of new).
+    2. <code>Hₜ = 0.9 · tanh(1.4) = 0.9 × 0.885 ≈ 0.80</code>.
+    3. The update is additive (<code>+</code>), which is why gradients survive across many steps.
+- GRU with single numbers: <code>hₜ₋₁ = 1</code>, candidate <code>h̃ = −1</code>, update gate <code>z = 0.25</code>: <code>hₜ = 0.75·1 + 0.25·(−1) = 0.5</code>. A small <code>z</code> mostly keeps the old state.
+- Reading "The movie was not good": the hidden state must carry "not" from step 4 to step 5, so "good" is read as negative. Gates are what keep it.
+- A GRU has about a quarter fewer parameters than an LSTM of the same size (3 weight sets instead of 4).</p>
+<p>Go deeper: <a href="../../week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Week 9, Sequence Models and Why Feed-Forward Fails</a> · <a href="../../week-09-sequence-models/lesson-03-recurrent-neural-networks/">Week 9, Recurrent Neural Networks</a> · <a href="../../week-09-sequence-models/lesson-04-lstm-and-gru/">Week 9, LSTM and GRU</a> · <a href="../../week-09-sequence-models/lesson-05-attention-and-transformers/">Week 9, Attention and Transformers</a></p>
+<hr />
+<h3 id="8-is-it-any-good-evaluating-honestly">8. Is it any good? Evaluating honestly<a class="headerlink" href="#8-is-it-any-good-evaluating-honestly" title="Permanent link">&para;</a></h3>
+<p>Training is not the finish line. <strong>Accuracy alone can fool you</strong>, so we check four things.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Correct?&lt;br/&gt;precision, recall, F1"] --&gt; B["Confident honestly?&lt;br/&gt;calibration"] --&gt; C["Stable?&lt;br/&gt;robustness"] --&gt; D["Unsure when it should be?&lt;br/&gt;uncertainty"]</code></pre>
+<ul>
+<li>Draw the <strong>confusion matrix</strong> and read every metric off it. Metrics change with the <strong>threshold</strong>.</li>
+<li>Watch <strong>training vs validation loss</strong>: when validation loss turns up, the model is overfitting (accuracy often hides it). <strong>Flat minima</strong> generalise better than <strong>sharp</strong> ones.</li>
+<li><strong>Calibration</strong>: "80% sure" should be right about 80% of the time. A reliability curve and <strong>ECE</strong> measure it, <strong>temperature scaling</strong> can fix it.</li>
+<li><strong>Robustness</strong>: add small noise to test inputs. A <strong>gradual</strong> decline is healthy, a <strong>sharp collapse</strong> is not. <strong>Entropy</strong> of the softmax shows how unsure it is.</li>
+</ul>
+<p><strong>Formulas</strong>
+- From the confusion matrix (TP, FP, FN, TN): <code>accuracy = (TP + TN) / total</code>, <code>precision = TP / (TP + FP)</code>, <code>recall = TP / (TP + FN)</code>, <code>F1 = 2 · precision · recall / (precision + recall)</code> (the harmonic mean).
+- ECE: the average gap between confidence and accuracy over the bins, weighted by how many predictions fall in each bin: <code>ECE = Σ (nᵦ / N) · |accuracyᵦ − confidenceᵦ|</code>.
+- Temperature scaling: divide the logits by <code>T</code>, then apply sigmoid / softmax. <code>T &gt; 1</code> softens overconfident outputs and never changes which class wins.
+- Entropy of the probabilities: <code>H = −Σ pᵢ log pᵢ</code> (standard form; the lesson describes it in words). Low = confident, high = unsure.</p>
+<p><strong>Worked example</strong>
+- Fraud detection, 1,000 predictions: <code>TP = 60</code>, <code>FN = 20</code>, <code>FP = 40</code>, <code>TN = 880</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Calculation</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accuracy</td>
+<td><code>(60 + 880) / 1000</code></td>
+<td>94%</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td><code>60 / (60 + 40)</code></td>
+<td>60%</td>
+</tr>
+<tr>
+<td>Recall</td>
+<td><code>60 / (60 + 20)</code></td>
+<td>75%</td>
+</tr>
+<tr>
+<td>F1</td>
+<td><code>2 × 0.6 × 0.75 / (0.6 + 0.75)</code></td>
+<td>0.67</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Accuracy looks great (94%) while precision is only 60%. That is why we read all of them. Move the threshold and the whole matrix changes.</li>
+<li>ECE with two bins, 100 predictions: bin A has 60 predictions, confidence <code>0.9</code>, accuracy <code>0.85</code> (gap <code>0.05</code>); bin B has 40 predictions, confidence <code>0.7</code>, accuracy <code>0.6</code> (gap <code>0.10</code>). <code>ECE = 0.6·0.05 + 0.4·0.10 =</code> <strong>0.07</strong>. In both bins confidence is above accuracy, so the model is overconfident.</li>
+<li>Temperature scaling, logits <code>(2, 1, 0.1)</code>:<ul>
+<li><code>T = 1</code>: probabilities <code>≈ (0.66, 0.24, 0.10)</code>.</li>
+<li><code>T = 2</code>: logits become <code>(1, 0.5, 0.05)</code>, probabilities <code>≈ (0.50, 0.30, 0.19)</code>. Less confident, same winner (class 1), so accuracy is unchanged.</li>
+<li>The lesson's demo: <code>T = 2</code> cut ECE from about 4.5% to about 2% with accuracy still about 95%.</li>
+</ul>
+</li>
+<li>Entropy (natural log): <code>(0.9, 0.05, 0.05)</code> gives <code>≈ 0.39</code> (confident). <code>(1/3, 1/3, 1/3)</code> gives <code>log 3 ≈ 1.10</code> (as unsure as possible with 3 classes).</li>
+</ul>
+<p>Go deeper: <a href="../../week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Week 10, Classification Metrics</a> · <a href="../../week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Week 10, Loss Surfaces and Overfitting</a> · <a href="../../week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Week 10, Calibration</a> · <a href="../../week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Week 10, Robustness and Uncertainty</a></p>
+<hr />
+<h3 id="9-why-isnt-it-learning-diagnosing-the-inside">9. Why isn't it learning? Diagnosing the inside<a class="headerlink" href="#9-why-isnt-it-learning-diagnosing-the-inside" title="Permanent link">&para;</a></h3>
+<p>When training goes wrong, look <strong>inside</strong>, in this order.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Healthy</th>
+<th>Warning sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gradients</strong></td>
+<td>every layer gets some</td>
+<td>early layers near 0 (vanishing), huge spikes (exploding)</td>
+</tr>
+<tr>
+<td><strong>Activations</strong></td>
+<td>spread out, ~40-60% zeros for ReLU</td>
+<td>most ReLUs dead, sigmoid/tanh piled at the limits</td>
+</tr>
+<tr>
+<td><strong>Weights</strong></td>
+<td>similar across layers, smooth norm growth</td>
+<td>flat norm (frozen layer), rapid growth (unstable)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Most problems are found in the first two checks, and the <strong>learning rate is the first suspect</strong>. Then initialisation, normalisation, gradient clipping.</li>
+<li><strong>TensorBoard</strong> shows these signals live, and <strong>experiment tracking</strong> keeps a record of every run.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Update rule to keep in mind: <code>w_new = w_old − η · ∂L/∂w</code>. If a layer's gradient is tiny, its weights barely change, so that layer is not learning.
+- Dead-ReLU fraction: <code>zeros / total activations</code> in a layer.</p>
+<p><strong>Worked example</strong>
+- Vanishing gradient: layers multiply the gradient. At <code>0.5</code> per layer over 10 layers, early layers get <code>0.5¹⁰ ≈ 0.001</code> of the signal. With <code>η = 0.01</code>, a gradient of <code>10⁻¹²</code> moves a weight by <code>10⁻¹⁴</code>: that layer is frozen.
+- Activations, a ReLU layer of 100 neurons: 52 outputs are 0, so 52% zeros, which is healthy (40-60%). After a too-high learning rate, 75 zeros means 75% zeros, a warning (above about 60-65%): most neurons are dead.
+- Rule of thumb for the order of checks: gradients first, then activations, then weights. Learning rate is the first suspect (lesson demo: <code>lr = 10</code> gave a loss that jumped up and flattened; <code>lr = 0.01</code> trained normally and dead ReLUs fell back to about 50-55%).</p>
+<p>Go deeper: <a href="../../week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Week 11, Gradient Flow</a> · <a href="../../week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Week 11, Activations</a> · <a href="../../week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Week 11, Parameters</a> · <a href="../../week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Week 11, Debugging Workflow</a></p>
+<hr />
+<h3 id="10-tuning-the-knobs-and-making-it-repeatable">10. Tuning the knobs, and making it repeatable<a class="headerlink" href="#10-tuning-the-knobs-and-making-it-repeatable" title="Permanent link">&para;</a></h3>
+<p>Only a few <strong>hyperparameters</strong> matter: <strong>learning rate</strong> (first!), <strong>batch size</strong>, <strong>model size</strong> and <strong>regularisation</strong>. They interact.</p>
+<ul>
+<li><strong>Learning rate</strong>: too small is slow, too big diverges. <strong>Batch size</strong>: small is noisy, large is smooth.</li>
+<li>Don't tune by hand: <strong>grid search</strong> (every combination, wasteful), <strong>random search</strong> (a good default), <strong>Bayesian optimisation</strong> (learns from past trials: Optuna, Hyperopt).</li>
+<li>Tune on the <strong>validation</strong> set, use <strong>early stopping</strong>, save the <strong>best checkpoint</strong>, and touch the <strong>test set once</strong>.</li>
+<li><strong>Reproducibility</strong>: fix <strong>seeds</strong> and <strong>splits</strong>, log the settings. Start with a <strong>simple baseline</strong>.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Number of grid-search runs <code>=</code> product of the options per hyperparameter.
+- Updates per epoch <code>= number of samples / batch size</code> (the weights update once per batch).</p>
+<p><strong>Worked example</strong>
+- Why not tune by hand: 4 hyperparameters with 10 options each <code>= 10⁴ = 10,000</code> experiments.
+- Grid search: 3 learning rates × 3 batch sizes <code>= 9</code> runs. Random search with the same 9 trials covered learning rates that were not on the grid.
+- Batch size and updates: 6,400 samples, batch 64 → 100 updates per epoch. Halve the batch to 32 → 200 updates.
+- Learning-rate sweep from the lessons: <code>0.0001</code> very slow, <code>0.01</code> smooth and converges, <code>0.1</code> oscillates, <code>1</code> diverges.
+- Lesson demo result: 10 random trials, best validation accuracy 95.5% at <code>lr = 0.001</code>, batch 32. Pick the best <strong>validation</strong> score and touch the test set once.</p>
+<p>Go deeper: <a href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Week 12, Learning Rate and Batch Size</a> · <a href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Week 12, Automated Search</a> · <a href="../../week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Week 12, Reproducibility and Workflow</a></p>
+<hr />
+<h3 id="11-can-we-trust-it-explanations-fairness-and-whats-next">11. Can we trust it? Explanations, fairness and what's next<a class="headerlink" href="#11-can-we-trust-it-explanations-fairness-and-whats-next" title="Permanent link">&para;</a></h3>
+<p>A black-box model needs a reason, and it must treat groups fairly.</p>
+<ul>
+<li><strong>Interpretable</strong> models are understandable by design (linear model, small tree). <strong>Explainable</strong> means adding <strong>post-hoc</strong> tools to a complex model.</li>
+<li>Tools: <strong>saliency maps</strong> and <strong>Grad-CAM</strong> (where the model looked), <strong>LIME</strong> and <strong>SHAP</strong> (which features pushed this prediction). They show <strong>influence, not cause</strong>.</li>
+<li><strong>Bias</strong> comes mostly from data. <strong>Accuracy is not fairness</strong>: compare results <strong>per group</strong> (demographic parity, equal opportunity, equalised odds) and mitigate in the data, training or decisions.</li>
+<li>Looking ahead: <strong>transformers</strong>, <strong>diffusion models</strong>, and a push for <strong>efficiency, multimodality and responsibility</strong>.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Demographic parity: the positive-outcome rate is similar across groups, <code>P(approved | group A) ≈ P(approved | group B)</code>.
+- Equal opportunity: equal true-positive rate across groups, <code>TP / (TP + FN)</code> for each group.
+- Equalised odds: equal true-positive rate and equal false-positive rate across groups.</p>
+<p><strong>Worked example</strong>
+- A 90%-accurate loan model approves 80% of group A but only 50% of group B. The demographic-parity gap is <code>80% − 50% = 30</code> percentage points (ratio <code>50/80 = 0.625</code>). Accuracy alone hides this, so compute metrics <strong>per group</strong>.
+- Equal opportunity (illustrative numbers): of 50 truly deserving applicants in each group, the model approves 40 in group A and 25 in group B. True-positive rate <code>40/50 = 0.80</code> vs <code>25/50 = 0.50</code>. A gap of 0.30, so equal opportunity fails.
+- The metrics can conflict when the groups have different base rates, so fairness always involves a trade-off and a judgement call.</p>
+<p>Go deeper: <a href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Week 13, Explainability Methods</a> · <a href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Week 13, Bias and Fairness</a> · <a href="../../week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Week 13, Emerging Trends</a></p>
+<hr />
+<h3 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature engineering</td>
+<td>A human choosing what to measure from raw data (classical ML needs it, ANNs learn it)</td>
+</tr>
+<tr>
+<td>Weight</td>
+<td>How much an input matters</td>
+</tr>
+<tr>
+<td>Layer</td>
+<td>A group of neurons that pass answers forward together</td>
+</tr>
+<tr>
+<td>Activation</td>
+<td>The bend between layers</td>
+</tr>
+<tr>
+<td>Loss</td>
+<td>One number for "how wrong"</td>
+</tr>
+<tr>
+<td>Gradient</td>
+<td>The slope; which way is downhill</td>
+</tr>
+<tr>
+<td>Backpropagation</td>
+<td>Working backwards to give every weight its gradient</td>
+</tr>
+<tr>
+<td>Learning rate</td>
+<td>How big each step is</td>
+</tr>
+<tr>
+<td>Optimiser</td>
+<td>The rule for taking the step (SGD, momentum, Adam)</td>
+</tr>
+<tr>
+<td>Bias</td>
+<td>A baseline nudge added to the weighted sum</td>
+</tr>
+<tr>
+<td>Forward pass</td>
+<td>Sending data through the layers to get a prediction</td>
+</tr>
+<tr>
+<td>Derivative</td>
+<td>The slope for one input</td>
+</tr>
+<tr>
+<td>Chain rule</td>
+<td>Multiply the slopes along the path to get a weight's blame</td>
+</tr>
+<tr>
+<td>Initialisation</td>
+<td>How the weights are set before training (Xavier, He)</td>
+</tr>
+<tr>
+<td>Epoch</td>
+<td>One full pass over the training data</td>
+</tr>
+<tr>
+<td>Minimum / saddle / plateau</td>
+<td>Valley bottom / flat but not a valley / very flat stretch</td>
+</tr>
+<tr>
+<td>Generalisation</td>
+<td>Doing well on data the model has never seen</td>
+</tr>
+<tr>
+<td>Training / generalisation error</td>
+<td>Error on the data it learned from / on unseen data</td>
+</tr>
+<tr>
+<td>Underfitting / overfitting</td>
+<td>Too simple to learn the pattern / so flexible it memorises noise</td>
+</tr>
+<tr>
+<td>Model capacity</td>
+<td>How expressive the network is (its depth and width)</td>
+</tr>
+<tr>
+<td>Bias / variance</td>
+<td>Error from over-simple assumptions / from being too sensitive to the training data</td>
+</tr>
+<tr>
+<td>Validation / test set</td>
+<td>Data for tuning and deciding when to stop / for one final check</td>
+</tr>
+<tr>
+<td>Regularisation</td>
+<td>Constraining learning so the model prefers simpler solutions</td>
+</tr>
+<tr>
+<td>λ (lambda)</td>
+<td>How strongly the penalty counts against fitting the data</td>
+</tr>
+<tr>
+<td>L2 (weight decay) / L1</td>
+<td>Penalty on squared weights (shrinks them) / on absolute weights (zeroes some)</td>
+</tr>
+<tr>
+<td>Sparsity</td>
+<td>Many weights being exactly 0</td>
+</tr>
+<tr>
+<td>Dropout</td>
+<td>Randomly switching off neurons during training</td>
+</tr>
+<tr>
+<td>Co-adaptation</td>
+<td>Neurons depending on each other instead of learning independently useful features</td>
+</tr>
+<tr>
+<td>Batch normalisation</td>
+<td>Re-centring and re-scaling a layer's inputs per mini-batch</td>
+</tr>
+<tr>
+<td>Early stopping / patience</td>
+<td>Stopping when validation stops improving / how many epochs to wait first</td>
+</tr>
+<tr>
+<td>Checkpoint</td>
+<td>A saved copy of the model's weights during training</td>
+</tr>
+<tr>
+<td>Data augmentation</td>
+<td>Creating label-preserving variations of training examples</td>
+</tr>
+<tr>
+<td>CNN</td>
+<td>Convolutional neural network: a network that slides small shared filters over an image</td>
+</tr>
+<tr>
+<td>Filter / kernel</td>
+<td>A small grid of learnable weights that detects one pattern</td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td>Sliding a filter over the input, multiplying and adding at each position</td>
+</tr>
+<tr>
+<td>Feature map</td>
+<td>The grid of responses from one filter (where its pattern appears)</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>One layer of depth in an image or feature map (RGB has 3)</td>
+</tr>
+<tr>
+<td>Weight sharing</td>
+<td>Reusing the same filter at every position</td>
+</tr>
+<tr>
+<td>Stride</td>
+<td>How many pixels the filter moves each step</td>
+</tr>
+<tr>
+<td>Padding</td>
+<td>Extra border pixels (usually zeros) around the input</td>
+</tr>
+<tr>
+<td>Pooling</td>
+<td>Summarising a small region by its max or average</td>
+</tr>
+<tr>
+<td>Flatten</td>
+<td>Reshaping feature maps into one long vector</td>
+</tr>
+<tr>
+<td>Residual (skip) connection</td>
+<td>Adding a layer's input to its output so deep networks train easily</td>
+</tr>
+<tr>
+<td>Sequence model</td>
+<td>A network that reads data in order, one step at a time, and keeps a memory</td>
+</tr>
+<tr>
+<td>RNN</td>
+<td>Recurrent neural network: reuses one cell each step, passing a hidden state forward</td>
+</tr>
+<tr>
+<td>Hidden state</td>
+<td>The network's running memory of the sequence so far</td>
+</tr>
+<tr>
+<td>Unrolling</td>
+<td>Drawing an RNN as one copy of the cell per time step (same weights)</td>
+</tr>
+<tr>
+<td>BPTT</td>
+<td>Backpropagation through time: gradients flow from later steps to earlier ones</td>
+</tr>
+<tr>
+<td>LSTM</td>
+<td>RNN with a cell state and forget, input and output gates for long-term memory</td>
+</tr>
+<tr>
+<td>GRU</td>
+<td>A lighter gated RNN with an update and a reset gate</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>A learned 0-to-1 switch controlling how much information passes</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>Weighting every part of the sequence by how relevant it is right now</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>A model built only on attention, processing the whole sequence in parallel</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>A 2x2 table of right and wrong predictions for each class</td>
+</tr>
+<tr>
+<td>Precision / recall / F1</td>
+<td>How often "positive" is right / how many real positives were caught / their balance</td>
+</tr>
+<tr>
+<td>Flat / sharp minimum</td>
+<td>A wide, forgiving valley / a narrow pit in the loss surface</td>
+</tr>
+<tr>
+<td>Calibration</td>
+<td>Whether stated confidence matches how often the model is right</td>
+</tr>
+<tr>
+<td>ECE</td>
+<td>Expected calibration error: the average gap between confidence and accuracy</td>
+</tr>
+<tr>
+<td>Temperature scaling</td>
+<td>Softening the logits to fix overconfidence without changing accuracy</td>
+</tr>
+<tr>
+<td>Perturbation / sensitivity curve</td>
+<td>A small input change / accuracy plotted against noise strength</td>
+</tr>
+<tr>
+<td>Entropy</td>
+<td>How spread out the probabilities are (high = unsure)</td>
+</tr>
+<tr>
+<td>Vanishing / exploding gradients</td>
+<td>Gradients shrinking to nothing / blowing up as they go backwards</td>
+</tr>
+<tr>
+<td>Dead ReLU / saturation</td>
+<td>A neuron stuck outputting 0 / sigmoid or tanh stuck at its limits</td>
+</tr>
+<tr>
+<td>Weight norm</td>
+<td>One number summarising the size of a layer's weights</td>
+</tr>
+<tr>
+<td>TensorBoard</td>
+<td>A live dashboard for loss, gradients and weights during training</td>
+</tr>
+<tr>
+<td>Hyperparameter</td>
+<td>A setting you choose before training (learning rate, batch size)</td>
+</tr>
+<tr>
+<td>Batch size</td>
+<td>How many samples are used for one gradient update</td>
+</tr>
+<tr>
+<td>Grid / random / Bayesian search</td>
+<td>Try all combinations / random ones / use past results to choose the next</td>
+</tr>
+<tr>
+<td>Seed / reproducibility</td>
+<td>A fixed starting point for randomness / getting the same result on a rerun</td>
+</tr>
+<tr>
+<td>Interpretability / explainability</td>
+<td>Understandable by design / explained after training</td>
+</tr>
+<tr>
+<td>Saliency map / Grad-CAM</td>
+<td>Heat map of input pixels / of image regions that drove the answer</td>
+</tr>
+<tr>
+<td>LIME / SHAP</td>
+<td>Local surrogate model / game-theory credit for each feature's push</td>
+</tr>
+<tr>
+<td>Fairness metric</td>
+<td>A per-group measure such as demographic parity or equal opportunity</td>
+</tr>
+<tr>
+<td>Transformer / diffusion model</td>
+<td>Attention-only sequence model / generator that denoises step by step</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../from-ann-to-llms/" class="btn btn-neutral float-left" title="From ANN to LLMs"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/" class="btn btn-neutral float-right" title="Lesson 1: Evolution of AI, ML and Deep Learning">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../from-ann-to-llms/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
