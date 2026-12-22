@@ -147,6 +147,57 @@ flowchart LR
 - Lazy evaluation is linked to RDDs and the DAG (the live class continues from here).
 - Is the **driver** a single point of failure? The live class said no, it is just one component. Added note: in standard Spark the driver coordinates the application, so if the driver dies the application fails unless the deployment restarts it. Tasks and executors, by contrast, are retried.
 
+#### Practical points from the live class (follow-up session)
+- ★ **An RDD is a data structure, not a component and not a piece of data.** It is how Spark manages data internally so that it is fault tolerant and distributed. That is why an RDD **has no size**: how well the data is managed (not how big it is) decides how fast the work runs.
+- **Resilient = lineage graph.** For every step Spark records how the data was built, a checkpoint-like trail. If a task fails, it restarts from that point using the lineage.
+- **Immutable = never changed in place.** Run a `groupBy`, then change the transformation: Spark builds a **new** RDD, the old one stays.
+
+**Lazy evaluation (a likely interview question)**
+- ★ Transformations only describe the work. **Nothing runs until an action** (`show`, `count`, `write`). Until then Spark just builds the **DAG** (a plan), so it can plan first and execute once.
+
+```mermaid
+flowchart LR
+    R["Read"] --> F["Filter"] --> G["GroupBy"] --> A["Action: show / count"]
+    R -. "plan only, nothing runs" .-> F
+    F -. "plan only, nothing runs" .-> G
+    A --> X["Execution starts"]
+```
+
+- **Why a DAG:** *directed* (one-way dependency: no reading, no filtering; no filtering, no group by), *acyclic* (no loops), a *graph* (stages as nodes, dependencies as edges).
+- **Independent vs dependent work** (10-node example): `filter` runs on all 10 nodes at once with 10 executors, each on its own data. `groupBy` is dependent, so results are **shuffled** together first, then the group by runs. Reading, filtering and grouping are three stages in the plan.
+
+**The whole flow in one picture**
+```mermaid
+flowchart TB
+    U["User code (high level)"] --> DF["DataFrames, backed by RDDs"]
+    DF --> T["Transformations build the DAG"]
+    T --> DS["DAG scheduler: checks dependencies,<br/>cuts shuffle boundaries into stages and tasks"]
+    DS --> TS["Task scheduler: one task per partition,<br/>sent to executors where the data is"]
+    TS --> E["Executors run tasks in parallel"]
+    E --> C["Final result back to the client"]
+```
+- ★ **Key idea:** you write a high-level program; **Spark takes responsibility for planning, distributing and executing** it across the cluster.
+
+**Intermediate results and memory**
+- Spark still reads from disk, but **intermediate results** (the output of one step, input of the next) are kept in RAM, close to the processing. Example: during a sale, products people searched a minute ago are served from memory, with no disk I/O.
+- A dataset **bigger than RAM** is brought in **stage by stage**, not all at once; only the intermediate results stay in memory.
+- Added note: Spark spills to disk when memory runs out. To keep a result in memory for reuse, call `cache()` or `persist()` yourself; shuffle output is also written to local disk between stages.
+
+**Moving code to data, and failures**
+
+| | Data to the model | Model to the data (Hadoop, Spark) |
+|---|---|---|
+| What moves | Large data over the network | A small program |
+| Cost | Slow for big data | Cheap |
+
+- ★ **Locality scheduling**: send the task to the worker node that already holds the data.
+- **Slow or failed executor** (4 of 5 finished, 1 hangs): Spark does not give up. It **retries the task on another executor** holding a copy of the data, a configured number of times, and fails the job only after that. **Speculative execution** runs a duplicate of a slow straggler elsewhere; whichever finishes first wins and the other is cancelled.
+- Added note: the live class said Hadoop cancels the whole job when heartbeats stop. Strictly, MapReduce also **re-runs failed tasks** (a limited number of attempts) and fails the job only after that. Spark's edge is that it recovers a lost partition from the **lineage** and skips the disk round trips.
+
+**Interview answers to have ready**
+- *What is an RDD?* Resilient (lineage), Distributed (partitions across nodes), Dataset (collection), and immutable.
+- *Why is Spark a lazy evaluator?* It makes no execution until an action is called; it keeps a DAG plan and executes once, when the action arrives.
+
 ---
 
 ### 5. Evolution beyond Spark
@@ -155,3 +206,6 @@ flowchart LR
 #### Q&A from the live class
 - **Database to Hadoop/Spark?** Bring data from the database into the lake or HDFS; MapReduce or Spark processes it. Spark can also connect directly to databases and stores such as Redis or DynamoDB; the next session will show how Spark works with databases.
 - **Lakes vs Hadoop?** A data lake is storage, Spark is processing: Spark combines with a lake, HDFS or other storage.
+- **How big can an RDD be?** The question does not apply: an RDD is a data structure, not data, so it has no size.
+- **What if the data does not fit in memory?** Spark brings the data in stage by stage and keeps only the intermediate results in RAM (see above).
+- **Why use Spark when lakes like S3 exist?** A lake **stores**, Spark **processes**. Even with a lake, updates, deletes and versioning are still hard, which is why Hudi, Iceberg and Delta Lake were added: see [Why Modern Table Formats](lesson-01-why-modern-table-formats.md).

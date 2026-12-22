@@ -70,6 +70,15 @@ Traditional lakes are batch-oriented and struggle with frequent updates or real-
 - ★ **Ingestion engines**: **CoW** recreates Parquet files on update (read-heavy); **MoR** logs updates to separate **row-based Avro files** and merges them later (fast, write-heavy).
 - Full concurrency control and **automatic rollback** keep data consistent across multiple readers and writers.
 
+#### Practical points from the live class (follow-up session)
+- ★ **Why incremental upserts matter:** a user table with millions of records as Parquet, and a few users delete their accounts. The plain-file way: search the whole data set, remove them and rewrite everything. With Hudi you change only those records, without rewriting the whole data set.
+- **Stream-native, low latency:** because only changed records are written, ingestion is very fast and downstream reads stay cheap.
+- Also built in: **ACID transactions, concurrency control, automatic rollback** and background **table maintenance** (file sizing, clustering, indexing).
+- **Copy on Write vs Merge on Read, in one line each:** CoW applies each update immediately by reading and **rewriting the data file** (slow writes, fast reads); MoR **collects updates in a log** and merges them later (fast writes, reads merge log and base).
+- Added note: parts of the live class stated the rule the wrong way round ("MoR is read-heavy", "CoW is write-heavy"). The correct rule, as in the table above: **CoW suits read-heavy, MoR suits write-heavy.** It is a guideline, not a hard rule.
+- **Engine support:** Hudi and Delta Lake work best with Spark; Iceberg is engine-agnostic from the start. Added note: Hudi also has Flink, Presto and Hive integrations (see above).
+- Hands-on: see [Demo on Hudi and Delta Lake](lesson-05-demo-hudi-and-delta-lake.md), topic 3.
+
 ### Table formats compared (live class summary)
 | | Iceberg | Delta Lake | Hudi |
 |---|---|---|---|

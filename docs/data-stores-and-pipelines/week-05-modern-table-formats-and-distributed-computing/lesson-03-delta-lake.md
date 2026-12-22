@@ -62,3 +62,5 @@ Delta Lake adds **ACID, schema enforcement and evolution, and time travel** to a
 
 #### Practical points from the live class
 - Defining advantages: **time travel (versioning)** and **unified batch and streaming** (Spark Structured Streaming).
+- Delta Lake (from Databricks) adds a **transaction layer on top of cloud object storage** (S3, GCS, Azure). Data stays in standard **Parquet**; the metadata and transaction log are **JSON files**. The log tells Spark what to update, so an update does not need a full scan.
+- **Time travel use:** versions of the data are kept (hour 1, hour 2, hour 3). If something fails at hour 3, restart from the **version 2 checkpoint** instead of going back to version 1.

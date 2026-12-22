@@ -337,6 +337,202 @@ Go deeper: [Why Modern Table Formats](../week-05-modern-table-formats-and-distri
 
 ---
 
+### 14. Moving data in: batch, micro-batch, real-time and change data capture
+
+```mermaid
+flowchart LR
+    S["Sources<br/>databases, APIs, files, sensors"] --> I["Ingestion"] --> T["Data lake or warehouse"]
+    I --- B["Batch: hours to days"]
+    I --- M["Micro-batch: seconds to minutes"]
+    I --- R["Real-time: milliseconds"]
+```
+
+- **Ingestion** = collecting data from sources into the store. No ingestion, nothing to analyse. The pattern you pick changes freshness, latency, cost and complexity.
+
+| | Batch | Micro-batch | Real-time |
+|---|---|---|---|
+| Latency | Minutes to days | Seconds to minutes | Milliseconds to seconds |
+| Data freshness | Stale until the batch ends | Near real time | Immediate |
+| Complexity | Low | Moderate | High (checkpointing, state) |
+| Typical tools | Airflow or cron, Glue, NiFi | Spark Structured Streaming | Kafka, Flink, Kinesis |
+| Example | Nightly sales ETL | Dashboard every 5 s | Fraud alert |
+
+- **Change data capture (CDC)** sends only the inserts, updates and deletes instead of reloading a table. Four ways: **log-based** (reads the transaction log, best: no load on the source, e.g. Debezium reading MySQL's binlog into Kafka), **trigger-based** (slows writes), **timestamp-based** (misses deletes), **query-based** (compare snapshots, expensive).
+
+**Worked example**
+- A batch job scheduled every 12 hours means data can be up to **12 hours stale**. Micro-batches every 5 seconds mean at most **5 seconds**.
+- A table has 100,000,000 rows and 100 change. A full reload moves 100,000,000 rows; CDC moves 100, which is 100 / 100,000,000 = **0.0001%** of the rows.
+
+Go deeper: [Data Ingestion Patterns](../week-06-standard-data-pipeline-architecture/lesson-01-data-ingestion-patterns.md), [Change Data Capture](../week-06-standard-data-pipeline-architecture/lesson-02-change-data-capture.md)
+
+---
+
+### 15. Lambda, Kappa and event-driven pipelines
+
+```mermaid
+flowchart TB
+    subgraph L["Lambda"]
+        E1["Events"] --> BL["Batch layer: correct, slow"] --> SV["Serving layer merges"]
+        E1 --> SP["Speed layer: fast, approximate"] --> SV
+    end
+    subgraph K["Kappa"]
+        E2["Events"] --> LOG["Durable log (Kafka)"] --> ST["One stream processor"] --> SV2["Serving"]
+    end
+```
+
+- **Lambda** = two paths (batch for correct history, speed for fresh results) merged by a serving layer. Cost: **two code bases** that can drift apart. **Kappa** = one streaming path; history is **replayed** through it. Simpler, harder when you need big historical reprocessing.
+- Pick Lambda when correctness and heavy backfills matter; Kappa when real-time and simple operations matter; many firms mix them.
+- **Event-driven architecture**: **producers** emit events, a **broker** (Kafka, Pub/Sub, Kinesis) carries them, **consumers** react independently (loose coupling). A food-delivery app uses all of it: CDC for menu prices, batch for last month's average delivery time, real-time for the order tracker.
+
+**Worked example (Twitter-style Lambda)**
+- The speed layer counts hashtags in the **last 15 minutes**; the batch layer recounts all tweets **every hour**. For a query, the serving layer uses the speed result for the newest period and the batch result for everything older.
+
+Go deeper: [Lambda and Kappa Architectures](../week-06-standard-data-pipeline-architecture/lesson-03-lambda-and-kappa-architectures.md), [Event-Driven Pipelines](../week-06-standard-data-pipeline-architecture/lesson-04-event-driven-pipelines.md), [Food Delivery Use Case](../week-06-standard-data-pipeline-architecture/lesson-05-food-delivery-use-case.md)
+
+---
+
+### 16. Batch ingestion with PySpark: files, databases and APIs
+
+```mermaid
+flowchart LR
+    F["Files (CSV, JSON, Parquet)"] --> SP["Spark DataFrame"]
+    D["Database via JDBC"] --> SP
+    A["REST API (requests)"] --> SP
+    SP --> V["Validate"] --> L["Lake (partitioned Parquet)"]
+    V --> Q["Quarantine"]
+```
+
+- **Files:** `spark.read.csv/json/parquet`; write **Parquet partitioned** (for example by year) so a read touches only the needed folders. **JDBC:** `format("jdbc")` with `url`, `dbtable`, `user`, `password`, `driver`; `dbtable` can be a table or a subquery. **APIs:** `requests.get`, check status 200, **loop through pages** until no data comes back.
+- **Validation rules:** null, type, range, uniqueness, regex, referential integrity. **Error handling:** fail fast, reject and log (quarantine), dead letter queue, retry, monitoring.
+- In practice: read every source as strings, add a `source_system` column, **union by name**, cast, then split valid and invalid, with a `validation_error` column giving the reason.
+
+**Worked example**
+- Partitioned by year with 4 years of data: reading `year=2023` opens **1 of 4 folders = 25%** of the data.
+- Reconciliation after JDBC: the table had 101 drivers and 1,002 bookings; the data frames counted **101 and 1,002**, so nothing was lost.
+- An API returns 100 records per call: 10,000 records need 10,000 / 100 = **100 calls**.
+- 30 CSV rows + 12 JSON rows = **42** combined; 30 valid + 12 invalid = 42.
+
+Go deeper: [File-Based Ingestion](../week-07-batch-data-ingestion/lesson-01-file-based-ingestion.md), [JDBC-Based Ingestion](../week-07-batch-data-ingestion/lesson-02-jdbc-based-ingestion.md), [Calling REST APIs](../week-07-batch-data-ingestion/lesson-03-calling-rest-apis.md), [Data Validation and Error Handling](../week-07-batch-data-ingestion/lesson-04-data-validation-and-error-handling.md)
+
+---
+
+### 17. ETL vs ELT
+
+| | ETL | ELT |
+|---|---|---|
+| Order | Extract, **Transform**, Load | Extract, **Load**, Transform |
+| Transform runs | Before the warehouse (Spark, Informatica) | Inside the warehouse (SQL, dbt) |
+| Warehouse holds | Clean data | Raw plus transformed data |
+| Choose when | Heavy Python logic, streaming, PII must be masked first, on-premise | Cloud warehouse, SQL transformations, keep raw for audit |
+
+- ETL has layers: extract, **staging**, transform, load, plus metadata/audit and **orchestration**. ELT leans on the warehouse's own power. A production PySpark ETL project keeps its code organised (config, jobs, utilities) and loads **incrementally** using a watermark instead of re-reading everything.
+
+Go deeper: [ETL and ELT Concepts](../week-08-etl-and-elt-pipelines/lesson-01-etl-and-elt-concepts.md), [ETL and ELT Architecture](../week-08-etl-and-elt-pipelines/lesson-02-etl-and-elt-architecture.md), [Reading Files and Persisting API Data](../week-08-etl-and-elt-pipelines/lesson-03-reading-files-and-persisting-api-data.md), [Demo on Building an ETL Pipeline with PySpark](../week-08-etl-and-elt-pipelines/lesson-04-demo-building-an-etl-pipeline-with-pyspark.md), [Resilient Batch Ingestion in Quick Commerce](../week-08-etl-and-elt-pipelines/lesson-05-resilient-batch-ingestion-in-quick-commerce.md)
+
+---
+
+### 18. Data quality, joins and skew
+
+- **Clean first:** impute missing values by domain rule (median beats mean when there are extremes), cast types, drop duplicates, remove outliers (the **IQR rule**: lower = Q1 - 1.5 x IQR, upper = Q3 + 1.5 x IQR).
+- **Check quality** on accuracy, completeness, consistency, integrity, plus volume and freshness; **log and alert** on bad records and send them to **quarantine**.
+- **Joins:** inner, left, right, full outer, cross, **left semi**, **left anti** (find bad records). Joins are costly because of **shuffles**: **broadcast** the small table, **repartition** both sides on the join key, and fix **skew** (one hot key) with broadcast, **salting** or Spark's adaptive query execution (AQE).
+
+**Worked examples**
+- **Median imputation:** department A salaries 40, 50, 60 and one null: median of (40, 50, 60) = **50**, so the null becomes 50.
+- **IQR:** Q1 = 20, Q3 = 60, so IQR = 40. Lower bound = 20 - 1.5 x 40 = **-40**; upper bound = 60 + 1.5 x 40 = **120**. An amount of 400 is above 120, so it is an outlier.
+- **Volume check:** 1,000,000 orders expected, 10,000 arrive: 10,000 / 1,000,000 = **1%**, a 99% drop, so something broke in ingestion.
+- **Salting:** user 9999 holds 80% of the rows. With N = 10 the key becomes 10 keys (9999 to 10008), so its 80% is spread over **10 partitions, about 8% each** (80 / 10); the small side gets 10 copies of that user's row.
+- **Cross join:** 2 colours x 3 sizes = **6** rows.
+
+Go deeper: [Data Cleaning](../week-09-data-quality-and-join-optimization/lesson-01-data-cleaning.md), [Joins, Partitioning and Skew](../week-09-data-quality-and-join-optimization/lesson-02-joins-partitioning-and-skew.md), [Data Quality Checks and Metrics](../week-09-data-quality-and-join-optimization/lesson-03-data-quality-checks-and-metrics.md), [Logging, Alerting and Quarantine](../week-09-data-quality-and-join-optimization/lesson-04-logging-alerting-and-quarantine.md), [Retail Bank Use Case](../week-09-data-quality-and-join-optimization/lesson-05-retail-bank-use-case.md)
+
+---
+
+### 19. Kafka and streaming with Spark
+
+```mermaid
+flowchart LR
+    PR["Producers"] --> T["Topic<br/>split into partitions"] --> CG["Consumer group"]
+    T --> RP["Replicas on other brokers"]
+    T --> SS["Spark Structured Streaming<br/>readStream"] --> OUT["Console, files, tables"]
+```
+
+- **Kafka** is a distributed log that sits between many producers and many consumers, replacing a web of point-to-point links. A **topic** is a named stream, split into **partitions** (ordered logs; each message has an **offset**). Scale by adding partitions; each partition has a **leader** and **replicas** on other brokers. Messages are stored as **bytes**, so producers **serialise** and consumers **deserialise**.
+- **Partition choice:** by **key** (same key, same partition, so order is kept per key) or **round robin** (even spread). **`acks`:** 0 = fire and forget, 1 = leader confirms, all = leader and replicas confirm. **Delivery:** at most once, at least once (retries, possible duplicates), exactly once.
+- A **consumer group** shares a topic: each partition is read by **one** consumer in the group.
+- **Spark Structured Streaming** treats a stream as an unbounded table: `readStream` from Kafka, cast the binary `value` to a string, parse JSON with a schema, aggregate, and `writeStream` with an **output mode** (append, complete, update), a **trigger** and a **checkpoint** for recovery. **Watermarks** limit how long to wait for late events; windows can be tumbling, sliding or session.
+
+**Worked examples**
+- **Round robin:** 6 messages over 3 partitions go to partitions 1, 2, 3, 1, 2, 3, so each partition gets 6 / 3 = **2** messages.
+- **Running total:** customer C101 sends 250, C102 sends 100, then C101 sends 150: C101 = 250 + 150 = **400**, C102 = **100**.
+- **Word count (complete mode):** batch 1 "hello world" gives hello 1, world 1; batch 2 "hello spark" gives hello **2**, world 1, spark 1.
+- **Lab topic:** `food-delivery-events` with 3 partitions and replication factor 1 (one broker), keyed by `order_id` so one order's events stay in order.
+
+Go deeper: [Kafka Introduction and Fundamentals](../week-10-kafka-and-spark-streaming/lesson-01-kafka-introduction-and-fundamentals.md), [Kafka Architecture](../week-10-kafka-and-spark-streaming/lesson-02-kafka-architecture.md), [Kafka CLI, Producer and Consumer Demos](../week-10-kafka-and-spark-streaming/lesson-03-kafka-cli-producer-and-consumer-demos.md), [Spark Streaming and Structured Streaming](../week-10-kafka-and-spark-streaming/lesson-04-spark-streaming-and-structured-streaming.md), [Real-Time Stock Market Use Case](../week-10-kafka-and-spark-streaming/lesson-05-real-time-stock-market-use-case.md)
+
+---
+
+### 20. Orchestration with Airflow
+
+```mermaid
+flowchart LR
+    SC["Scheduler"] --> EX["Executor"] --> TK["Tasks (operators)"]
+    TK --> HK["Hooks to DB, S3, API"]
+```
+
+- A **DAG** is the workflow; each step is a **task**, made from an **operator** (Bash, Python, Email, SQL, SparkSubmit). **Sensors** wait for a condition (a file in S3). **Hooks** connect to outside systems. The **scheduler** decides when, the **executor** runs tasks (sequential for tests, local, Celery or Kubernetes for production), the **web UI** monitors. **XCom** passes small values; credentials live in **connections and variables**.
+- Dependencies: `extract >> transform >> load`.
+- Behind the UI: the **DAG file processor** parses files in the dags folder into the **metadata database**; the **scheduler** decides when, the **executor** decides order and creates **task instances**, **workers** run them and report to the **API server**, which updates the metadata. Multi-node setups run several copies of each for safety and speed.
+- Live example: a five-task food-delivery DAG (`extract >> validate >> transform >> load >> report`) with `retries=2` and a 1-minute retry delay; `schedule=None` means it runs only when triggered.
+
+**Worked example (the DAG's result)**
+- 50 orders, 290 events, 47 delivered, revenue 20,380: delivered share = 47 / 50 = **94%**; average delivered order = 20,380 / 47 = **about 433.62**.
+
+Go deeper: [Airflow Core Concepts](../week-11-workflow-orchestration-with-airflow/lesson-01-airflow-core-concepts.md)
+
+---
+
+### 21. CI/CD for data pipelines
+
+```mermaid
+flowchart LR
+    C["Commit to Git"] --> B["Build"] --> T["Test"] --> V["Validate schema and data"] --> D["Deploy (after approval)"] --> M["Monitor"]
+    V -. "fail: blocked" .-> C
+```
+
+- **Git** keeps a history of every change (who, what, why) and lets many developers work on **branches** and merge through **pull requests**; **GitHub** hosts the repository. **CI** builds and tests every change automatically; **CD** prepares the release (delivery waits for approval; deployment goes live automatically).
+- For data, "ran successfully" is not "production ready": a pipeline can finish and still produce wrong totals. Production ready = quality + security + reliability + visibility. Tools: **GitHub Actions** (YAML under `.github/workflows/`) and **Jenkins** (a `Jenkinsfile`).
+
+**Worked example**
+- A test checks that a 500 transaction does not become 5,000. A schema check finds a missing required field, so the workflow fails and deployment is **blocked**.
+
+Go deeper: [Git and GitHub Basics](../week-12-cicd-for-data-pipelines/lesson-01-git-and-github-basics.md), [CI/CD in Data Engineering](../week-12-cicd-for-data-pipelines/lesson-02-cicd-in-data-engineering.md), [CI/CD Tooling](../week-12-cicd-for-data-pipelines/lesson-03-cicd-tooling-github-actions-and-jenkins.md), [Practical Data Analysis Steps](../week-12-cicd-for-data-pipelines/lesson-04-practical-data-analysis-steps.md)
+
+---
+
+### 22. Governance, security and observability
+
+```mermaid
+flowchart LR
+    G["Governance<br/>ownership, metadata, lineage"] --> S["Security<br/>protect sensitive fields, least privilege"] --> O["Observability<br/>logs, metrics, alerts"]
+    Q["Quality + compliance<br/>GDPR, CCPA, HIPAA"] --> G
+```
+
+- **Governance:** an **owner** per data set, **metadata** (data about data), **lineage** (trace a wrong dashboard number back to its source) and access rules. **Six quality dimensions:** accuracy, completeness, consistency, timeliness, validity, uniqueness.
+- **Compliance:** **GDPR** (EU/EEA personal data), **CCPA/CPRA** (California), **HIPAA** (US health data: *covered entities* such as hospitals and insurers; *business associates* are third parties working on their behalf).
+- **Security:** find **sensitive data** (PII, PHI, financial), then protect it: **masking**, **anonymisation**, **tokenisation**, **encryption** (at rest and in transit), with access control (**IAM, RBAC, ABAC**, column-level) and **secrets** kept in a vault, not in code. Give each role (analyst, engineer, support) only what the task needs.
+- **Monitoring** asks *are things working?* (metrics, known problems); **observability** asks *why?* (logs, traces, lineage, quality checks). Tools: Prometheus + Grafana, ELK, CloudWatch, alerts via PagerDuty or Slack.
+
+**Worked examples**
+- **Latency vs SLA:** a pipeline takes 5 s against a 3 s SLA: 5 - 3 = **2 s over**.
+- **Throughput:** normally 50,000 messages per second, now 2,000: 2,000 / 50,000 = **4%** of normal, so there is a bottleneck.
+- **Volume anomaly:** daily transactions drop from 10,000,000 to 10,000: 10,000 / 10,000,000 = **0.1%** of normal.
+- **SLO vs SLI:** objective 99% of runs by 7 a.m.; measured 97%, so the objective is missed by **2 points**.
+
+Go deeper: [Data Governance, Metadata and Lineage](../week-13-governance-security-and-observability/lesson-01-data-governance-metadata-and-lineage.md), [Data Quality Dimensions and Compliance](../week-13-governance-security-and-observability/lesson-02-data-quality-dimensions-and-compliance.md), [Securing Data in Pipelines](../week-13-governance-security-and-observability/lesson-03-securing-data-in-pipelines.md), [Monitoring and Observability](../week-13-governance-security-and-observability/lesson-04-monitoring-and-observability.md), [Fintech Use Case](../week-13-governance-security-and-observability/lesson-05-fintech-use-case-governance-security-monitoring.md)
+
+---
+
 ### Glossary
 | Word | Plain meaning |
 |---|---|
@@ -385,3 +581,21 @@ Go deeper: [Why Modern Table Formats](../week-05-modern-table-formats-and-distri
 | Upsert | Update if the key exists, else insert |
 | CoW / MoR | Rewrite files on update / log updates and merge on read |
 | Hidden partitioning | Query by value; the format finds the partition |
+| Ingestion (batch / micro-batch / real-time) | Collecting data into the store at long, short or no delay |
+| CDC | Change data capture: send only inserts, updates and deletes |
+| Lambda / Kappa | Batch plus speed layers merged / one streaming path with replay |
+| Event-driven | Producers emit events, a broker carries them, consumers react |
+| JDBC | Java API that lets Spark read relational databases |
+| Quarantine | Folder or table holding records that failed validation |
+| ETL / ELT | Transform before loading / load raw first, transform in the warehouse |
+| Broadcast join / skew / salting | Send a small table to all nodes / one hot key / spread it with random suffixes |
+| Kafka / topic / partition / offset | Distributed log / named stream / ordered slice / position of a message |
+| Consumer group | Consumers sharing a topic, one per partition |
+| Structured Streaming | Spark streaming API that treats a stream as an unbounded table |
+| Watermark / checkpoint | How long to wait for late events / saved progress for recovery |
+| DAG / operator / sensor / hook (Airflow) | Workflow / what a task does / waits for a condition / connects to a system |
+| CI/CD | Build, test and release changes automatically and safely |
+| Data governance / lineage / metadata | Ownership and rules / where data came from / data about data |
+| PII / PHI | Personally identifiable / protected health information |
+| Masking / tokenisation / encryption | Fake values / vault-backed stand-ins / scrambling with keys |
+| SLA / SLO / SLI | The promise / the target / the measurement |
