@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The Simple Story - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Simple Story";
+        var mkdocs_page_input_path = "cloud-services-and-platforms/notes/simple-story.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 convolutional neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Lesson 2: The Convolution Operation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Notes</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">The Simple Story</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-whole-course-in-one-line">The whole course in one line</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#0-how-to-learn-this-course-week-0">0. How to learn this course (Week 0)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1-how-we-got-here">1. How we got here</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-why-it-matters">2. Why it matters</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-how-much-do-you-want-to-manage-iaas-paas-saas">3. How much do you want to manage? IaaS, PaaS, SaaS</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-who-keeps-it-safe-the-shared-responsibility-model">4. Who keeps it safe? The shared responsibility model</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-where-does-the-cloud-run-deployment-models">5. Where does the cloud run? Deployment models</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-cloud-in-the-real-world-and-where-it-is-heading">6. Cloud in the real world, and where it is heading</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-how-to-design-for-the-cloud-week-2">7. How to design for the cloud (Week 2)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-which-cloud-should-you-pick-week-3">8. Which cloud should you pick? (Week 3)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#9-who-may-do-what-iam-week-4">9. Who may do what? IAM (Week 4)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#10-running-apps-without-falling-over-ec2-scaling-load-balancing-week-5">10. Running apps without falling over: EC2, scaling, load balancing (Week 5)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#11-how-things-connect-vpc-networking-week-6">11. How things connect: VPC networking (Week 6)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#12-same-app-everywhere-containers-registries-kubernetes-week-7">12. Same app everywhere: containers, registries, Kubernetes (Week 7)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#13-where-do-files-live-cloud-storage-and-s3-week-8">13. Where do files live? Cloud storage and S3 (Week 8)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#14-where-does-the-data-live-rds-vs-dynamodb-week-9">14. Where does the data live? RDS vs DynamoDB (Week 9)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#15-code-that-runs-only-when-needed-serverless-and-lambda-week-10">15. Code that runs only when needed: serverless and Lambda (Week 10)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#16-see-it-and-pay-less-monitoring-and-cost-week-11">16. See it and pay less: monitoring and cost (Week 11)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#17-shipping-safely-and-often-devops-and-cicd-week-12">17. Shipping safely and often: DevOps and CI/CD (Week 12)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#18-build-the-cloud-from-code-terraform-week-13">18. Build the cloud from code: Terraform (Week 13)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#glossary">Glossary</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 choosing a cloud provider</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-choosing-a-cloud-provider/lesson-01-why-multiple-clouds-exist-live-session/">Lesson 1: Why Multiple Clouds Exist (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 security and iam</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">Lesson 1: IAM, Identity Is the New Firewall (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 compute and virtualization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/">Lesson 1: EC2, Scaling and Load Balancing (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 cloud networking and vpc</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-cloud-networking-and-vpc/lesson-01-vpc-and-cloud-networking-fundamentals-live-session/">Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 containers and kubernetes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/">Lesson 1: Docker, Containers, ECR and Kubernetes (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 cloud storage and s3</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-cloud-storage-and-s3/lesson-01-cloud-storage-and-amazon-s3-live-session/">Lesson 1: Cloud Storage and Amazon S3 (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 databases rds and dynamodb</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-databases-rds-and-dynamodb/lesson-01-rds-vs-dynamodb-live-session/">Lesson 1: Amazon RDS vs DynamoDB (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 serverless and lambda</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-serverless-and-lambda/lesson-01-serverless-computing-and-aws-lambda-live-session/">Lesson 1: Serverless Computing and AWS Lambda (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 monitoring and cost optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-monitoring-and-cost-optimization/lesson-01-monitoring-and-cost-optimization-live-session/">Lesson 1: Monitoring and Cost Optimization (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 devops and cicd</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-devops-and-cicd/lesson-01-devops-cicd-pipelines-and-github-actions-live-session/">Lesson 1: DevOps, CI/CD Pipelines and GitHub Actions (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 infrastructure as code and terraform</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-infrastructure-as-code-and-terraform/lesson-01-infrastructure-as-code-with-terraform-live-session/">Lesson 1: Infrastructure as Code with Terraform (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 standard data pipeline architecture</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-01-data-ingestion-patterns/">Lesson 1: Data Ingestion Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-02-change-data-capture/">Lesson 2: Change Data Capture (CDC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-03-lambda-and-kappa-architectures/">Lesson 3: Lambda and Kappa Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-04-event-driven-pipelines/">Lesson 4: Event-Driven Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-05-food-delivery-use-case/">Lesson 5: Food Delivery Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 batch data ingestion</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-01-file-based-ingestion/">Lesson 1: File-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-02-jdbc-based-ingestion/">Lesson 2: JDBC-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-03-calling-rest-apis/">Lesson 3: Calling REST APIs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-04-data-validation-and-error-handling/">Lesson 4: Data Validation and Error Handling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 etl and elt pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-01-etl-and-elt-concepts/">Lesson 1: ETL and ELT Concepts</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-02-etl-and-elt-architecture/">Lesson 2: ETL and ELT Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-03-reading-files-and-persisting-api-data/">Lesson 3: Reading Files and Persisting API Data</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-04-demo-building-an-etl-pipeline-with-pyspark/">Lesson 4: Demo on Building an ETL Pipeline with PySpark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-05-resilient-batch-ingestion-in-quick-commerce/">Lesson 5: Resilient Batch Ingestion in Quick Commerce</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 data quality and join optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-01-data-cleaning/">Lesson 1: Data Cleaning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-02-joins-partitioning-and-skew/">Lesson 2: Joins, Partitioning and Skew</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-03-data-quality-checks-and-metrics/">Lesson 3: Data Quality Checks and Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-04-logging-alerting-and-quarantine/">Lesson 4: Logging, Alerting and Quarantine</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-05-retail-bank-use-case/">Lesson 5: Retail Bank Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 kafka and spark streaming</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-01-kafka-introduction-and-fundamentals/">Lesson 1: Kafka Introduction and Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-02-kafka-architecture/">Lesson 2: Kafka Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-03-kafka-cli-producer-and-consumer-demos/">Lesson 3: Kafka CLI, Producer and Consumer Demos</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-04-spark-streaming-and-structured-streaming/">Lesson 4: Spark Streaming and Structured Streaming</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-05-real-time-stock-market-use-case/">Lesson 5: Real-Time Stock Market Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 workflow orchestration with airflow</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-11-workflow-orchestration-with-airflow/lesson-01-airflow-core-concepts/">Lesson 1: Airflow Core Concepts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 cicd for data pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-01-git-and-github-basics/">Lesson 1: Git and GitHub Basics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-02-cicd-in-data-engineering/">Lesson 2: CI/CD in Data Engineering</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-03-cicd-tooling-github-actions-and-jenkins/">Lesson 3: CI/CD Tooling, GitHub Actions and Jenkins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-04-practical-data-analysis-steps/">Lesson 4: Practical Data Analysis Steps</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 governance security and observability</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-01-data-governance-metadata-and-lineage/">Lesson 1: Data Governance, Metadata and Lineage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-02-data-quality-dimensions-and-compliance/">Lesson 2: Data Quality Dimensions and Compliance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-03-securing-data-in-pipelines/">Lesson 3: Securing Data in Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-04-monitoring-and-observability/">Lesson 4: Monitoring and Observability</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-05-fintech-use-case-governance-security-monitoring/">Lesson 5: Fintech Use Case: Governance, Security and Monitoring</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Cloud services and platforms</li>
+          <li class="breadcrumb-item">Notes</li>
+      <li class="breadcrumb-item active">The Simple Story</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Cloud Services and Platforms</a> → Notes → The Simple Story</p>
+<hr />
+<h1 id="the-simple-story">The Simple Story<a class="headerlink" href="#the-simple-story" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="the-whole-course-in-one-line">The whole course in one line<a class="headerlink" href="#the-whole-course-in-one-line" title="Permanent link">&para;</a></h3>
+<p><strong>Rent computing instead of owning it.</strong> You pay for what you use, and you choose how much of the work the provider does for you.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Own servers&lt;br/&gt;big upfront cost"] --&gt; B["Rent servers&lt;br/&gt;pay as you go"]
+    B --&gt; C["Choose how much&lt;br/&gt;to manage yourself"]</code></pre>
+<hr />
+<h3 id="0-how-to-learn-this-course-week-0">0. How to learn this course (Week 0)<a class="headerlink" href="#0-how-to-learn-this-course-week-0" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Recordings&lt;br/&gt;the what"] --&gt; B["Live sessions&lt;br/&gt;the why"] --&gt; C["Assignments&lt;br/&gt;check understanding"]</code></pre>
+<ul>
+<li>Don't expect to understand everything on the first watch. <strong>Confusion is a sign you are learning.</strong></li>
+<li>When something breaks, don't act first (beginner) or search a tutorial first (intermediate). <strong>Ask first</strong> (professional): what failed, what changed, which assumption is wrong?</li>
+<li>Most cloud failures come from <strong>wrong assumptions, copied architectures and misunderstood responsibility</strong>, not from missing tools.</li>
+<li>The plan: why cloud → the three providers → a deep dive into AWS → containers → databases → DevOps and Terraform, with cost and monitoring along the way.</li>
+</ul>
+<p>Go deeper: <a href="../../week-00-orientation/lesson-01-course-orientation-live-session/">Course Orientation (Live Session)</a></p>
+<hr />
+<h3 id="1-how-we-got-here">1. How we got here<a class="headerlink" href="#1-how-we-got-here" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["1960s&lt;br/&gt;Sharing computers"] --&gt; B["1990s&lt;br/&gt;Virtualisation&lt;br/&gt;one server, many VMs"]
+    B --&gt; C["2006&lt;br/&gt;AWS: rent servers&lt;br/&gt;in one click"]
+    C --&gt; D["2010&lt;br/&gt;Azure and Google Cloud"]</code></pre>
+<ul>
+<li><strong>Cloud computing</strong> = services delivered over the internet, paid for as you use them.</li>
+<li>Three key traits: <strong>scalability</strong> (grow when needed), <strong>elasticity</strong> (grow <em>and shrink</em> with usage), <strong>on-demand</strong> (available instantly).</li>
+<li><strong>Why it really exists:</strong> not faster servers, but problems the old way couldn't solve: you had to <strong>predict demand</strong> in advance (too little crashes, too much wastes money), servers took <strong>weeks</strong> to arrive, <strong>people</strong> couldn't scale like software, and <strong>failure</strong> was certain. Cloud takes over the operational burden so teams focus on their product. The price: less control, provider dependency and a new pricing model.</li>
+</ul>
+<p><strong>Worked example (the "predict demand" problem)</strong>
+- Formula: utilisation = used capacity / built capacity; idle = 1 - utilisation
+- A company expects 10,000 users a day and, to be safe, builds for 100,000 (10x the forecast).
+- Traffic turns out to be only 20,000: 20,000 / 100,000 = 20% used, so <strong>80% of the servers sit idle</strong> (money wasted).
+- Traffic jumps to 1 million instead: 1,000,000 / 100,000 = 10x the capacity, so the system is slow or crashes.
+- Either way the old way loses. In the cloud capacity follows real demand, so you don't need to be right in advance.</p>
+<hr />
+<h3 id="2-why-it-matters">2. Why it matters<a class="headerlink" href="#2-why-it-matters" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Benefit</th>
+<th>In plain words</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cost savings</td>
+<td>Pay for use, no big maintenance or upgrade bills</td>
+</tr>
+<tr>
+<td>Fast innovation</td>
+<td>Infrastructure is one click away, so you reach the market sooner</td>
+</tr>
+<tr>
+<td>Scalability and elasticity</td>
+<td>Handle busy and quiet periods</td>
+</tr>
+<tr>
+<td>Global reach</td>
+<td>Expand to Europe without building a data centre</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>If one region fails, traffic moves to another</td>
+</tr>
+<tr>
+<td>Security and compliance</td>
+<td>Provider's security and certifications</td>
+</tr>
+</tbody>
+</table>
+<p>Go deeper: <a href="../../week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Cloud Evolution &amp; Fundamentals</a></p>
+<hr />
+<h3 id="3-how-much-do-you-want-to-manage-iaas-paas-saas">3. How much do you want to manage? IaaS, PaaS, SaaS<a class="headerlink" href="#3-how-much-do-you-want-to-manage-iaas-paas-saas" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["IaaS&lt;br/&gt;empty apartment"] --&gt; B["PaaS&lt;br/&gt;furnished apartment"] --&gt; C["SaaS&lt;br/&gt;hotel"]</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>IaaS</th>
+<th>PaaS</th>
+<th>SaaS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider gives</td>
+<td>VMs, storage, network</td>
+<td>Infrastructure + runtime + patching + scaling</td>
+<td>A finished product</td>
+</tr>
+<tr>
+<td>You manage</td>
+<td>OS, security config, everything above the hardware</td>
+<td>Only your application code</td>
+<td>Nothing, just use it</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>Virtual machines</td>
+<td>Elastic Beanstalk</td>
+<td>Gmail, Zoom</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Going from IaaS to SaaS: <strong>more convenience, less control</strong>.</li>
+<li>Pick by priority: <strong>control</strong> → IaaS, <strong>speed of development</strong> → PaaS, <strong>ease of use</strong> → SaaS. Most companies mix all three.</li>
+</ul>
+<hr />
+<h3 id="4-who-keeps-it-safe-the-shared-responsibility-model">4. Who keeps it safe? The shared responsibility model<a class="headerlink" href="#4-who-keeps-it-safe-the-shared-responsibility-model" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Provider&lt;br/&gt;security OF the cloud&lt;br/&gt;buildings, hardware, network"] --- B["You&lt;br/&gt;security IN the cloud&lt;br/&gt;data, accounts, settings"]</code></pre>
+<ul>
+<li>Like a secure apartment block: the building is guarded, but <strong>you lock your own door</strong>.</li>
+<li>A storage bucket left public by mistake is <strong>your</strong> problem, not the provider's.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Cloud Service Models</a></p>
+<hr />
+<h3 id="5-where-does-the-cloud-run-deployment-models">5. Where does the cloud run? Deployment models<a class="headerlink" href="#5-where-does-the-cloud-run-deployment-models" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>What it is</th>
+<th>Pick it when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Public</strong></td>
+<td>Shared provider infrastructure (AWS, Azure, Google Cloud)</td>
+<td>You want low cost, scale and speed</td>
+</tr>
+<tr>
+<td><strong>Private</strong></td>
+<td>Dedicated to one organisation</td>
+<td>You need strict control, security or compliance</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Public + private, connected</td>
+<td>Sensitive data stays private, public-facing apps scale</td>
+</tr>
+<tr>
+<td><strong>Multi-cloud</strong></td>
+<td>Several public providers</td>
+<td>You want the best tool from each and no lock-in</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Easy to mix up: <strong>hybrid mixes environments, multi-cloud mixes providers</strong>.</li>
+<li>Choose using four questions: <strong>cost, security and compliance, scalability, vendor strategy</strong>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Cloud Deployment Models</a></p>
+<hr />
+<h3 id="6-cloud-in-the-real-world-and-where-it-is-heading">6. Cloud in the real world, and where it is heading<a class="headerlink" href="#6-cloud-in-the-real-world-and-where-it-is-heading" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Uses:</strong> training AI models on rented GPUs, handling data from millions of IoT devices, and running web and mobile apps that scale up and down with demand.</li>
+<li><strong>Case studies:</strong> Netflix (scale and global delivery), Uber (real time, low latency), Dropbox (storage and syncing).</li>
+<li><strong>Trends:</strong> serverless, AI plus cloud, edge computing, Kubernetes and containers, green cloud, industry-specific clouds.</li>
+</ul>
+<p>Go deeper: <a href="../../week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Real-World Applications, Case Studies &amp; Trends</a></p>
+<hr />
+<h3 id="7-how-to-design-for-the-cloud-week-2">7. How to design for the cloud (Week 2)<a class="headerlink" href="#7-how-to-design-for-the-cloud-week-2" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Expect failure"] --&gt; B["Scale out, automatically"] --&gt; C["Balance the trade-offs"] --&gt; D["Review against the six pillars"]</code></pre>
+<ul>
+<li><strong>Scale:</strong> vertical = a bigger machine, horizontal = more machines (the cloud's favourite). <strong>Elasticity</strong> = grow <em>and shrink</em> automatically.</li>
+<li><strong>Stay up:</strong> <strong>high availability</strong> = back online fast (most systems). <strong>Fault tolerance</strong> = no visible downtime (costly, only for critical systems). Reliability means <em>design for failure</em>.</li>
+<li><strong>Share safely:</strong> <strong>multi-tenancy</strong> serves many customers on one system, so it needs isolation and limits on noisy neighbours.</li>
+<li><strong>Be fast:</strong> pick the right compute and storage, keep network calls few, cache, load balance. Scalability is not the same as performance.</li>
+<li><strong>Trade-offs:</strong> speed, cost, resilience and simplicity pull against each other, so there are no perfect designs, only justified ones.</li>
+<li><strong>Six pillars</strong> (AWS Well-Architected): operational excellence, security, reliability, performance efficiency, cost optimisation, sustainability. Azure and Google have their own versions of the same ideas (Google adds <strong>SRE</strong>: measured reliability with error budgets).</li>
+<li><strong>Cross-cloud rules that never change:</strong> design for failure, automate, prefer managed services, stay stateless, secure everything, watch cost, observe, think global.</li>
+</ul>
+<p>Go deeper: <a href="../../week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Scalability, Availability &amp; Multi-tenancy</a>, <a href="../../week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Reliability, Performance &amp; Trade-offs</a>, <a href="../../week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Well-Architected Framework</a>, <a href="../../week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Azure &amp; Google Frameworks and Cross-Cloud Principles</a></p>
+<hr />
+<h3 id="8-which-cloud-should-you-pick-week-3">8. Which cloud should you pick? (Week 3)<a class="headerlink" href="#8-which-cloud-should-you-pick-week-3" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Ask about the workload,&lt;br/&gt;users, laws, cost"] --&gt; B["Match to a cloud's strength"] --&gt; C["Accept the trade-offs"]</code></pre>
+<ul>
+<li>Every cloud offers the same building blocks (a VM is <strong>EC2</strong> on AWS, <strong>Virtual Machine</strong> on Azure, <strong>Compute Engine</strong> on GCP). They differ in <strong>priorities</strong>, so there is no best cloud, only the best for the situation.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Cloud</th>
+<th>Strength</th>
+<th>Typical fit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AWS</strong></td>
+<td>Flexibility, huge service range</td>
+<td>Startups, internet companies</td>
+</tr>
+<tr>
+<td><strong>Azure</strong></td>
+<td>Enterprise, Microsoft and hybrid integration</td>
+<td>Traditional companies migrating slowly</td>
+</tr>
+<tr>
+<td><strong>GCP</strong></td>
+<td>Data, analytics, ML, global network</td>
+<td>Data and AI heavy workloads</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Decide using <strong>distance</strong> (speed), <strong>laws</strong> (where data may live) and <strong>outages</strong> (backup region), plus <strong>cost, compliance and availability</strong>. More regions means more availability but also more complexity and cost.</li>
+<li>Choose for <strong>fit</strong> (existing systems, identity, skills), not for the cloud you already know.</li>
+<li><strong>Moving clouds</strong> is possible but costly. Risks: <strong>vendor lock-in</strong> (cloud-only services like DynamoDB), <strong>data transfer cost</strong> (10 TB is expensive) and <strong>downtime</strong>. Plan early, avoid unneeded lock-in and use tools like Terraform.</li>
+<li>Example: a fintech startup with AI analytics, global users and a small ops team fits <strong>GCP or AWS</strong>, not Azure.</li>
+</ul>
+<p>Go deeper: <a href="../../week-03-choosing-a-cloud-provider/lesson-01-why-multiple-clouds-exist-live-session/">Why Multiple Clouds Exist (Live Session)</a></p>
+<hr />
+<h3 id="9-who-may-do-what-iam-week-4">9. Who may do what? IAM (Week 4)<a class="headerlink" href="#9-who-may-do-what-iam-week-4" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Person"] --&gt; B["User"] --&gt; C["Group"] --&gt; D["Policy"]
+    E["Service"] --&gt; F["Role"] --&gt; D</code></pre>
+<ul>
+<li><strong>Identity is the new firewall.</strong> Most breaches come from IAM mistakes on the customer side, not from AWS failing.</li>
+<li><strong>Humans use users, services use roles.</strong> Groups give one set of permissions to many people. Policies (JSON) allow or deny actions, and an explicit deny always wins.</li>
+<li>Roles give <strong>temporary, auto-rotating credentials</strong>, so there are no hard-coded keys to leak.</li>
+<li><strong>Least privilege:</strong> only what is needed. Never use the root account, never share an admin account, never hard-code keys. Think about the <strong>blast radius</strong> if one thing is compromised.</li>
+<li>Worst case isn't being hacked, it's <strong>not knowing who did what</strong>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">IAM, Identity Is the New Firewall (Live Session)</a></p>
+<hr />
+<h3 id="10-running-apps-without-falling-over-ec2-scaling-load-balancing-week-5">10. Running apps without falling over: EC2, scaling, load balancing (Week 5)<a class="headerlink" href="#10-running-apps-without-falling-over-ec2-scaling-load-balancing-week-5" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    U["Users"] --&gt; L["Load balancer"] --&gt; E["Several EC2 servers"]
+    S["Auto Scaling&lt;br/&gt;min, desired, max"] -.-&gt; E</code></pre>
+<ul>
+<li><strong>EC2</strong> is a computer in the cloud. One server is a <strong>single point of failure</strong>, so prefer <strong>a smarter architecture over a bigger server</strong>.</li>
+<li><strong>Vertical</strong> = bigger machine (limited). <strong>Horizontal</strong> = more machines (the cloud's way). Most start vertical and grow.</li>
+<li><strong>Load balancer</strong> decides <em>which</em> server gets a request (and skips unhealthy ones). <strong>Auto Scaling</strong> decides <em>how many</em> servers exist, between a minimum and a maximum (the cap limits cost and abuse).</li>
+<li>A <strong>security group</strong> is the server's firewall: open only the inbound ports you need (22 SSH, 80 HTTP, 443 HTTPS).</li>
+<li>Worked example: each server handles 40 users. 100 users need 100 / 40 = 2.5, so <strong>3 servers</strong>. Auto Scaling adds the third and the balancer shares the load.</li>
+<li>Demo recipe: launch (public IP) → connect → install Node.js → write <code>app.js</code> → open port 80 → <code>sudo node app.js</code> → browse to the IP → <strong>terminate</strong> it.</li>
+</ul>
+<p>Go deeper: <a href="../../week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/">EC2, Scaling and Load Balancing (Live Session)</a></p>
+<hr />
+<h3 id="11-how-things-connect-vpc-networking-week-6">11. How things connect: VPC networking (Week 6)<a class="headerlink" href="#11-how-things-connect-vpc-networking-week-6" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    I["Internet"] --&gt; G["Internet gateway"] --&gt; W["Public subnet&lt;br/&gt;web server"] --&gt; D["Private subnet&lt;br/&gt;database"]</code></pre>
+<ul>
+<li>A <strong>VPC</strong> is your private, isolated network in the cloud (a gated society). <strong>Subnets</strong> split it up, a <strong>route table</strong> says where traffic goes, a <strong>CIDR</strong> range sets the IP addresses.</li>
+<li><strong>Compute runs the app, the network connects it.</strong> A running EC2 is not automatically reachable.</li>
+<li><strong>Public subnet</strong> = its route table has a route to the <strong>internet gateway</strong>. An instance is reachable only with <strong>public IP + route to IGW + security group allowing it</strong>.</li>
+<li><strong>NAT gateway</strong> = private resources can go <strong>out</strong> to the internet, nobody can come <strong>in</strong>.</li>
+<li><strong>Security group</strong> = instance firewall (allow only, stateful, think <em>ports</em>). <strong>NACL</strong> = subnet firewall (allow and deny, stateless, numbered rules, think <em>IP ranges</em>). Inbound traffic meets the NACL first, then the security group.</li>
+<li><strong>Two-tier design:</strong> web in a public subnet, database in a private subnet that accepts the DB port only from the web server's security group.</li>
+<li>Debug in order: running → public IP → route table → IGW → security group → NACL → app port.</li>
+<li>Worked example: a <code>/16</code> range holds 2^16 = 65,536 addresses, a <code>/24</code> subnet holds 2^8 = 256, and AWS keeps 5 per subnet, so 251 are usable.</li>
+</ul>
+<p>Go deeper: <a href="../../week-06-cloud-networking-and-vpc/lesson-01-vpc-and-cloud-networking-fundamentals-live-session/">VPC and Cloud Networking Fundamentals (Live Session)</a></p>
+<hr />
+<h3 id="12-same-app-everywhere-containers-registries-kubernetes-week-7">12. Same app everywhere: containers, registries, Kubernetes (Week 7)<a class="headerlink" href="#12-same-app-everywhere-containers-registries-kubernetes-week-7" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Dockerfile"] --&gt; B["Image"] --&gt; C["Registry (ECR)"] --&gt; D["Containers&lt;br/&gt;dev, QA, prod"]
+    E["Kubernetes"] -.-&gt; D</code></pre>
+<ul>
+<li><strong>Environment drift</strong> = "works on my machine": the versions and settings differ between dev, QA and prod.</li>
+<li>A <strong>container</strong> packs the app with everything it needs (a sealed lunchbox). <strong>Dockerfile</strong> → build → <strong>image</strong> → run → <strong>container</strong>. Build once, run the same image everywhere.</li>
+<li>Containers <strong>share the host's kernel</strong>, so they are lighter and faster than virtual machines (which each carry a full OS).</li>
+<li>A <strong>registry</strong> stores images (GitHub is for code, a registry is for images). <code>docker push</code> uploads, <code>docker pull</code> downloads. ECR is AWS's registry.</li>
+<li><strong>Kubernetes</strong> is not a VM. It is an <strong>orchestrator</strong>: it schedules containers onto nodes, heals failed ones, scales and does rolling updates. Control plane = API server, scheduler, controller manager, etcd. Each node = kubelet, kube-proxy, pods.</li>
+<li>Pipeline: code → CI build → image → ECR → Kubernetes → users. Rollback is easy with image tags.</li>
+<li>Demo recipe: build → run locally → create ECR repo → <code>aws configure</code> → log in → tag → push → on EC2 pull and run. On a server prefer an <strong>IAM role</strong> over stored keys.</li>
+<li>Example: you ask Kubernetes for 3 pods and one crashes. Only 2 run, so the controller starts a new one to get back to 3.</li>
+</ul>
+<p>Go deeper: <a href="../../week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/">Docker, Containers, ECR and Kubernetes (Live Session)</a></p>
+<hr />
+<h3 id="13-where-do-files-live-cloud-storage-and-s3-week-8">13. Where do files live? Cloud storage and S3 (Week 8)<a class="headerlink" href="#13-where-do-files-live-cloud-storage-and-s3-week-8" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Upload"] --&gt; B["S3 bucket"] --&gt; C["Event"] --&gt; D["Process"] --&gt; B</code></pre>
+<ul>
+<li>Apps need <strong>persistent storage</strong>. Keep files in a central store, not on one server (single point of failure, hard to share, storage and compute can't scale separately).</li>
+<li><strong>Block</strong> (EBS) = disks for VMs and databases. <strong>File</strong> (EFS) = shared folders. <strong>Object</strong> (S3) = millions of images, videos and backups.</li>
+<li>An S3 <strong>object</strong> = data + metadata + unique <strong>key</strong>, kept in a <strong>bucket</strong>. It is flat (the console only <em>shows</em> folders) and used through an API.</li>
+<li><strong>Durability</strong> (data stays safe, S3 is designed for eleven nines) is not <strong>availability</strong> (you can reach it right now).</li>
+<li><strong>Ingestion:</strong> <strong>batch</strong> = scheduled, large, higher latency, good for analytics. <strong>Event-driven</strong> = triggered at once, small, low latency. Most systems use both.</li>
+<li>Storage can <strong>drive computation</strong>: an upload triggers processing (for example a Lambda function). A <strong>data lake</strong> holds raw structured and unstructured data for analytics.</li>
+<li>Worked example (eleven nines): 10^7 objects x 10^-11 loss per object per year = 10^-4 lost a year, about one object every 10,000 years.</li>
+</ul>
+<p>Go deeper: <a href="../../week-08-cloud-storage-and-s3/lesson-01-cloud-storage-and-amazon-s3-live-session/">Cloud Storage and Amazon S3 (Live Session)</a></p>
+<hr />
+<h3 id="14-where-does-the-data-live-rds-vs-dynamodb-week-9">14. Where does the data live? RDS vs DynamoDB (Week 9)<a class="headerlink" href="#14-where-does-the-data-live-rds-vs-dynamodb-week-9" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Access pattern"] --&gt; B{"Joins and&lt;br/&gt;transactions?"}
+    B --&gt;|Yes| C["RDS (SQL)"]
+    B --&gt;|No, fast key lookups at scale| D["DynamoDB (NoSQL)"]
+    B --&gt;|Both| E["Use both"]</code></pre>
+<ul>
+<li>Files go in storage (S3). Business and user data go in a <strong>database</strong>.</li>
+<li><strong>SQL (RDS):</strong> tables, fixed schema, joins, <strong>ACID</strong>, scales vertically. Best for orders, payments, banking, reporting.</li>
+<li><strong>NoSQL (DynamoDB):</strong> key-value items, flexible schema, <strong>eventual consistency</strong>, scales horizontally with very low latency. Best for sessions, carts, gaming, IoT, chat.</li>
+<li><strong>ACID</strong> = Atomicity (all or nothing), Consistency (valid to valid), Isolation (no interference), Durability (committed is permanent).</li>
+<li><strong>Choose from the access pattern</strong>: list the reads and writes, then latency and consistency, then scale, then pick RDS, DynamoDB or both, then test.</li>
+<li>DynamoDB key design: <strong>partition key</strong> spreads data, <strong>sort key</strong> groups related items. A bad key causes a <strong>hot partition</strong>.</li>
+<li>Managed services (RDS, DynamoDB) remove patching and backup work. Self-managed on EC2 gives more control and more effort.</li>
+<li>Worked example (atomicity): A has 5,000 and B has 2,000. Sending 1,000 gives 4,000 and 3,000, total 7,000. Either both steps happen or neither.</li>
+<li>Worked example (latency vs throughput): 10 ms per request means one worker does 100 requests per second, so 10,000 per second needs about 10,000 x 0.010 = 100 requests in flight.</li>
+</ul>
+<p>Go deeper: <a href="../../week-09-databases-rds-and-dynamodb/lesson-01-rds-vs-dynamodb-live-session/">Amazon RDS vs DynamoDB (Live Session)</a></p>
+<hr />
+<h3 id="15-code-that-runs-only-when-needed-serverless-and-lambda-week-10">15. Code that runs only when needed: serverless and Lambda (Week 10)<a class="headerlink" href="#15-code-that-runs-only-when-needed-serverless-and-lambda-week-10" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Event&lt;br/&gt;(upload, API call, schedule)"] --&gt; B["Lambda function runs"]
+    B --&gt; C["Result / logs"]
+    B -.-&gt; D["Stops. You pay only for the run"]</code></pre>
+<ul>
+<li><strong>Serverless</strong> = you write the code, AWS manages servers and scaling. Servers still exist, you just don't run them. Analogy: <strong>taxi vs own car</strong>.</li>
+<li>Use it for <strong>rare, small, event-driven</strong> work. Steady, heavy work is cheaper on servers or containers.</li>
+<li><strong>Lambda</strong> is AWS's function service. Pick runtime, memory, code, and a <strong>trigger</strong> (S3, API Gateway, DynamoDB, EventBridge schedule). Golden rule: <strong>events drive execution, not machines.</strong></li>
+<li>Lifecycle: event, AWS allocates an environment, runs the code, returns, then freezes or terminates. Limits to remember: about 15 minutes per run, and a possible cold start.</li>
+<li>Demo: S3 upload triggers a Lambda that logs the file name to CloudWatch.</li>
+<li>Worked example: 10 uploads a day, 1 s each = 10 s of work in 86,400 s = about 0.012 % of the day, so an always-on EC2 server is idle about 99.99 % of the time.</li>
+</ul>
+<p>Go deeper: <a href="../../week-10-serverless-and-lambda/lesson-01-serverless-computing-and-aws-lambda-live-session/">Serverless Computing and AWS Lambda (Live Session)</a></p>
+<hr />
+<h3 id="16-see-it-and-pay-less-monitoring-and-cost-week-11">16. See it and pay less: monitoring and cost (Week 11)<a class="headerlink" href="#16-see-it-and-pay-less-monitoring-and-cost-week-11" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Metrics&lt;br/&gt;(what)"] --&gt; B["Logs&lt;br/&gt;(why)"]
+    B --&gt; C["Alarm&lt;br/&gt;(act)"]
+    C --&gt; D["Fix and optimise"]</code></pre>
+<ul>
+<li><strong>CloudWatch</strong> = monitoring (metrics, logs, alarms). <strong>CloudTrail</strong> = auditing (who did what, when, from where).</li>
+<li><strong>Alarm</strong> fires when a metric crosses a threshold (pick it from the normal pattern, for example 80 %). Actions: notify, scale, run Lambda.</li>
+<li>Cost tools: <strong>billing dashboard</strong>, <strong>Cost Explorer</strong> (filter by service, region, tag), <strong>Budgets</strong> (alerts only, they don't stop resources).</li>
+<li>Cost depends on pricing model: EC2 = uptime, Lambda = executions, S3 = storage, requests and transfer.</li>
+<li><strong>Tags</strong> (project, team, environment) let you split a shared bill.</li>
+<li>Five rules: <strong>remove, right-size, scale, choose pricing, monitor.</strong></li>
+<li>Worked example: Cost Explorer shows 10K, 10K, 10K, then 28K, which is (28 - 10) / 10 = 180 % up, so filter by service to find why. Budget ₹50,000: alerts at 80 % = ₹40,000 and 100 % = ₹50,000.</li>
+</ul>
+<p>Go deeper: <a href="../../week-11-monitoring-and-cost-optimization/lesson-01-monitoring-and-cost-optimization-live-session/">Monitoring and Cost Optimization (Live Session)</a></p>
+<hr />
+<h3 id="17-shipping-safely-and-often-devops-and-cicd-week-12">17. Shipping safely and often: DevOps and CI/CD (Week 12)<a class="headerlink" href="#17-shipping-safely-and-often-devops-and-cicd-week-12" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Code + commit + push"] --&gt; B["Build"]
+    B --&gt; C["Test"]
+    C --&gt; D["Deploy&lt;br/&gt;Dev, Staging, Prod"]
+    D --&gt; E["Monitor"]
+    C -.-&gt;|"Fails: stop"| A</code></pre>
+<ul>
+<li><strong>DevOps</strong> is a culture (dev and ops together, automate, learn from failure), not a tool or job title. <strong>CI/CD</strong> = continuous integration, then continuous delivery or deployment.</li>
+<li>Old way: manual copying, changes overwritten, slow. New way: every push triggers the same automated build, test and deploy, and every change is tracked.</li>
+<li><strong>Git</strong> (version control) is not <strong>GitHub</strong> (hosting and collaboration). Flow: clone, branch, commit, push, pull request, tests, review, merge to <code>main</code>, pipeline.</li>
+<li>Tools: <strong>GitHub Actions</strong> (YAML in <code>.github/workflows/</code>), <strong>GitLab CI</strong> (<code>.gitlab-ci.yml</code>), <strong>Jenkins</strong> (self-hosted, <code>Jenkinsfile</code>).</li>
+<li><strong>Fail fast</strong>: one failed test stops the pipeline.</li>
+<li>Release strategies: <strong>blue-green</strong> (two environments, instant rollback, double cost), <strong>rolling</strong> (one instance at a time), <strong>canary</strong> (small share of users first).</li>
+<li>Demo: a push to <code>main</code> runs <code>pytest</code> on a fresh Ubuntu runner. A wrong test goes red, the fix goes green.</li>
+<li>Worked example (canary): 1,000,000 users, 5 % = 50,000, then 20 % = 200,000, then 100 %. A problem at 5 % touches only 50,000 users.</li>
+</ul>
+<p>Go deeper: <a href="../../week-12-devops-and-cicd/lesson-01-devops-cicd-pipelines-and-github-actions-live-session/">DevOps, CI/CD Pipelines and GitHub Actions (Live Session)</a></p>
+<hr />
+<h3 id="18-build-the-cloud-from-code-terraform-week-13">18. Build the cloud from code: Terraform (Week 13)<a class="headerlink" href="#18-build-the-cloud-from-code-terraform-week-13" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["init"] --&gt; B["validate"] --&gt; C["plan&lt;br/&gt;(preview)"] --&gt; D["apply"] --&gt; E["destroy"]</code></pre>
+<ul>
+<li><strong>Infrastructure as Code</strong>: describe resources in files, so builds are repeatable, versioned, reviewable and automatable. Manual console work is inconsistent, slow and untraceable.</li>
+<li><strong>Declarative</strong> (say the end state, as in Terraform) beats <strong>imperative</strong> (list every step, as in scripts).</li>
+<li><strong>Drift</strong> = the real cloud differs from the code because of manual edits.</li>
+<li>Building blocks: <strong>provider</strong> (plugin that talks to AWS and others, <code>hashicorp/aws</code>), <strong>resource</strong> (EC2, S3, VPC, IAM user), <strong>module</strong> (reusable package).</li>
+<li><strong>State</strong> (<code>terraform.tfstate</code>) is Terraform's memory. Use <strong>remote state</strong> (S3) with <strong>locking</strong> for teams, and keep state out of Git.</li>
+<li>★ Never <code>apply</code> without reading <code>plan</code>. Always <code>destroy</code> practice resources.</li>
+<li>Worked example: typing <code>instance_count = 100</code> instead of 1 makes the plan end "100 to add, 0 to change, 0 to destroy", so you stop before paying. Deepti asks 1 and Abhirami 10, so 1 + 10 = 11 instances exist.</li>
+<li>The course in one line: architecture, networking, security, containers, serverless, monitoring, CI/CD and IaC combine as <strong>automation plus system thinking</strong>.</li>
+</ul>
+<p>Go deeper: <a href="../../week-13-infrastructure-as-code-and-terraform/lesson-01-infrastructure-as-code-with-terraform-live-session/">Infrastructure as Code with Terraform (Live Session)</a></p>
+<hr />
+<h3 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud computing</td>
+<td>Renting computing services over the internet</td>
+</tr>
+<tr>
+<td>Virtualisation</td>
+<td>Running several virtual machines on one physical server</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Ability to grow capacity</td>
+</tr>
+<tr>
+<td>Elasticity</td>
+<td>Growing and shrinking automatically with demand</td>
+</tr>
+<tr>
+<td>IaaS</td>
+<td>You rent raw infrastructure</td>
+</tr>
+<tr>
+<td>PaaS</td>
+<td>You rent a ready platform and run your code</td>
+</tr>
+<tr>
+<td>SaaS</td>
+<td>You use a finished application</td>
+</tr>
+<tr>
+<td>Shared responsibility</td>
+<td>Provider secures the cloud, you secure what you put in it</td>
+</tr>
+<tr>
+<td>Public cloud</td>
+<td>Shared provider infrastructure, pay as you go</td>
+</tr>
+<tr>
+<td>Private cloud</td>
+<td>Infrastructure used by one organisation only</td>
+</tr>
+<tr>
+<td>Hybrid cloud</td>
+<td>Public and private cloud working together</td>
+</tr>
+<tr>
+<td>Multi-cloud</td>
+<td>Using several public cloud providers</td>
+</tr>
+<tr>
+<td>Vendor lock-in</td>
+<td>Depending so much on one provider that switching is hard</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>You write functions, the cloud runs them and handles the servers</td>
+</tr>
+<tr>
+<td>Edge computing</td>
+<td>Processing data near the device instead of in a distant data centre</td>
+</tr>
+<tr>
+<td>Container / Kubernetes</td>
+<td>A packaged application / the tool that runs and manages many of them</td>
+</tr>
+<tr>
+<td>Horizontal / vertical scaling</td>
+<td>Add more machines / make one machine bigger</td>
+</tr>
+<tr>
+<td>High availability</td>
+<td>Designed to recover quickly, so it is up most of the time</td>
+</tr>
+<tr>
+<td>Fault tolerance</td>
+<td>Keeps running with no visible interruption when a part fails</td>
+</tr>
+<tr>
+<td>Multi-tenancy</td>
+<td>Many customers sharing one system, with their data kept separate</td>
+</tr>
+<tr>
+<td>Noisy neighbour</td>
+<td>One tenant using so much that others slow down</td>
+</tr>
+<tr>
+<td>RTO / RPO</td>
+<td>How fast you must recover / how much data loss is acceptable</td>
+</tr>
+<tr>
+<td>SRE, SLI, SLO</td>
+<td>Google's way of measuring reliability: what you measure, and the target</td>
+</tr>
+<tr>
+<td>Error budget</td>
+<td>How much failure is acceptable</td>
+</tr>
+<tr>
+<td>Stateless</td>
+<td>The app keeps no data itself, so any copy can serve any request</td>
+</tr>
+<tr>
+<td>IAM</td>
+<td>The service that controls who can do what in an AWS account</td>
+</tr>
+<tr>
+<td>Least privilege</td>
+<td>Give only the permissions that are needed</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>How far damage spreads if one part is compromised</td>
+</tr>
+<tr>
+<td>Security group</td>
+<td>A firewall for a server: which ports and sources may connect</td>
+</tr>
+<tr>
+<td>AMI</td>
+<td>The machine image (OS template) an EC2 instance starts from</td>
+</tr>
+<tr>
+<td>Load balancer</td>
+<td>Spreads requests across healthy servers</td>
+</tr>
+<tr>
+<td>Auto Scaling</td>
+<td>Adds or removes servers automatically between a minimum and maximum</td>
+</tr>
+<tr>
+<td>VPC</td>
+<td>A private, isolated virtual network inside the cloud</td>
+</tr>
+<tr>
+<td>Subnet</td>
+<td>A smaller section of a VPC, public or private</td>
+</tr>
+<tr>
+<td>CIDR</td>
+<td>The notation that sets an IP address range, such as 10.0.0.0/16</td>
+</tr>
+<tr>
+<td>Internet gateway</td>
+<td>The VPC's connection to the public internet</td>
+</tr>
+<tr>
+<td>NAT gateway</td>
+<td>Lets private resources reach the internet outbound only</td>
+</tr>
+<tr>
+<td>NACL</td>
+<td>Subnet-level firewall with allow and deny rules</td>
+</tr>
+<tr>
+<td>Environment drift</td>
+<td>The same code behaving differently because each environment differs</td>
+</tr>
+<tr>
+<td>Docker image / container</td>
+<td>The packaged template / a running instance of it</td>
+</tr>
+<tr>
+<td>Dockerfile</td>
+<td>The text file of steps to build an image</td>
+</tr>
+<tr>
+<td>Container registry</td>
+<td>A central store for images (ECR, Docker Hub)</td>
+</tr>
+<tr>
+<td>Orchestrator</td>
+<td>Software that runs and heals many containers across machines (Kubernetes)</td>
+</tr>
+<tr>
+<td>Pod</td>
+<td>The smallest Kubernetes unit, running one or more containers</td>
+</tr>
+<tr>
+<td>Object storage / bucket</td>
+<td>Storage of data as objects with keys, held in a container called a bucket</td>
+</tr>
+<tr>
+<td>Durability vs availability</td>
+<td>Data stays safe over time / data can be reached when needed</td>
+</tr>
+<tr>
+<td>Data lake</td>
+<td>A central store of raw structured and unstructured data for analytics</td>
+</tr>
+<tr>
+<td>SQL / NoSQL</td>
+<td>Table-based relational databases / flexible key-value or document databases</td>
+</tr>
+<tr>
+<td>ACID</td>
+<td>Atomicity, Consistency, Isolation, Durability: the guarantees of relational transactions</td>
+</tr>
+<tr>
+<td>Eventual consistency</td>
+<td>Copies of data catch up after a short delay</td>
+</tr>
+<tr>
+<td>Partition key / sort key</td>
+<td>The key that spreads items across partitions / the key that orders related items</td>
+</tr>
+<tr>
+<td>Hot partition</td>
+<td>One partition getting far more traffic than the others</td>
+</tr>
+<tr>
+<td>Serverless</td>
+<td>You write code, the provider runs the servers and scaling; pay per use</td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td>AWS function service that runs code when an event triggers it</td>
+</tr>
+<tr>
+<td>Trigger / event source</td>
+<td>What starts a Lambda (S3, API Gateway, DynamoDB, EventBridge)</td>
+</tr>
+<tr>
+<td>Metric / log / alarm</td>
+<td>A measurement / a timestamped record / a rule that reacts to a threshold</td>
+</tr>
+<tr>
+<td>CloudWatch</td>
+<td>AWS monitoring: metrics, logs, alarms</td>
+</tr>
+<tr>
+<td>CloudTrail</td>
+<td>AWS audit record of API calls (who, what, when, where)</td>
+</tr>
+<tr>
+<td>Cost Explorer / Budgets</td>
+<td>Cost charts and filters / spend limits with alerts (alerts do not stop resources)</td>
+</tr>
+<tr>
+<td>Cost tag</td>
+<td>A label (project, team, environment) used to split costs</td>
+</tr>
+<tr>
+<td>Right-sizing</td>
+<td>Choosing a resource size that matches real usage</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Culture and practices joining development and operations, with automation</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Continuous integration, then continuous delivery or deployment</td>
+</tr>
+<tr>
+<td>Git / GitHub</td>
+<td>Version-control tool / platform that hosts repositories and runs Actions</td>
+</tr>
+<tr>
+<td>Pull request</td>
+<td>A request to merge a branch into <code>main</code>, with review and tests</td>
+</tr>
+<tr>
+<td>Pipeline / workflow</td>
+<td>Automated build, test and deploy steps (a YAML file in GitHub Actions)</td>
+</tr>
+<tr>
+<td>Blue-green / rolling / canary</td>
+<td>Release strategies: two environments / one instance at a time / small share of users first</td>
+</tr>
+<tr>
+<td>Infrastructure as Code</td>
+<td>Defining cloud resources in code files that a tool builds</td>
+</tr>
+<tr>
+<td>Terraform</td>
+<td>Multi-cloud IaC tool using the HCL language</td>
+</tr>
+<tr>
+<td>Provider / resource / module</td>
+<td>Plugin that talks to a platform / thing Terraform creates / reusable package of config</td>
+</tr>
+<tr>
+<td>State file</td>
+<td>Terraform's record of what it has built (keep it private, use remote state in teams)</td>
+</tr>
+<tr>
+<td>Plan / apply</td>
+<td>Preview changes / make the changes</td>
+</tr>
+<tr>
+<td>Infrastructure drift</td>
+<td>Real resources differing from code because of manual changes</td>
+</tr>
+<tr>
+<td>Region</td>
+<td>A geographic location with cloud data centres</td>
+</tr>
+<tr>
+<td>Committed-use discount</td>
+<td>A lower price in return for a long-term usage commitment</td>
+</tr>
+<tr>
+<td>Observability</td>
+<td>Seeing inside a system through logs, metrics and traces</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-00-orientation/lesson-01-course-orientation-live-session/" class="btn btn-neutral float-right" title="Lesson 1: Course Orientation (Live Session)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-00-orientation/lesson-01-course-orientation-live-session/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

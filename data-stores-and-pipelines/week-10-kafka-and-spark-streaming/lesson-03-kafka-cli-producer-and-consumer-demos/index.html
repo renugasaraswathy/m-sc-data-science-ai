@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Lesson 3: Kafka CLI, Producer and Consumer Demos - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lesson 3: Kafka CLI, Producer and Consumer Demos";
+        var mkdocs_page_input_path = "data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-03-kafka-cli-producer-and-consumer-demos.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 convolutional neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Lesson 2: The Convolution Operation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 choosing a cloud provider</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-03-choosing-a-cloud-provider/lesson-01-why-multiple-clouds-exist-live-session/">Lesson 1: Why Multiple Clouds Exist (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 security and iam</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">Lesson 1: IAM, Identity Is the New Firewall (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 compute and virtualization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/">Lesson 1: EC2, Scaling and Load Balancing (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 cloud networking and vpc</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-06-cloud-networking-and-vpc/lesson-01-vpc-and-cloud-networking-fundamentals-live-session/">Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 containers and kubernetes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/">Lesson 1: Docker, Containers, ECR and Kubernetes (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 cloud storage and s3</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-08-cloud-storage-and-s3/lesson-01-cloud-storage-and-amazon-s3-live-session/">Lesson 1: Cloud Storage and Amazon S3 (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 databases rds and dynamodb</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-09-databases-rds-and-dynamodb/lesson-01-rds-vs-dynamodb-live-session/">Lesson 1: Amazon RDS vs DynamoDB (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 serverless and lambda</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-10-serverless-and-lambda/lesson-01-serverless-computing-and-aws-lambda-live-session/">Lesson 1: Serverless Computing and AWS Lambda (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 monitoring and cost optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-11-monitoring-and-cost-optimization/lesson-01-monitoring-and-cost-optimization-live-session/">Lesson 1: Monitoring and Cost Optimization (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 devops and cicd</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-12-devops-and-cicd/lesson-01-devops-cicd-pipelines-and-github-actions-live-session/">Lesson 1: DevOps, CI/CD Pipelines and GitHub Actions (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 infrastructure as code and terraform</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-13-infrastructure-as-code-and-terraform/lesson-01-infrastructure-as-code-with-terraform-live-session/">Lesson 1: Infrastructure as Code with Terraform (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 standard data pipeline architecture</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-standard-data-pipeline-architecture/lesson-01-data-ingestion-patterns/">Lesson 1: Data Ingestion Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-standard-data-pipeline-architecture/lesson-02-change-data-capture/">Lesson 2: Change Data Capture (CDC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-standard-data-pipeline-architecture/lesson-03-lambda-and-kappa-architectures/">Lesson 3: Lambda and Kappa Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-standard-data-pipeline-architecture/lesson-04-event-driven-pipelines/">Lesson 4: Event-Driven Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-standard-data-pipeline-architecture/lesson-05-food-delivery-use-case/">Lesson 5: Food Delivery Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 batch data ingestion</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-batch-data-ingestion/lesson-01-file-based-ingestion/">Lesson 1: File-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-batch-data-ingestion/lesson-02-jdbc-based-ingestion/">Lesson 2: JDBC-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-batch-data-ingestion/lesson-03-calling-rest-apis/">Lesson 3: Calling REST APIs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-batch-data-ingestion/lesson-04-data-validation-and-error-handling/">Lesson 4: Data Validation and Error Handling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 etl and elt pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-etl-and-elt-pipelines/lesson-01-etl-and-elt-concepts/">Lesson 1: ETL and ELT Concepts</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-etl-and-elt-pipelines/lesson-02-etl-and-elt-architecture/">Lesson 2: ETL and ELT Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-etl-and-elt-pipelines/lesson-03-reading-files-and-persisting-api-data/">Lesson 3: Reading Files and Persisting API Data</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-etl-and-elt-pipelines/lesson-04-demo-building-an-etl-pipeline-with-pyspark/">Lesson 4: Demo on Building an ETL Pipeline with PySpark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-etl-and-elt-pipelines/lesson-05-resilient-batch-ingestion-in-quick-commerce/">Lesson 5: Resilient Batch Ingestion in Quick Commerce</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 data quality and join optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-data-quality-and-join-optimization/lesson-01-data-cleaning/">Lesson 1: Data Cleaning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-data-quality-and-join-optimization/lesson-02-joins-partitioning-and-skew/">Lesson 2: Joins, Partitioning and Skew</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-data-quality-and-join-optimization/lesson-03-data-quality-checks-and-metrics/">Lesson 3: Data Quality Checks and Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-data-quality-and-join-optimization/lesson-04-logging-alerting-and-quarantine/">Lesson 4: Logging, Alerting and Quarantine</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-data-quality-and-join-optimization/lesson-05-retail-bank-use-case/">Lesson 5: Retail Bank Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Week 10 kafka and spark streaming</a>
+    <ul class="current">
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-01-kafka-introduction-and-fundamentals/">Lesson 1: Kafka Introduction and Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-02-kafka-architecture/">Lesson 2: Kafka Architecture</a>
+                </li>
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Lesson 3: Kafka CLI, Producer and Consumer Demos</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1-basic-kafka-cli-commands">1. Basic Kafka CLI commands</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-writing-a-kafka-producer-pyspark">2. Writing a Kafka producer (PySpark)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-writing-a-kafka-consumer-pyspark">3. Writing a Kafka consumer (PySpark)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#troubleshooting-checklist-from-the-demos">Troubleshooting checklist (from the demos)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-live-class-food-delivery-events-through-kafka-end-to-end">4. Live class: food-delivery events through Kafka, end to end</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-04-spark-streaming-and-structured-streaming/">Lesson 4: Spark Streaming and Structured Streaming</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../lesson-05-real-time-stock-market-use-case/">Lesson 5: Real-Time Stock Market Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 workflow orchestration with airflow</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-workflow-orchestration-with-airflow/lesson-01-airflow-core-concepts/">Lesson 1: Airflow Core Concepts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 cicd for data pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-cicd-for-data-pipelines/lesson-01-git-and-github-basics/">Lesson 1: Git and GitHub Basics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-cicd-for-data-pipelines/lesson-02-cicd-in-data-engineering/">Lesson 2: CI/CD in Data Engineering</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-cicd-for-data-pipelines/lesson-03-cicd-tooling-github-actions-and-jenkins/">Lesson 3: CI/CD Tooling, GitHub Actions and Jenkins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-cicd-for-data-pipelines/lesson-04-practical-data-analysis-steps/">Lesson 4: Practical Data Analysis Steps</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 governance security and observability</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-governance-security-and-observability/lesson-01-data-governance-metadata-and-lineage/">Lesson 1: Data Governance, Metadata and Lineage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-governance-security-and-observability/lesson-02-data-quality-dimensions-and-compliance/">Lesson 2: Data Quality Dimensions and Compliance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-governance-security-and-observability/lesson-03-securing-data-in-pipelines/">Lesson 3: Securing Data in Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-governance-security-and-observability/lesson-04-monitoring-and-observability/">Lesson 4: Monitoring and Observability</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-governance-security-and-observability/lesson-05-fintech-use-case-governance-security-monitoring/">Lesson 5: Fintech Use Case: Governance, Security and Monitoring</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Data stores and pipelines</li>
+          <li class="breadcrumb-item">Week 10 kafka and spark streaming</li>
+      <li class="breadcrumb-item active">Lesson 3: Kafka CLI, Producer and Consumer Demos</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../../">Data Stores &amp; Pipelines</a> → <span class="week-crumb">Week 10: Kafka and Spark Streaming</span> → Lesson 3: Kafka CLI, Producer and Consumer Demos</p>
+<hr />
+<h1 id="kafka-cli-producer-and-consumer-demos">Kafka CLI, Producer and Consumer Demos<a class="headerlink" href="#kafka-cli-producer-and-consumer-demos" title="Permanent link">&para;</a></h1>
+<p><em>Hands-on: create a topic, send messages and read them back, first with Kafka's command-line tools, then with PySpark programs.</em></p>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="1-basic-kafka-cli-commands">1. Basic Kafka CLI commands<a class="headerlink" href="#1-basic-kafka-cli-commands" title="Permanent link">&para;</a></h3>
+<h4 id="start-kafka">Start Kafka<a class="headerlink" href="#start-kafka" title="Permanent link">&para;</a></h4>
+<ul>
+<li>On the demo EC2 machine: start <strong>ZooKeeper</strong> first (in the background), then the <strong>Kafka server</strong>. Check with <code>jps</code> (lists Java processes; Kafka should appear).</li>
+<li>Added note: newer Kafka versions use <strong>KRaft</strong> and need no ZooKeeper (see <a href="../lesson-02-kafka-architecture/">Kafka Architecture</a>). The transcript's "GPS" is <code>jps</code>.</li>
+</ul>
+<pre class="mermaid-diagram"><code>flowchart LR
+    Z["Start ZooKeeper"] --&gt; K["Start Kafka server"] --&gt; J["jps: Kafka is running"] --&gt; T["Create topic"] --&gt; PC["Producer and consumer"]</code></pre>
+<h4 id="topic-commands-kafka-topicssh">Topic commands (<code>kafka-topics.sh</code>)<a class="headerlink" href="#topic-commands-kafka-topicssh" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Command shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create</td>
+<td><code>kafka-topics.sh --create --topic message-stream --bootstrap-server &lt;host:port&gt; --partitions 1 --replication-factor 1</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>kafka-topics.sh --list --bootstrap-server &lt;host:port&gt;</code></td>
+</tr>
+<tr>
+<td>Describe</td>
+<td><code>kafka-topics.sh --describe --topic &lt;name&gt; --bootstrap-server &lt;host:port&gt;</code>: shows partition count, leader and replicas</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>kafka-topics.sh --delete --topic &lt;name&gt; --bootstrap-server &lt;host:port&gt;</code>: "scheduled for deletion", gone within seconds</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Describe on the 1-partition topic: partition count 1, replication factor 1, leader 0, replicas 0 (one partition, so no extra replicas).</li>
+<li>A second topic created with <strong>3 partitions</strong> shows partitions 0, 1, 2 on describe. Only the partition number changes in the create command.</li>
+</ul>
+<h4 id="producer-and-consumer-from-the-console">Producer and consumer from the console<a class="headerlink" href="#producer-and-consumer-from-the-console" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What you pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kafka-console-producer.sh</code></td>
+<td>the broker list and the topic</td>
+</tr>
+<tr>
+<td><code>kafka-console-consumer.sh</code></td>
+<td>the bootstrap server, the topic, and where to start (<code>--from-beginning</code>)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Use two terminals: type messages in the producer and they appear in the consumer within milliseconds. Think of the producer terminal as a separate application publishing, and the consumer as another application reading live.</li>
+<li>Added note: the transcript writes the script names without hyphens (<code>kafkatopics.sh</code>).</li>
+</ul>
+<hr />
+<h3 id="2-writing-a-kafka-producer-pyspark">2. Writing a Kafka producer (PySpark)<a class="headerlink" href="#2-writing-a-kafka-producer-pyspark" title="Permanent link">&para;</a></h3>
+<h4 id="what-the-program-does">What the program does<a class="headerlink" href="#what-the-program-does" title="Permanent link">&para;</a></h4>
+<p><pre class="mermaid-diagram"><code>flowchart LR
+    A["Spark session&lt;br/&gt;with Kafka package"] --&gt; B["Synthetic tweets:&lt;br/&gt;user, tweet, timestamp"] --&gt; C["Add key = username&lt;br/&gt;value = JSON of the row"] --&gt; D["write.format kafka&lt;br/&gt;topic test-producer"] --&gt; E["Wait 5 s,&lt;br/&gt;send next batch"]</code></pre>
+- Create the Spark session and include the <strong>Kafka connector package</strong> (needed to talk to Kafka).
+- Build a small list of users and tweet texts (<strong>synthetic data</strong>) and send them in <strong>micro-batches</strong> (10 batches, 5 seconds apart; the wait is optional) to simulate live tweeting.
+- Kafka needs <strong>key and value</strong>: key = the <strong>username</strong>, value = the row as a <strong>JSON string</strong>. Select only those two columns, then write:</p>
+<p><div class="highlight"><pre><span></span><code><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">"user"</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"key"</span><span class="p">),</span> <span class="n">F</span><span class="o">.</span><span class="n">to_json</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">struct</span><span class="p">(</span><span class="s2">"*"</span><span class="p">))</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"value"</span><span class="p">))</span>
+   <span class="o">.</span><span class="n">write</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"kafka"</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"kafka.bootstrap.servers"</span><span class="p">,</span> <span class="s2">"localhost:9092"</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"topic"</span><span class="p">,</span> <span class="s2">"test-producer"</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">save</span><span class="p">())</span>
+</code></pre></div>
+- Submit the job with <code>spark-submit</code>, passing the Kafka <strong>dependency package</strong> and the program name.</p>
+<h4 id="what-happened-in-the-demo">What happened in the demo<a class="headerlink" href="#what-happened-in-the-demo" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The topic did not exist yet, so list the topics first (only <code>message-stream</code>), then <strong>create <code>test-producer</code></strong> before running.</li>
+<li>A first run failed on a <strong>syntax issue caused by a comment</strong>; fixed and re-run. Batch 1 was sent, then up to batch 10.</li>
+<li>Checking with the console consumer showed nothing because the demo used the wrong topic name: <strong><code>test-produce</code> instead of <code>test-producer</code></strong> ★. A wrong topic name gives an empty consumer, not an error.</li>
+</ul>
+<hr />
+<h3 id="3-writing-a-kafka-consumer-pyspark">3. Writing a Kafka consumer (PySpark)<a class="headerlink" href="#3-writing-a-kafka-consumer-pyspark" title="Permanent link">&para;</a></h3>
+<p><pre class="mermaid-diagram"><code>flowchart TB
+    A["spark.readStream.format kafka&lt;br/&gt;broker, topic, startingOffsets"] --&gt; B["Streaming DataFrame:&lt;br/&gt;key, value (binary), topic, partition,&lt;br/&gt;offset, timestamp, timestampType"]
+    B --&gt; C["CAST value to string"] --&gt; D["from_json with schema&lt;br/&gt;user, tweet, timestamp"] --&gt; E["Flatten to columns"] --&gt; F["writeStream: append mode, console"] --&gt; G["awaitTermination"]</code></pre>
+- <code>startingOffsets</code>: <strong><code>earliest</code></strong> reads from the first offset (say 0 to 1000: starts at 0); <strong><code>latest</code></strong> reads only new messages arriving after the consumer starts.
+- The Kafka source gives a <strong>fixed default schema</strong>: key and value as <strong>binary</strong> plus metadata (topic, partition, offset, timestamp, timestamp type). You are interested in the value, so cast it to string, then parse the JSON with a schema you define (matching what the producer sent).
+- <code>outputMode("append")</code>: only <strong>new rows</strong> are written. <code>format("console")</code> prints them. <code>awaitTermination()</code> keeps the query running.</p>
+<p><div class="highlight"><pre><span></span><code><span class="n">schema</span> <span class="o">=</span> <span class="n">StructType</span><span class="p">([</span><span class="n">StructField</span><span class="p">(</span><span class="s2">"user"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+                     <span class="n">StructField</span><span class="p">(</span><span class="s2">"tweet"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">()),</span>
+                     <span class="n">StructField</span><span class="p">(</span><span class="s2">"timestamp"</span><span class="p">,</span> <span class="n">StringType</span><span class="p">())])</span>
+
+<span class="n">parsed</span> <span class="o">=</span> <span class="p">(</span><span class="n">raw</span><span class="o">.</span><span class="n">selectExpr</span><span class="p">(</span><span class="s2">"CAST(value AS STRING) AS json"</span><span class="p">)</span>
+             <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">from_json</span><span class="p">(</span><span class="s2">"json"</span><span class="p">,</span> <span class="n">schema</span><span class="p">)</span><span class="o">.</span><span class="n">alias</span><span class="p">(</span><span class="s2">"d"</span><span class="p">))</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">"d.*"</span><span class="p">))</span>
+
+<span class="n">parsed</span><span class="o">.</span><span class="n">writeStream</span><span class="o">.</span><span class="n">outputMode</span><span class="p">(</span><span class="s2">"append"</span><span class="p">)</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"console"</span><span class="p">)</span><span class="o">.</span><span class="n">start</span><span class="p">()</span><span class="o">.</span><span class="n">awaitTermination</span><span class="p">()</span>
+</code></pre></div>
+- Run with <code>spark-submit</code> and the same Kafka package (in a virtual environment; can run in the background with output sent to a log). In production you cannot use the console tools, so you write a consumer program.</p>
+<h4 id="what-happened-in-the-demo_1">What happened in the demo<a class="headerlink" href="#what-happened-in-the-demo_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li>First attempt: "<strong>broker may not be available</strong>". <code>jps</code> showed no Kafka. Fix: stop both services, <strong>start ZooKeeper again, then Kafka</strong>; Kafka appeared in <code>jps</code> and the topic data was still there (messages are stored).</li>
+<li>Batch 0 read everything published earlier; then "streaming query has been idle and waiting for new data" meant no new data. Re-running the producer made new batches (3, then up to 10) appear in the consumer within milliseconds.</li>
+<li>After the producer finished, the consumer went idle again but kept running.</li>
+</ul>
+<h3 id="troubleshooting-checklist-from-the-demos">Troubleshooting checklist (from the demos)<a class="headerlink" href="#troubleshooting-checklist-from-the-demos" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumer shows nothing</td>
+<td>Wrong topic name; topic not created</td>
+</tr>
+<tr>
+<td>"Broker may not be available"</td>
+<td>ZooKeeper or Kafka not running: restart ZooKeeper first, then Kafka; check <code>jps</code></td>
+</tr>
+<tr>
+<td>Producer job errors at start</td>
+<td>Typo or comment syntax in the script; missing Kafka package</td>
+</tr>
+<tr>
+<td>Consumer "idle" message</td>
+<td>No new data, not an error</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="4-live-class-food-delivery-events-through-kafka-end-to-end">4. Live class: food-delivery events through Kafka, end to end<a class="headerlink" href="#4-live-class-food-delivery-events-through-kafka-end-to-end" title="Permanent link">&para;</a></h3>
+<p><em>Covered in the live class (Week 11 session). The same flow as above, with a plain Python producer and a food-delivery data set (one JSON order event per line). The lab disconnected before the real-time analytics part, so that was left for later.</em></p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    F["order_events.jsonl"] --&gt; P["Python producer&lt;br/&gt;key = order_id"] --&gt; T["Topic food-delivery-events&lt;br/&gt;3 partitions"]
+    T --&gt; C1["Console consumer&lt;br/&gt;from the beginning"]
+    T --&gt; C2["PySpark readStream&lt;br/&gt;(structured streaming)"]</code></pre>
+<h4 id="1-start-kafka-without-zookeeper-kraft">1. Start Kafka without ZooKeeper (KRaft)<a class="headerlink" href="#1-start-kafka-without-zookeeper-kraft" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The lab Kafka runs in <strong>KRaft mode</strong>: Kafka's own metadata manager, <strong>no ZooKeeper</strong>. Steps: generate a <strong>random cluster ID</strong> with <code>kafka-storage.sh random-uuid</code>, <strong>format the storage</strong> with that ID and the KRaft properties file (<code>kafka-storage.sh format</code>), then start the server with <code>kafka-server-start.sh</code> and the KRaft <code>server.properties</code>.</li>
+<li>★ <strong>Format only once.</strong> Formatting again on a real system wipes the existing data.</li>
+<li>Check that the broker answers: <code>kafka-broker-api-versions.sh --bootstrap-server localhost:9092</code> lists the supported APIs. Port <strong>9092</strong> is the broker. Start the broker <strong>before</strong> creating topics.</li>
+</ul>
+<h4 id="2-create-and-describe-the-topic">2. Create and describe the topic<a class="headerlink" href="#2-create-and-describe-the-topic" title="Permanent link">&para;</a></h4>
+<p><div class="highlight"><pre><span></span><code>kafka-topics.sh<span class="w"> </span>--create<span class="w"> </span>--topic<span class="w"> </span>food-delivery-events<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--bootstrap-server<span class="w"> </span>localhost:9092<span class="w"> </span>--partitions<span class="w"> </span><span class="m">3</span><span class="w"> </span>--replication-factor<span class="w"> </span><span class="m">1</span>
+kafka-topics.sh<span class="w"> </span>--describe<span class="w"> </span>--topic<span class="w"> </span>food-delivery-events<span class="w"> </span>--bootstrap-server<span class="w"> </span>localhost:9092
+</code></pre></div>
+- Replication factor <strong>1</strong> because the lab has a single broker; with several brokers you raise it as needed. <code>--describe</code> shows <strong>partitions 0, 1 and 2</strong>, each with its own <strong>leader</strong>, replica and <strong>ISR</strong> (in-sync replicas = the replicas that are up to date).</p>
+<h4 id="3-the-producer-program">3. The producer program<a class="headerlink" href="#3-the-producer-program" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Install the library inside the virtual environment: <code>pip install kafka-python</code>. The data set has these fields per event: <code>event_id</code>, <code>order_id</code>, <code>customer_id</code>, <code>restaurant_id</code>, <code>event_type</code>, <code>event_time</code>, <code>delivery_partner_id</code>, <code>order_amount</code>, <code>delivery_area</code>. Look at the file first, because the program is written for that structure.</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">json</span><span class="o">,</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">kafka</span><span class="w"> </span><span class="kn">import</span> <span class="n">KafkaProducer</span>
+
+<span class="n">producer</span> <span class="o">=</span> <span class="n">KafkaProducer</span><span class="p">(</span>
+    <span class="n">bootstrap_servers</span><span class="o">=</span><span class="s2">"localhost:9092"</span><span class="p">,</span>
+    <span class="n">key_serializer</span><span class="o">=</span><span class="k">lambda</span> <span class="n">k</span><span class="p">:</span> <span class="n">k</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span>
+    <span class="n">value_serializer</span><span class="o">=</span><span class="k">lambda</span> <span class="n">v</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span>
+<span class="p">)</span>
+<span class="k">try</span><span class="p">:</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">DATA_PATH</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">f</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+                <span class="k">continue</span>                          <span class="c1"># skip empty lines</span>
+            <span class="n">event</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="n">producer</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"food-delivery-events"</span><span class="p">,</span>
+                          <span class="n">key</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">event</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">]),</span> <span class="n">value</span><span class="o">=</span><span class="n">event</span><span class="p">)</span>
+            <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>                         <span class="c1"># simulate real time</span>
+<span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Dataset not found"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Producer error:"</span><span class="p">,</span> <span class="n">e</span><span class="p">)</span>
+<span class="k">finally</span><span class="p">:</span>
+    <span class="n">producer</span><span class="o">.</span><span class="n">flush</span><span class="p">();</span> <span class="n">producer</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre></div>
+- ★ <strong>Key = <code>order_id</code>.</strong> Kafka sends messages with the same key to the same partition, so all events of one order stay <strong>in order</strong> in one partition.
+- <strong>Serializers:</strong> Kafka stores <strong>bytes</strong>, so the producer turns the JSON into bytes (UTF-8 here; another encoding is possible). Added note: the live class said the <strong>broker</strong> decodes; in fact the broker stores the bytes untouched and the <strong>consumer</strong> deserialises them.
+- <code>time.sleep(1)</code> only simulates real time; without it the whole file goes in at once. <code>flush()</code> after every message is <strong>not</strong> done in production; here it is used for the demo. The two <code>except</code> blocks separate "file not found" from any other producer error.</p>
+<h4 id="4-consume-the-events">4. Consume the events<a class="headerlink" href="#4-consume-the-events" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Console consumer</strong> on the topic with <code>--from-beginning</code>: events appear as the producer sends them, one per second.</li>
+<li><strong>PySpark structured streaming</strong> (new terminal; PySpark started with the Kafka package):</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code><span class="n">raw</span> <span class="o">=</span> <span class="p">(</span><span class="n">spark</span><span class="o">.</span><span class="n">readStream</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"kafka"</span><span class="p">)</span>
+       <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"kafka.bootstrap.servers"</span><span class="p">,</span> <span class="s2">"localhost:9092"</span><span class="p">)</span>
+       <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"subscribe"</span><span class="p">,</span> <span class="s2">"food-delivery-events"</span><span class="p">)</span>
+       <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"startingOffsets"</span><span class="p">,</span> <span class="s2">"earliest"</span><span class="p">)</span>        <span class="c1"># or "latest"</span>
+       <span class="o">.</span><span class="n">load</span><span class="p">())</span>
+<span class="n">food</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">selectExpr</span><span class="p">(</span><span class="s2">"CAST(key AS STRING) AS order_key"</span><span class="p">,</span> <span class="s2">"CAST(value AS STRING) AS event_value"</span><span class="p">,</span>
+                      <span class="s2">"topic"</span><span class="p">,</span> <span class="s2">"partition"</span><span class="p">,</span> <span class="s2">"offset"</span><span class="p">,</span> <span class="s2">"timestamp"</span><span class="p">)</span>
+<span class="p">(</span><span class="n">food</span><span class="o">.</span><span class="n">writeStream</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="s2">"console"</span><span class="p">)</span><span class="o">.</span><span class="n">outputMode</span><span class="p">(</span><span class="s2">"append"</span><span class="p">)</span>
+     <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"truncate"</span><span class="p">,</span> <span class="s2">"false"</span><span class="p">)</span>
+     <span class="o">.</span><span class="n">option</span><span class="p">(</span><span class="s2">"checkpointLocation"</span><span class="p">,</span> <span class="s2">"/tmp/chk"</span><span class="p">)</span>
+     <span class="o">.</span><span class="n">start</span><span class="p">())</span>
+</code></pre></div>
+- <code>earliest</code> starts from the first message; <code>latest</code> only new ones. <strong>Checkpoint location:</strong> records progress so that after a sudden stop the query <strong>resumes where it failed</strong>.</p>
+<h4 id="who-is-who-in-the-app">Who is who in the app<a class="headerlink" href="#who-is-who-in-the-app" title="Permanent link">&para;</a></h4>
+<ul>
+<li>The <strong>mobile app / order service is the producer</strong>; the <strong>driver app, restaurant and payment gateway are consumers</strong>. Each event (order placed, picked up, delivered) goes through the same topic.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../lesson-02-kafka-architecture/" class="btn btn-neutral float-left" title="Lesson 2: Kafka Architecture"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../lesson-04-spark-streaming-and-structured-streaming/" class="btn btn-neutral float-right" title="Lesson 4: Spark Streaming and Structured Streaming">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../lesson-02-kafka-architecture/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../lesson-04-spark-streaming-and-structured-streaming/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>Lesson 1: VPC and Cloud Networking Fundamentals (Live Session) - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)";
+        var mkdocs_page_input_path = "cloud-services-and-platforms/week-06-cloud-networking-and-vpc/lesson-01-vpc-and-cloud-networking-fundamentals-live-session.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 convolutional neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Lesson 2: The Convolution Operation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 choosing a cloud provider</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-choosing-a-cloud-provider/lesson-01-why-multiple-clouds-exist-live-session/">Lesson 1: Why Multiple Clouds Exist (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 security and iam</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">Lesson 1: IAM, Identity Is the New Firewall (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 compute and virtualization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/">Lesson 1: EC2, Scaling and Load Balancing (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Week 06 cloud networking and vpc</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#1-why-networking-matters">1. Why Networking Matters</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-vpc-and-its-components">2. VPC and Its Components</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-public-vs-private">3. Public vs Private</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-security-group-vs-network-acl">4. Security Group vs Network ACL</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-how-a-request-travels-the-facebook-walkthrough">5. How a Request Travels (the Facebook walkthrough)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-troubleshooting-where-can-traffic-break">6. Troubleshooting: Where Can Traffic Break?</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-common-mistakes-and-the-two-tier-design">7. Common Mistakes and the Two-Tier Design</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-summary-glossary-and-whats-next">8. Summary, Glossary and What's Next</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 containers and kubernetes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/">Lesson 1: Docker, Containers, ECR and Kubernetes (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 cloud storage and s3</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-cloud-storage-and-s3/lesson-01-cloud-storage-and-amazon-s3-live-session/">Lesson 1: Cloud Storage and Amazon S3 (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 databases rds and dynamodb</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-databases-rds-and-dynamodb/lesson-01-rds-vs-dynamodb-live-session/">Lesson 1: Amazon RDS vs DynamoDB (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 serverless and lambda</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-serverless-and-lambda/lesson-01-serverless-computing-and-aws-lambda-live-session/">Lesson 1: Serverless Computing and AWS Lambda (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 monitoring and cost optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-monitoring-and-cost-optimization/lesson-01-monitoring-and-cost-optimization-live-session/">Lesson 1: Monitoring and Cost Optimization (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 devops and cicd</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-devops-and-cicd/lesson-01-devops-cicd-pipelines-and-github-actions-live-session/">Lesson 1: DevOps, CI/CD Pipelines and GitHub Actions (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 infrastructure as code and terraform</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-infrastructure-as-code-and-terraform/lesson-01-infrastructure-as-code-with-terraform-live-session/">Lesson 1: Infrastructure as Code with Terraform (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 standard data pipeline architecture</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-01-data-ingestion-patterns/">Lesson 1: Data Ingestion Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-02-change-data-capture/">Lesson 2: Change Data Capture (CDC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-03-lambda-and-kappa-architectures/">Lesson 3: Lambda and Kappa Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-04-event-driven-pipelines/">Lesson 4: Event-Driven Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-05-food-delivery-use-case/">Lesson 5: Food Delivery Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 batch data ingestion</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-01-file-based-ingestion/">Lesson 1: File-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-02-jdbc-based-ingestion/">Lesson 2: JDBC-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-03-calling-rest-apis/">Lesson 3: Calling REST APIs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-04-data-validation-and-error-handling/">Lesson 4: Data Validation and Error Handling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 etl and elt pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-01-etl-and-elt-concepts/">Lesson 1: ETL and ELT Concepts</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-02-etl-and-elt-architecture/">Lesson 2: ETL and ELT Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-03-reading-files-and-persisting-api-data/">Lesson 3: Reading Files and Persisting API Data</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-04-demo-building-an-etl-pipeline-with-pyspark/">Lesson 4: Demo on Building an ETL Pipeline with PySpark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-05-resilient-batch-ingestion-in-quick-commerce/">Lesson 5: Resilient Batch Ingestion in Quick Commerce</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 data quality and join optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-01-data-cleaning/">Lesson 1: Data Cleaning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-02-joins-partitioning-and-skew/">Lesson 2: Joins, Partitioning and Skew</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-03-data-quality-checks-and-metrics/">Lesson 3: Data Quality Checks and Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-04-logging-alerting-and-quarantine/">Lesson 4: Logging, Alerting and Quarantine</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-05-retail-bank-use-case/">Lesson 5: Retail Bank Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 kafka and spark streaming</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-01-kafka-introduction-and-fundamentals/">Lesson 1: Kafka Introduction and Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-02-kafka-architecture/">Lesson 2: Kafka Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-03-kafka-cli-producer-and-consumer-demos/">Lesson 3: Kafka CLI, Producer and Consumer Demos</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-04-spark-streaming-and-structured-streaming/">Lesson 4: Spark Streaming and Structured Streaming</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-05-real-time-stock-market-use-case/">Lesson 5: Real-Time Stock Market Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 workflow orchestration with airflow</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-11-workflow-orchestration-with-airflow/lesson-01-airflow-core-concepts/">Lesson 1: Airflow Core Concepts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 cicd for data pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-01-git-and-github-basics/">Lesson 1: Git and GitHub Basics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-02-cicd-in-data-engineering/">Lesson 2: CI/CD in Data Engineering</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-03-cicd-tooling-github-actions-and-jenkins/">Lesson 3: CI/CD Tooling, GitHub Actions and Jenkins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-04-practical-data-analysis-steps/">Lesson 4: Practical Data Analysis Steps</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 governance security and observability</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-01-data-governance-metadata-and-lineage/">Lesson 1: Data Governance, Metadata and Lineage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-02-data-quality-dimensions-and-compliance/">Lesson 2: Data Quality Dimensions and Compliance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-03-securing-data-in-pipelines/">Lesson 3: Securing Data in Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-04-monitoring-and-observability/">Lesson 4: Monitoring and Observability</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-05-fintech-use-case-governance-security-monitoring/">Lesson 5: Fintech Use Case: Governance, Security and Monitoring</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../machine-learning/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../machine-learning/week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Cloud services and platforms</li>
+          <li class="breadcrumb-item">Week 06 cloud networking and vpc</li>
+      <li class="breadcrumb-item active">Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Cloud Services and Platforms</a> → <span class="week-crumb">Week 6: Cloud Networking and VPC</span> → Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</p>
+<hr />
+<h1 id="vpc-and-cloud-networking-fundamentals-live-session">VPC and Cloud Networking Fundamentals (Live Session)<a class="headerlink" href="#vpc-and-cloud-networking-fundamentals-live-session" title="Permanent link">&para;</a></h1>
+<p><em>Source: the Week 6 live class and its slides. No recorded-lecture notes were available for this week.</em></p>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="1-why-networking-matters">1. Why Networking Matters<a class="headerlink" href="#1-why-networking-matters" title="Permanent link">&para;</a></h3>
+<p>Creating resources is only half the job. You must also decide how they talk to each other and how users reach them. Three ideas:</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Traffic flow</strong></td>
+<td>How data moves from one resource to another</td>
+</tr>
+<tr>
+<td><strong>Exposure</strong></td>
+<td>Which resources can be reached from the internet or other systems (public vs private)</td>
+</tr>
+<tr>
+<td><strong>Isolation</strong></td>
+<td>Keeping resources separate so they don't all have unrestricted access to each other</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Example: a public website must receive user requests, but its database usually should <strong>not</strong> be reachable from the internet.</li>
+<li>★ <strong>Compute runs the application, the network connects it.</strong> A running EC2 instance is <strong>not</strong> automatically reachable. Like a laptop that is on but not connected to Wi-Fi. "Running" only means the virtual machine is up.</li>
+<li>Two typical failures to debug:<ul>
+<li>A website on EC2 can't be opened, even though the app runs → check security group, route table, network ACL, public IP, listening port.</li>
+<li>An EC2 app can't reach its RDS database → does the database allow traffic from the app, and is the network path right?</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3 id="2-vpc-and-its-components">2. VPC and Its Components<a class="headerlink" href="#2-vpc-and-its-components" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>VPC (Virtual Private Cloud)</strong> is a <strong>private, isolated virtual network inside a public cloud</strong>, where you control networking, security and connectivity. Analogy: a <strong>gated society</strong>.</li>
+<li>Why: without it everything sits in one big shared network, so security risk rises, traffic can't be isolated and the design gets messy. Like departments (finance, HR, engineering) that shouldn't all access each other.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Job</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VPC</strong></td>
+<td>The overall isolated network</td>
+<td>The IT park / gated society</td>
+</tr>
+<tr>
+<td><strong>Subnet</strong></td>
+<td>A smaller section of the VPC (public or private)</td>
+<td>A building / neighbourhood</td>
+</tr>
+<tr>
+<td><strong>CIDR</strong></td>
+<td>Defines the <strong>IP address range</strong> of the VPC or subnet</td>
+<td>The blocks (A to D) available in the society</td>
+</tr>
+<tr>
+<td><strong>Route table</strong></td>
+<td>Decides <strong>where traffic goes</strong></td>
+<td>Road signs</td>
+</tr>
+<tr>
+<td><strong>Internet gateway (IGW)</strong></td>
+<td>Connects the VPC to the public internet</td>
+<td>The society's main gate</td>
+</tr>
+<tr>
+<td><strong>NAT gateway</strong></td>
+<td>Lets <strong>private</strong> resources start <strong>outbound</strong> internet connections without being reachable from outside</td>
+<td>A courier who fetches things for you but can't walk into your flat</td>
+</tr>
+<tr>
+<td><strong>Security group (SG)</strong></td>
+<td><strong>Instance-level</strong> virtual firewall</td>
+<td>The lock on each apartment</td>
+</tr>
+<tr>
+<td><strong>Network ACL (NACL)</strong></td>
+<td><strong>Subnet-level</strong> firewall</td>
+<td>The security checkpoint for the neighbourhood</td>
+</tr>
+<tr>
+<td><strong>VPN gateway</strong></td>
+<td>Connects an on-premises network to the VPC</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>VPC endpoint</strong></td>
+<td>Private access to AWS services without using the public internet</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid-diagram"><code>flowchart TD
+    I["Internet"] --&gt; IGW["Internet gateway"]
+    subgraph VPC["VPC (CIDR range)"]
+        IGW --&gt; RT1["Route table"]
+        subgraph PUB["Public subnet"]
+            W["Web EC2"]
+        end
+        subgraph PRI["Private subnet"]
+            D["RDS database"]
+        end
+        RT1 --&gt; W
+        W --&gt; D
+        N["NAT gateway&lt;br/&gt;in the public subnet"] --&gt; IGW
+        D -.-&gt; N
+    end</code></pre>
+<ul>
+<li>★ Interviewers rarely ask "what is a VPC". They ask you to <strong>explain it with an analogy or draw a design</strong> (for example web server + database).</li>
+</ul>
+<p><strong>CIDR, with numbers</strong> <em>(Added note: the numbers were not given in class, this is standard AWS behaviour)</em>
+- A <code>/16</code> range such as <code>10.0.0.0/16</code> holds 2^(32-16) = <strong>65,536</strong> addresses. A <code>/24</code> subnet such as <code>10.0.1.0/24</code> holds 2^8 = <strong>256</strong>. AWS reserves 5 addresses in each subnet, so <strong>251</strong> are usable.</p>
+<hr />
+<h3 id="3-public-vs-private">3. Public vs Private<a class="headerlink" href="#3-public-vs-private" title="Permanent link">&para;</a></h3>
+<h4 id="what-makes-a-subnet-public">What makes a subnet public?<a class="headerlink" href="#what-makes-a-subnet-public" title="Permanent link">&para;</a></h4>
+<ul>
+<li>★ A subnet is public when its <strong>route table has a route to the internet gateway</strong> (a default route, <code>0.0.0.0/0</code> → IGW). Not the CIDR range, not a public IP on its own.</li>
+<li>A <strong>private subnet</strong> has <strong>no direct route</strong> to the IGW. Its resources may use a <strong>NAT gateway</strong> for outbound traffic.</li>
+</ul>
+<h4 id="what-makes-an-instance-actually-reachable-all-three-needed">What makes an instance actually reachable? (all three needed)<a class="headerlink" href="#what-makes-an-instance-actually-reachable-all-three-needed" title="Permanent link">&para;</a></h4>
+<p><pre class="mermaid-diagram"><code>flowchart LR
+    A["Public IP"] --&gt; D["Reachable from the internet"]
+    B["Route to internet gateway"] --&gt; D
+    C["Security group allows the traffic"] --&gt; D</code></pre>
+- Remove any one and it is <strong>not reachable</strong>. (A public IP with no route is like a pool with no road to it.) The application must also listen on the right port, and the NACL must not block it.</p>
+<h4 id="misconceptions">Misconceptions<a class="headerlink" href="#misconceptions" title="Permanent link">&para;</a></h4>
+<ul>
+<li><strong>Public does not mean insecure</strong> (Amazon.com is public). <strong>Private does not mean safe</strong> (a private resource with everything allowed is still unsafe). Security depends on configuration.</li>
+<li><strong>CIDR is not exposure.</strong> The IP range doesn't decide whether something is reachable.</li>
+<li><strong>NAT is outbound only.</strong> It does not give inbound access.</li>
+</ul>
+<hr />
+<h3 id="4-security-group-vs-network-acl">4. Security Group vs Network ACL<a class="headerlink" href="#4-security-group-vs-network-acl" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Security group</th>
+<th>Network ACL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level</td>
+<td><strong>Instance</strong> (resource)</td>
+<td><strong>Subnet</strong></td>
+</tr>
+<tr>
+<td>Rules</td>
+<td><strong>Allow</strong> only</td>
+<td><strong>Allow and Deny</strong></td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>All rules are evaluated</td>
+<td>Rules checked in <strong>number order</strong> (lowest first)</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Stateful: reply traffic is automatically allowed</td>
+<td><strong>Stateless</strong>: you must also allow the <strong>return</strong> traffic/ports</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Which <strong>ports</strong> and sources may reach the instance (22, 80, 443; allow 443 from the load balancer)</td>
+<td>Blocking a <strong>malicious IP range</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Order on the way in:</strong> traffic hits the <strong>NACL first</strong> (subnet boundary), then the <strong>security group</strong> (instance).</li>
+<li>Example of NACL use: one IP keeps trying to log in with many passwords daily. You can't deny a specific IP in a security group, but a NACL can <strong>deny</strong> it.</li>
+<li>Remember: <strong>SG = ports, NACL = IP ranges (and explicit denies).</strong></li>
+<li><em>Added note:</em> the stateful/stateless point is from the slides and class remarks. It is the usual follow-up question.</li>
+</ul>
+<hr />
+<h3 id="5-how-a-request-travels-the-facebook-walkthrough">5. How a Request Travels (the Facebook walkthrough)<a class="headerlink" href="#5-how-a-request-travels-the-facebook-walkthrough" title="Permanent link">&para;</a></h3>
+<pre class="mermaid-diagram"><code>flowchart TD
+    U["User"] --&gt; DNS["DNS: domain to IP"]
+    DNS --&gt; IGW["Internet gateway"]
+    IGW --&gt; RT["Route table"]
+    RT --&gt; NACL["Network ACL"]
+    NACL --&gt; SG["Security group"]
+    SG --&gt; EC2["EC2 web server"]
+    EC2 --&gt; PIP["Private IP network"]
+    PIP --&gt; IRT["Internal route table"]
+    IRT --&gt; DSG["Database security group"]
+    DSG --&gt; DB["RDS database"]
+    DB --&gt; R["Response back to the user"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Facebook analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>User</td>
+<td>You opening Facebook in a browser</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Finds the IP address of facebook.com</td>
+</tr>
+<tr>
+<td>Internet gateway</td>
+<td>The front door that accepts internet traffic</td>
+</tr>
+<tr>
+<td>Route table</td>
+<td>Decides which subnet or server gets the request</td>
+</tr>
+<tr>
+<td>Network ACL</td>
+<td>Subnet-level filter that blocks unwanted traffic (bots, bad IPs)</td>
+</tr>
+<tr>
+<td>Security group</td>
+<td>Personal firewall on each web server</td>
+</tr>
+<tr>
+<td>EC2</td>
+<td>The web or application server processing the request</td>
+</tr>
+<tr>
+<td>Private IP</td>
+<td>Internal network for server-to-server traffic</td>
+</tr>
+<tr>
+<td>Internal route table</td>
+<td>Sends requests from the web server to the right backend or database</td>
+</tr>
+<tr>
+<td>Database security group</td>
+<td>Lets only trusted application servers reach user data</td>
+</tr>
+<tr>
+<td>RDS</td>
+<td>Stores profile, posts, friends, messages</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Everyday version: a courier enters the society (gate), security checks them (NACL), road signs guide them (route table), and the <strong>apartment lock</strong> (security group) decides if they get in.</li>
+</ul>
+<hr />
+<h3 id="6-troubleshooting-where-can-traffic-break">6. Troubleshooting: Where Can Traffic Break?<a class="headerlink" href="#6-troubleshooting-where-can-traffic-break" title="Permanent link">&para;</a></h3>
+<p>Networking is <strong>deterministic</strong>: check each hop in order.</p>
+<table>
+<thead>
+<tr>
+<th>Break point</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrong route table association</td>
+<td>Subnet linked to the wrong route table</td>
+</tr>
+<tr>
+<td>Missing <code>0.0.0.0/0</code> route</td>
+<td>No default route to the IGW</td>
+</tr>
+<tr>
+<td>Security group not allowing the source</td>
+<td>Port not opened, or wrong source</td>
+</tr>
+<tr>
+<td>NACL blocking ports, including <strong>return</strong> traffic</td>
+<td>Stateless rules not mirrored</td>
+</tr>
+<tr>
+<td>Wrong database port</td>
+<td>App points at the wrong DB port</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Good checking order:</strong> 1) EC2 running? 2) Public IP? 3) Route table? 4) Internet gateway? 5) Security group? 6) NACL? 7) Is the application listening on the correct port?</p>
+<p><em>(This is a debugging order. The packet path in section 5 is a different thing.)</em></p>
+<hr />
+<h3 id="7-common-mistakes-and-the-two-tier-design">7. Common Mistakes and the Two-Tier Design<a class="headerlink" href="#7-common-mistakes-and-the-two-tier-design" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Do this instead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Making the database public "just to test"</td>
+<td>Keep it <strong>private</strong>, allow only the app</td>
+</tr>
+<tr>
+<td>One security group for every tier</td>
+<td>Separate SGs for web, app and database</td>
+</tr>
+<tr>
+<td>Ignoring NACL rules</td>
+<td>Remember they can block traffic, including return traffic</td>
+</tr>
+<tr>
+<td>Confusing CIDR with exposure</td>
+<td>Exposure comes from routes, public IP and rules</td>
+</tr>
+<tr>
+<td>Assuming NAT allows inbound</td>
+<td>NAT is outbound only</td>
+</tr>
+</tbody>
+</table>
+<h4 id="two-tier-architecture-a-favourite-interview-design-question">Two-tier architecture (a favourite interview design question)<a class="headerlink" href="#two-tier-architecture-a-favourite-interview-design-question" title="Permanent link">&para;</a></h4>
+<pre class="mermaid-diagram"><code>flowchart LR
+    I["Internet"] --&gt; W["Public subnet&lt;br/&gt;Web EC2"]
+    W --&gt; D["Private subnet&lt;br/&gt;RDS database"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Security group rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web (public subnet)</td>
+<td>Allow <strong>HTTP/HTTPS</strong> from the internet. Restrict <strong>SSH</strong> to authorised addresses, or use a managed access method</td>
+</tr>
+<tr>
+<td>Database (private subnet)</td>
+<td>Allow the <strong>database port (for example MySQL 3306)</strong> <strong>only from the web server's security group</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>This separates the public-facing app from the data layer and follows <strong>least privilege</strong> (see <a href="../../week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">the IAM lesson</a>).</li>
+</ul>
+<hr />
+<h3 id="8-summary-glossary-and-whats-next">8. Summary, Glossary and What's Next<a class="headerlink" href="#8-summary-glossary-and-whats-next" title="Permanent link">&para;</a></h3>
+<p>★ <strong>Networking decides the path, security decides the permission, and together they decide whether traffic succeeds.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Full form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VPC</td>
+<td>Virtual Private Cloud</td>
+<td>Your private virtual network in AWS</td>
+</tr>
+<tr>
+<td>EC2</td>
+<td>Elastic Compute Cloud</td>
+<td>AWS virtual machine</td>
+</tr>
+<tr>
+<td>RDS</td>
+<td>Relational Database Service</td>
+<td>AWS managed relational database</td>
+</tr>
+<tr>
+<td>CIDR</td>
+<td>Classless Inter-Domain Routing</td>
+<td>Defines the IP range of a VPC or subnet</td>
+</tr>
+<tr>
+<td>IGW</td>
+<td>Internet Gateway</td>
+<td>Connects a VPC to the internet</td>
+</tr>
+<tr>
+<td>NAT gateway</td>
+<td>Network Address Translation gateway</td>
+<td>Managed service giving private resources <strong>outbound</strong> internet access</td>
+</tr>
+<tr>
+<td>NACL</td>
+<td>Network Access Control List</td>
+<td>Subnet-level firewall, allow and deny</td>
+</tr>
+<tr>
+<td>SG</td>
+<td>Security Group</td>
+<td>Instance-level firewall</td>
+</tr>
+<tr>
+<td>DNS</td>
+<td>Domain Name System</td>
+<td>Turns domain names into IP addresses</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><em>Added note:</em> the lecturer once described the NAT gateway as serving "the public subnet". It sits <strong>in</strong> a public subnet and serves the <strong>private</strong> subnets (as the slides say).</li>
+<li><strong>Next week:</strong> containers and orchestration. <strong>Docker</strong> gets a live demo. <strong>Kubernetes</strong> will be covered as theory (pods and so on, and possibly a small YAML file if time allows). Students can request a Kubernetes demo on the discussion forum.</li>
+<li>The assignment can use any cloud, but <strong>AWS is preferred</strong>. Try creating a VPC and subnets yourself in the console.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/" class="btn btn-neutral float-left" title="Lesson 1: EC2, Scaling and Load Balancing (Live Session)"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/" class="btn btn-neutral float-right" title="Lesson 1: Docker, Containers, ECR and Kubernetes (Live Session)">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

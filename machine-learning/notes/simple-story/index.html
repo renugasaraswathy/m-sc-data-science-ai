@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../../img/favicon.ico" />
+    <title>The Simple Story - Learning Notes</title>
+    <link rel="stylesheet" href="../../../css/theme.css" />
+    <link rel="stylesheet" href="../../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../../stylesheets/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "The Simple Story";
+        var mkdocs_page_input_path = "machine-learning/notes/simple-story.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../../.." class="icon icon-home"> Learning Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../..">Learning Notes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Artificial neural networks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../artificial-neural-networks/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/from-ann-to-llms/">From ANN to LLMs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-01-evolution-of-ai-ml-and-deep-learning/">Lesson 1: Evolution of AI, ML and Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-02-biological-vs-artificial-neurons/">Lesson 2: Biological Neurons vs Artificial Neurons</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-01-introduction-to-neural-networks/lesson-03-components-and-feed-forward-networks/">Lesson 3: Components and Feed-forward Networks</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 mathematical foundations for neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-01-why-mathematical-foundations/">Lesson 1: Why We Need Mathematical Foundations</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-02-linear-algebra-for-neural-networks/">Lesson 2: Linear Algebra for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-03-calculus-for-neural-networks/">Lesson 3: Calculus for Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-04-numerical-stability/">Lesson 4: Numerical Stability in Training</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-02-mathematical-foundations-for-neural-networks/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 perceptron and logistic neuron</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-01-introduction-to-perceptron-and-logistic-neuron/">Lesson 1: Introduction to the Perceptron and Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-02-the-perceptron/">Lesson 2: The Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-03-linear-separability-and-xor/">Lesson 3: Linear Separability and XOR</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-04-logistic-neuron/">Lesson 4: The Logistic Neuron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-03-perceptron-and-logistic-neuron/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 multilayer perceptrons and activation functions</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-01-introduction-to-mlps-and-activation-functions/">Lesson 1: Introduction to MLPs and Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-02-multilayer-perceptron/">Lesson 2: The Multilayer Perceptron</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-03-activation-functions/">Lesson 3: Activation Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-04-activation-challenges-and-practical-choices/">Lesson 4: Activation Challenges and Practical Choices</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-04-multilayer-perceptrons-and-activation-functions/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 backpropagation and training dynamics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-01-introduction-to-backpropagation-and-training-dynamics/">Lesson 1: Introduction to Backpropagation and Training Dynamics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-02-backpropagation/">Lesson 2: Backpropagation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-03-gradient-flow-and-initialisation/">Lesson 3: Gradient Flow and Initialisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-04-loss-functions/">Lesson 4: Loss Functions</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-05-vanishing-and-exploding-gradients/">Lesson 5: Vanishing and Exploding Gradients</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-05-backpropagation-and-training-dynamics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 optimisation algorithms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-01-introduction-to-optimisation-algorithms/">Lesson 1: Introduction to Optimisation Algorithms</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-02-gradient-descent-and-momentum/">Lesson 2: Gradient Descent and Momentum</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-03-adaptive-optimisers/">Lesson 3: Adaptive Optimisers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-04-learning-rate-scheduling/">Lesson 4: Learning Rate Scheduling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-05-stability-and-convergence/">Lesson 5: Stability and Convergence</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-06-optimisation-algorithms/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 regularisation and generalisation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-01-introduction-to-regularisation-and-generalisation/">Lesson 1: Introduction to Regularisation and Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-02-generalisation-underfitting-overfitting-and-bias-variance/">Lesson 2: Generalisation, Underfitting, Overfitting and Bias-Variance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-03-regularisation-techniques/">Lesson 3: Regularisation Techniques</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-04-practical-strategies-for-good-generalisation/">Lesson 4: Practical Strategies for Good Generalisation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-07-regularisation-and-generalisation/lesson-05-module-summary/">Lesson 5: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 convolutional neural networks</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-01-introduction-to-convolutional-neural-networks/">Lesson 1: Introduction to Convolutional Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-02-the-convolution-operation/">Lesson 2: The Convolution Operation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-03-filters-stride-padding-and-pooling/">Lesson 3: Filters, Stride, Padding and Pooling</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-04-building-a-cnn/">Lesson 4: Building a CNN</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-05-cnn-architectures/">Lesson 5: CNN Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-08-convolutional-neural-networks/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 sequence models</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-01-introduction-to-sequence-models/">Lesson 1: Introduction to Sequence Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-02-sequence-models-and-why-feedforward-networks-fail/">Lesson 2: Sequence Models and Why Feed-Forward Networks Fail</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-03-recurrent-neural-networks/">Lesson 3: Recurrent Neural Networks</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-04-lstm-and-gru/">Lesson 4: LSTM and GRU</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-05-attention-and-transformers/">Lesson 5: Attention and Transformers</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-09-sequence-models/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 model evaluation and performance metrics</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-01-introduction-to-model-evaluation/">Lesson 1: Introduction to Model Evaluation</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-02-why-evaluation-matters-and-classification-metrics/">Lesson 2: Why Evaluation Matters and Classification Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-03-loss-surfaces-minima-and-overfitting/">Lesson 3: Loss Surfaces, Minima and Overfitting Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-04-calibration/">Lesson 4: Calibration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-05-robustness-and-uncertainty/">Lesson 5: Robustness and Uncertainty</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-10-model-evaluation-and-performance-metrics/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 model diagnostics and debugging</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-01-introduction-to-model-diagnostics/">Lesson 1: Introduction to Model Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-02-gradient-flow-diagnostics/">Lesson 2: Gradient Flow Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-03-activation-diagnostics/">Lesson 3: Activation Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-04-parameter-diagnostics/">Lesson 4: Parameter Diagnostics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-05-debugging-workflow-and-tools/">Lesson 5: Debugging Workflow, TensorBoard and Experiment Tracking</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-11-model-diagnostics-and-debugging/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 hyperparameter tuning and experiment control</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-01-introduction-to-hyperparameter-tuning/">Lesson 1: Introduction to Hyperparameter Tuning and Experiment Control</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-02-learning-rate-and-batch-size/">Lesson 2: Learning Rate and Batch Size</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-03-automated-hyperparameter-search/">Lesson 3: Automated Hyperparameter Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-04-running-a-tuning-experiment/">Lesson 4: Running a Hyperparameter Tuning Experiment</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-05-reproducibility-and-experimentation-workflow/">Lesson 5: Reproducibility and a Systematic Experimentation Workflow</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-12-hyperparameter-tuning-and-experiment-control/lesson-06-module-summary/">Lesson 6: Module Summary</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 explainability responsible ai and future trends</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-01-introduction-to-explainability-and-responsible-ai/">Lesson 1: Introduction to Explainability, Responsible AI and Future Trends</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-02-why-explainability-matters/">Lesson 2: Why Explainability Matters</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-03-explainability-methods/">Lesson 3: Explainability Methods</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-04-bias-fairness-and-responsible-ai/">Lesson 4: Bias, Fairness and Responsible AI</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-05-emerging-trends-in-deep-learning/">Lesson 5: Emerging Trends in Deep Learning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../artificial-neural-networks/week-13-explainability-responsible-ai-and-future-trends/lesson-06-module-summary/">Lesson 6: Module Summary and Course Wrap-up</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud services and platforms</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../cloud-services-and-platforms/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 00 orientation</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-00-orientation/lesson-01-course-orientation-live-session/">Lesson 1: Course Orientation (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to cloud computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-01-cloud-evolution-and-fundamentals/">Lesson 1: Cloud Evolution & Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-02-cloud-service-models/">Lesson 2: Cloud Service Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-03-cloud-deployment-models/">Lesson 3: Cloud Deployment Models</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-01-introduction-to-cloud-computing/lesson-04-real-world-applications-and-trends/">Lesson 4: Real-World Applications, Case Studies & Trends</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 cloud architecture and design principles</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-01-scalability-availability-and-multi-tenancy/">Lesson 1: Scalability, Availability & Multi-tenancy</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-02-reliability-performance-and-trade-offs/">Lesson 2: Reliability, Performance & Trade-offs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-03-well-architected-framework-six-pillars/">Lesson 3: The Well-Architected Framework (Six Pillars)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-02-cloud-architecture-and-design-principles/lesson-04-provider-frameworks-and-cross-cloud-principles/">Lesson 4: Azure & Google Frameworks and Cross-Cloud Principles</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 choosing a cloud provider</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-03-choosing-a-cloud-provider/lesson-01-why-multiple-clouds-exist-live-session/">Lesson 1: Why Multiple Clouds Exist (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 security and iam</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-04-security-and-iam/lesson-01-iam-identity-is-the-new-firewall-live-session/">Lesson 1: IAM, Identity Is the New Firewall (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 compute and virtualization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-05-compute-and-virtualization/lesson-01-ec2-scaling-and-load-balancing-live-session/">Lesson 1: EC2, Scaling and Load Balancing (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 cloud networking and vpc</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-06-cloud-networking-and-vpc/lesson-01-vpc-and-cloud-networking-fundamentals-live-session/">Lesson 1: VPC and Cloud Networking Fundamentals (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 containers and kubernetes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-07-containers-and-kubernetes/lesson-01-docker-containers-ecr-and-kubernetes-live-session/">Lesson 1: Docker, Containers, ECR and Kubernetes (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 cloud storage and s3</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-08-cloud-storage-and-s3/lesson-01-cloud-storage-and-amazon-s3-live-session/">Lesson 1: Cloud Storage and Amazon S3 (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 databases rds and dynamodb</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-09-databases-rds-and-dynamodb/lesson-01-rds-vs-dynamodb-live-session/">Lesson 1: Amazon RDS vs DynamoDB (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 serverless and lambda</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-10-serverless-and-lambda/lesson-01-serverless-computing-and-aws-lambda-live-session/">Lesson 1: Serverless Computing and AWS Lambda (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 monitoring and cost optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-11-monitoring-and-cost-optimization/lesson-01-monitoring-and-cost-optimization-live-session/">Lesson 1: Monitoring and Cost Optimization (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 devops and cicd</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-12-devops-and-cicd/lesson-01-devops-cicd-pipelines-and-github-actions-live-session/">Lesson 1: DevOps, CI/CD Pipelines and GitHub Actions (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 infrastructure as code and terraform</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../cloud-services-and-platforms/week-13-infrastructure-as-code-and-terraform/lesson-01-infrastructure-as-code-with-terraform-live-session/">Lesson 1: Infrastructure as Code with Terraform (Live Session)</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Data stores and pipelines</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../../data-stores-and-pipelines/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Notes</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/notes/simple-story/">The Simple Story</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 foundations of data storage paradigms</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-01-the-evolution-of-data-storage/">Lesson 1: The Evolution of Data Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-02-oltp-vs-olap/">Lesson 2: OLTP vs OLAP</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-03-rdbms-vs-columnar-databases/">Lesson 3: RDBMS vs Columnar Databases</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-01-foundations-of-data-storage-paradigms/lesson-04-acid-vs-base-models/">Lesson 4: ACID vs BASE Models</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 modern data warehousing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-01-what-makes-a-warehouse-modern/">Lesson 1: What Makes a Warehouse Modern</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-02-mpp-architecture/">Lesson 2: MPP Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-03-snowflake/">Lesson 3: Snowflake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-04-amazon-redshift/">Lesson 4: Amazon Redshift</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-02-modern-data-warehousing/lesson-05-financial-services-use-case/">Lesson 5: Financial Services Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 data lakes and lakehouse foundations</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-01-data-lake-and-lakehouse/">Lesson 1: Data Lake and Lakehouse</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-02-medallion-architecture/">Lesson 2: Medallion Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-03-file-formats-csv-avro-parquet-orc/">Lesson 3: File Formats (CSV, Avro, Parquet, ORC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-04-cloud-object-storage/">Lesson 4: Cloud Object Storage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-05-apache-spark/">Lesson 5: Apache Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-03-data-lakes-and-lakehouse-foundations/lesson-06-clickstream-analytics-use-case/">Lesson 6: Clickstream Analytics Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 data infrastructure and spark internals</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-01-modern-data-stack/">Lesson 1: The Modern Data Stack</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-02-distributed-and-decoupled-architectures/">Lesson 2: Distributed and Decoupled Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-03-on-prem-cloud-and-hybrid-infrastructure/">Lesson 3: On-Premises, Cloud-Native and Hybrid Infrastructure</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-04-cloud-data-ecosystems-aws-azure-gcp/">Lesson 4: Cloud Data Ecosystems (AWS, Azure, GCP)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-05-logistics-use-case-on-aws/">Lesson 5: Logistics Use Case on AWS</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-06-data-storage-in-spark/">Lesson 6: Data Storage in Spark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-04-data-infrastructure-and-spark-internals/lesson-07-rdds-dataframes-transformations-and-actions/">Lesson 7: RDDs, DataFrames, Transformations and Actions</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 modern table formats and distributed computing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-01-why-modern-table-formats/">Lesson 1: Why Modern Table Formats</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-02-apache-iceberg/">Lesson 2: Apache Iceberg</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-03-delta-lake/">Lesson 3: Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-04-apache-hudi/">Lesson 4: Apache Hudi</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-05-demo-hudi-and-delta-lake/">Lesson 5: Demo on Hudi and Delta Lake</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-05-modern-table-formats-and-distributed-computing/lesson-06-distributed-computing-hadoop-and-spark-internals/">Lesson 6: Distributed Computing, Hadoop and Spark Internals</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 standard data pipeline architecture</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-01-data-ingestion-patterns/">Lesson 1: Data Ingestion Patterns</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-02-change-data-capture/">Lesson 2: Change Data Capture (CDC)</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-03-lambda-and-kappa-architectures/">Lesson 3: Lambda and Kappa Architectures</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-04-event-driven-pipelines/">Lesson 4: Event-Driven Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-06-standard-data-pipeline-architecture/lesson-05-food-delivery-use-case/">Lesson 5: Food Delivery Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 batch data ingestion</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-01-file-based-ingestion/">Lesson 1: File-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-02-jdbc-based-ingestion/">Lesson 2: JDBC-Based Ingestion</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-03-calling-rest-apis/">Lesson 3: Calling REST APIs</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-07-batch-data-ingestion/lesson-04-data-validation-and-error-handling/">Lesson 4: Data Validation and Error Handling</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 etl and elt pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-01-etl-and-elt-concepts/">Lesson 1: ETL and ELT Concepts</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-02-etl-and-elt-architecture/">Lesson 2: ETL and ELT Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-03-reading-files-and-persisting-api-data/">Lesson 3: Reading Files and Persisting API Data</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-04-demo-building-an-etl-pipeline-with-pyspark/">Lesson 4: Demo on Building an ETL Pipeline with PySpark</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-08-etl-and-elt-pipelines/lesson-05-resilient-batch-ingestion-in-quick-commerce/">Lesson 5: Resilient Batch Ingestion in Quick Commerce</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 data quality and join optimization</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-01-data-cleaning/">Lesson 1: Data Cleaning</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-02-joins-partitioning-and-skew/">Lesson 2: Joins, Partitioning and Skew</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-03-data-quality-checks-and-metrics/">Lesson 3: Data Quality Checks and Metrics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-04-logging-alerting-and-quarantine/">Lesson 4: Logging, Alerting and Quarantine</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-09-data-quality-and-join-optimization/lesson-05-retail-bank-use-case/">Lesson 5: Retail Bank Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 kafka and spark streaming</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-01-kafka-introduction-and-fundamentals/">Lesson 1: Kafka Introduction and Fundamentals</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-02-kafka-architecture/">Lesson 2: Kafka Architecture</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-03-kafka-cli-producer-and-consumer-demos/">Lesson 3: Kafka CLI, Producer and Consumer Demos</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-04-spark-streaming-and-structured-streaming/">Lesson 4: Spark Streaming and Structured Streaming</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-10-kafka-and-spark-streaming/lesson-05-real-time-stock-market-use-case/">Lesson 5: Real-Time Stock Market Use Case</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 workflow orchestration with airflow</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-11-workflow-orchestration-with-airflow/lesson-01-airflow-core-concepts/">Lesson 1: Airflow Core Concepts</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 cicd for data pipelines</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-01-git-and-github-basics/">Lesson 1: Git and GitHub Basics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-02-cicd-in-data-engineering/">Lesson 2: CI/CD in Data Engineering</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-03-cicd-tooling-github-actions-and-jenkins/">Lesson 3: CI/CD Tooling, GitHub Actions and Jenkins</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-12-cicd-for-data-pipelines/lesson-04-practical-data-analysis-steps/">Lesson 4: Practical Data Analysis Steps</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 governance security and observability</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-01-data-governance-metadata-and-lineage/">Lesson 1: Data Governance, Metadata and Lineage</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-02-data-quality-dimensions-and-compliance/">Lesson 2: Data Quality Dimensions and Compliance</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-03-securing-data-in-pipelines/">Lesson 3: Securing Data in Pipelines</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-04-monitoring-and-observability/">Lesson 4: Monitoring and Observability</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../../data-stores-and-pipelines/week-13-governance-security-and-observability/lesson-05-fintech-use-case-governance-security-monitoring/">Lesson 5: Fintech Use Case: Governance, Security and Monitoring</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Machine learning</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../">Overview</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" >Notes</a>
+    <ul class="current">
+                <li class="toctree-l2 current"><a class="reference internal current" href="#">The Simple Story</a>
+    <ul class="current">
+    <li class="toctree-l3"><a class="reference internal" href="#key-concepts">Key Concepts</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#the-whole-course-in-one-loop">The whole course in one loop</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#1-what-machine-learning-is">1. What machine learning is</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#2-fix-the-data-first">2. Fix the data first</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#3-classification-pick-the-category">3. Classification: pick the category</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#4-decision-trees-ask-questions-until-the-answer-is-clear">4. Decision trees: ask questions until the answer is clear</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#5-rule-based-classification-a-list-of-if-then-rules">5. Rule-based classification: a list of IF-THEN rules</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#6-k-nearest-neighbours-ask-the-neighbours">6. k-Nearest Neighbours: ask the neighbours</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#7-ensembles-ask-many-models-not-one">7. Ensembles: ask many models, not one</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#8-regression-predict-a-number">8. Regression: predict a number</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#9-clustering-find-the-groups-when-there-are-no-answers">9. Clustering: find the groups when there are no answers</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#10-k-means-the-simplest-way-to-cluster">10. K-means: the simplest way to cluster</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#11-hierarchical-clustering-build-the-whole-tree-then-cut-it">11. Hierarchical clustering: build the whole tree, then cut it</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#12-dbscan-and-birch-find-dense-regions-and-cluster-huge-data">12. DBSCAN and BIRCH: find dense regions, and cluster huge data</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#13-association-rules-what-is-bought-together">13. Association rules: what is bought together</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#glossary">Glossary</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 01 introduction to machine learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Lesson 1: Machine Learning Paradigms and Workflow</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 02 data preprocessing</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Lesson 1: Data Fundamentals and Preprocessing</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 03 introduction to classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Lesson 1: Classification Fundamentals and Model Evaluation</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 04 decision trees</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-04-decision-trees/lesson-01-decision-trees/">Lesson 1: Decision Trees</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 05 rule based classification</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-05-rule-based-classification/lesson-01-rule-based-classification/">Lesson 1: Rule-Based Classification</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 06 k nearest neighbours</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Lesson 1: k-Nearest Neighbours</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 07 ensemble learning</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-07-ensemble-learning/lesson-01-ensemble-learning/">Lesson 1: Ensemble Learning</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 08 regression</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-08-regression/lesson-01-linear-regression/">Lesson 1: Linear Regression</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 09 introduction to clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Lesson 1: Introduction to Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 10 k means clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-10-k-means-clustering/lesson-01-k-means-clustering/">Lesson 1: K-means Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 11 hierarchical clustering</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Lesson 1: Hierarchical Clustering</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 12 dbscan and birch</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Lesson 1: DBSCAN and BIRCH</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Week 13 association rule mining</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../week-13-association-rule-mining/lesson-01-association-rule-mining/">Lesson 1: Association Rule Mining</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../..">Learning Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Machine learning</li>
+          <li class="breadcrumb-item">Notes</li>
+      <li class="breadcrumb-item active">The Simple Story</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <p><a href="../../">Machine Learning</a> → Notes → The Simple Story</p>
+<hr />
+<h1 id="the-simple-story">The Simple Story<a class="headerlink" href="#the-simple-story" title="Permanent link">&para;</a></h1>
+<h2 id="key-concepts">Key Concepts<a class="headerlink" href="#key-concepts" title="Permanent link">&para;</a></h2>
+<h3 id="the-whole-course-in-one-loop">The whole course in one loop<a class="headerlink" href="#the-whole-course-in-one-loop" title="Permanent link">&para;</a></h3>
+<p>Machine learning is <strong>learning from past examples to handle new ones</strong>, and checking honestly that it works on data it has never seen.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Get good data"] --&gt; B["Learn from examples"]
+    B --&gt; C["Test on unseen data"]
+    C --&gt; D["Fix what is wrong"]
+    D --&gt; B</code></pre>
+<ul>
+<li>The running example: <strong>a bank deciding whether a customer will leave, default, or buy a product</strong>.</li>
+</ul>
+<hr />
+<h3 id="1-what-machine-learning-is">1. What machine learning is<a class="headerlink" href="#1-what-machine-learning-is" title="Permanent link">&para;</a></h3>
+<p>Instead of writing the rules by hand, you show the machine many examples and let it find the rules.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Machine learning"] --&gt; B["Supervised&lt;br/&gt;examples come with answers"]
+    A --&gt; C["Unsupervised&lt;br/&gt;no answers, find groups / patterns"]
+    A --&gt; D["Reinforcement&lt;br/&gt;learn from rewards and penalties"]
+    B --&gt; B1["Classification: pick a category"]
+    B --&gt; B2["Regression: predict a number"]
+    C --&gt; C1["Clustering"]
+    C --&gt; C2["Association rules"]</code></pre>
+<ul>
+<li><strong>Supervised</strong>: every training example has a <strong>label</strong> (the answer key). <em>Will this customer churn? yes/no</em> is classification. <em>What will this house cost?</em> is regression.</li>
+<li><strong>Unsupervised</strong>: no labels. You group customers by behaviour, or find items bought together.</li>
+<li>The <strong>ML lifecycle</strong>: define the problem → collect data → clean it → create features → train several models → evaluate → deploy → monitor and retrain.</li>
+<li>Data is split into <strong>train</strong> (learn), <strong>validation</strong> (tune) and <strong>test</strong> (final honest check).</li>
+</ul>
+<p><strong>Formulas and example</strong>
+- Split sizes: <code>train + validation + test = 100%</code> (common: 70 / 15 / 15).
+- <em>Example</em>: 1,000 labelled customers → 700 to learn, 150 to tune, 150 for the final honest check. The model never sees the last 150 until the end.</p>
+<p>Go deeper: <a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/">Week 1, Machine Learning Paradigms and Workflow</a></p>
+<hr />
+<h3 id="2-fix-the-data-first">2. Fix the data first<a class="headerlink" href="#2-fix-the-data-first" title="Permanent link">&para;</a></h3>
+<p>A model is only as good as its data: <strong>garbage in, garbage out</strong>. This is about 80% of the real work.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Raw, messy data"] --&gt; B["Clean"]
+    B --&gt; C["Integrate"]
+    C --&gt; D["Transform"]
+    D --&gt; E["Reduce"]
+    E --&gt; F["Model-ready data"]</code></pre>
+<ul>
+<li><strong>Clean</strong>: fill missing values <em>with a strategy</em> (group-by-and-impute, not blind averages; dropping rows is the last resort), remove duplicates, fix inconsistent entries (<code>M</code>, <code>m</code>, <code>Male</code>), handle outliers.</li>
+<li><strong>Outliers</strong>: cap the impossible ones (a heart rate of 20,000), transform the genuine ones (a CEO's salary).</li>
+<li><strong>Integrate</strong>: join data from several sources. The join keys must be reliable.</li>
+<li><strong>Transform</strong>: put features on a similar scale (min-max, z-score), and encode categories as numbers.</li>
+<li><strong>Reduce</strong>: drop useless or highly overlapping features; create better ones (<strong>feature engineering</strong>).</li>
+<li>There is no fixed order, but data must be clean before it reaches a model.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Outlier (box-plot / IQR rule): <code>IQR = Q3 − Q1</code>, upper fence = <code>Q3 + 1.5 × IQR</code>, lower fence = <code>Q1 − 1.5 × IQR</code>.
+- Min-max scaling: <code>v' = (v − min) / (max − min)</code> (gives 0 to 1). Z-score: <code>v' = (v − mean) / std_dev</code>.</p>
+<p><strong>Worked example</strong>
+- Incomes (lakh): 10, 20, 30, 40, 100 with <code>Q1 = 20</code>, <code>Q3 = 40</code> → <code>IQR = 20</code>, upper fence = <code>40 + 30 = 70</code> → <strong>100 is an outlier</strong>.
+- Min-max with <code>min = 10</code>, <code>max = 50</code>, value 30 → <code>(30 − 10) / (50 − 10) = 0.5</code>.
+- Z-score with <code>mean = 50</code>, <code>std_dev = 10</code>, value 70 → <code>(70 − 50) / 10 = 2.0</code> (two standard deviations above average).</p>
+<p>Go deeper: <a href="../../week-02-data-preprocessing/lesson-01-data-fundamentals-and-preprocessing/">Week 2, Data Fundamentals and Preprocessing</a></p>
+<hr />
+<h3 id="3-classification-pick-the-category">3. Classification: pick the category<a class="headerlink" href="#3-classification-pick-the-category" title="Permanent link">&para;</a></h3>
+<p>Learn a function <code>F</code> so that <code>F(X)</code> predicts the label <code>Y</code> for new data.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Labelled data (X, Y)"] --&gt; B["Split into train and test"]
+    B --&gt; C["Train on train set"]
+    C --&gt; D["Predict on test set"]
+    D --&gt; E["Compare with true labels"]
+    E --&gt; F["Good enough? Deploy"]</code></pre>
+<ul>
+<li>Test data must <strong>never</strong> be used for training. That would be cheating.</li>
+<li>The <strong>confusion matrix</strong> counts four outcomes: <strong>TP, TN, FP, FN</strong>. Every metric comes from these.</li>
+<li>Which metric to use depends on the cost of each mistake:<ul>
+<li><strong>Accuracy</strong>: how often it is right overall. Misleading when one class is rare.</li>
+<li><strong>Precision</strong>: of those I flagged, how many were right?</li>
+<li><strong>Recall</strong>: of the real ones, how many did I catch?</li>
+<li><strong>F1</strong>: balance of precision and recall. <strong>ROC AUC</strong>: separation across all thresholds.</li>
+</ul>
+</li>
+<li><strong>Underfitting</strong>: too simple, bad everywhere. <strong>Overfitting</strong>: memorised the training data, bad on new data. The goal is <strong>generalisation</strong>.</li>
+<li><strong>Logistic regression</strong> is called "regression" but outputs a <strong>probability</strong>, then a class using a threshold (e.g. 0.5).</li>
+<li>Don't pick the algorithm by eye. <strong>Fit several, compare the metrics, keep the best.</strong></li>
+<li>Practical fixes: <strong>stratified split</strong>, <strong>k-fold cross-validation</strong>, class weights or resampling for <strong>imbalanced</strong> data, <strong>regularisation</strong> (L1/L2) against overfitting, and <strong>retraining</strong> as data drifts.</li>
+</ul>
+<p><strong>Formulas</strong>
+- <code>Accuracy = (TP + TN) / (TP + TN + FP + FN)</code>
+- <code>Precision = TP / (TP + FP)</code>  ·  <code>Recall (TPR) = TP / (TP + FN)</code>  ·  <code>Specificity (TNR) = TN / (TN + FP)</code>
+- <code>F1 = 2 × Precision × Recall / (Precision + Recall)</code>  ·  <code>FPR = FP / (FP + TN) = 1 − Specificity</code>
+- Logistic regression: <code>p = e^z / (1 + e^z) = 1 / (1 + e^(−z))</code>, where <code>z = mx + c</code>; predict class 1 if <code>p ≥ 0.5</code>.
+- Regression errors: <code>MAE = (1/n) Σ|Y' − Y|</code>, <code>MSE = (1/n) Σ(Y' − Y)²</code>.</p>
+<p><strong>Worked example</strong> (fraud model, positive = fraud; <code>TP = 60</code>, <code>FN = 20</code>, <code>FP = 40</code>, <code>TN = 880</code>, total 1,000)
+- Accuracy = <code>(60 + 880) / 1000 = 94%</code>. It looks great, but only 8% of cases are fraud.
+- Precision = <code>60 / (60 + 40) = 60%</code>. Recall = <code>60 / (60 + 20) = 75%</code>.
+- F1 = <code>2 × 0.60 × 0.75 / (0.60 + 0.75) = 0.667</code>.
+- Specificity = <code>880 / 920 = 95.7%</code>, FPR = <code>40 / 920 = 4.3%</code>.
+- Logistic: <code>z = 2</code> → <code>p = 1 / (1 + e^(−2)) = 0.88</code> → class 1. <code>z = 0</code> → <code>p = 0.5</code> (on the boundary).</p>
+<p>Go deeper: <a href="../../week-03-introduction-to-classification/lesson-01-classification-fundamentals-and-model-evaluation/">Week 3, Classification Fundamentals and Model Evaluation</a></p>
+<hr />
+<h3 id="4-decision-trees-ask-questions-until-the-answer-is-clear">4. Decision trees: ask questions until the answer is clear<a class="headerlink" href="#4-decision-trees-ask-questions-until-the-answer-is-clear" title="Permanent link">&para;</a></h3>
+<p>A decision tree is a <strong>flowchart learned from data</strong>: it asks one question at a time (<em>is the customer salaried? is income above 10 lakh?</em>) until it reaches an answer.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Training data"] --&gt; B["Pick the best question (attribute)"]
+    B --&gt; C["Split the data"]
+    C --&gt; D{"Pure enough,&lt;br/&gt;or time to stop?"}
+    D --&gt;|"no"| B
+    D --&gt;|"yes"| E["Leaf = predicted class"]</code></pre>
+<ul>
+<li><strong>Parts</strong>: root (first question), internal nodes (other questions), branches (answers), leaves (class labels).</li>
+<li><strong>Building</strong> the tree is <em>induction</em>; <strong>using</strong> it to predict is <em>deduction</em>. Prediction is just one walk from root to leaf.</li>
+<li>It is a <strong>white box</strong>: the path explains the decision, and it needs little preprocessing.</li>
+<li><strong>Greedy</strong>: each step picks the best split <em>right now</em> and never goes back, so the tree is not guaranteed to be the best possible.</li>
+<li><strong>How to split</strong> depends on the attribute type: nominal and ordinal (multi-way or binary, but keep the order for ordinal), continuous (bins or a threshold like income &gt; 80K).</li>
+<li><strong>Which question first?</strong> The one that makes the child nodes <strong>purest</strong>. Impurity is measured by <strong>entropy</strong>, <strong>Gini</strong> or misclassification error (0 = pure). The tree picks the highest <strong>information gain</strong> or the lowest <strong>Gini split</strong>.</li>
+<li><strong>When to stop</strong>: the node is pure, no split helps, or we stop early on purpose (<strong>pre-pruning</strong>: minimum samples, maximum depth, minimum improvement).</li>
+<li>A tree grown too deep <strong>overfits</strong> (memorises noise, high variance); one too shallow <strong>underfits</strong> (high bias). Aim for the sweet spot.</li>
+<li>Strengths: cheap to build, very fast to predict, easy to explain, accuracy comparable to other classifiers.</li>
+</ul>
+<p><strong>Formulas</strong> (<code>p_i</code> = share of class <code>i</code> in the node)
+- <code>Entropy = − Σ p_i · log₂(p_i)</code>  ·  <code>Gini = 1 − Σ p_i²</code>  ·  <code>Error = 1 − max(p_i)</code>
+- <code>Information gain = Entropy(parent) − Σ (n_child / n_parent) · Entropy(child)</code> (higher is better)
+- <code>Gini split = Σ (n_child / n_parent) · Gini(child)</code> (lower is better)</p>
+<p><strong>Worked example</strong> (parent: 6 of C1 and 6 of C2; split into Node 1 = 5 C1 + 2 C2 and Node 2 = 1 C1 + 4 C2)
+- Parent Gini = <code>1 − 0.5² − 0.5² = 0.5</code> (maximum impurity); parent entropy = <code>1</code>.
+- Gini(Node 1) = <code>1 − (5/7)² − (2/7)² = 0.408</code>; Gini(Node 2) = <code>1 − (1/5)² − (4/5)² = 0.32</code>.
+- Gini split = <code>(7/12)(0.408) + (5/12)(0.32) = 0.371</code>, which is lower than 0.5, so the split helps.
+- Entropy(Node 1) = <code>0.863</code>, Entropy(Node 2) = <code>0.722</code> → weighted = <code>0.804</code> → <strong>information gain = 1 − 0.804 = 0.196</strong>.
+- A 3-vs-7 node: <code>p = 0.3, 0.7</code> → entropy = <code>−(0.3 log₂0.3 + 0.7 log₂0.7) = 0.88</code>.</p>
+<p>Go deeper: <a href="../../week-04-decision-trees/lesson-01-decision-trees/">Week 4, Decision Trees</a></p>
+<hr />
+<h3 id="5-rule-based-classification-a-list-of-if-then-rules">5. Rule-based classification: a list of IF-THEN rules<a class="headerlink" href="#5-rule-based-classification-a-list-of-if-then-rules" title="Permanent link">&para;</a></h3>
+<p>Instead of a tree, the model is a <strong>set of rules</strong> such as <code>IF age = youth AND student = yes THEN buys = yes</code>.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Get rules"] --&gt; B["Indirect: build a tree,&lt;br/&gt;one rule per leaf"]
+    A --&gt; C["Direct: sequential covering&lt;br/&gt;learn a rule, remove what it covers, repeat"]
+    B --&gt; D["Simplify, order, add default rule"]
+    C --&gt; D</code></pre>
+<ul>
+<li>A rule has an <strong>antecedent</strong> (the <code>IF</code>, conditions joined by AND) and a <strong>consequent</strong> (the predicted class). When the <code>IF</code> is true, the rule <strong>fires</strong>.</li>
+<li>Judge a rule with <strong>coverage</strong> (how often it fires) and <strong>accuracy</strong> (how often it is right when it fires).</li>
+<li>Rules from a tree are <strong>mutually exclusive</strong> (one fires) and <strong>exhaustive</strong> (at least one fires). <strong>Simplifying</strong> them makes them faster but breaks both.</li>
+<li>Fix <strong>conflicts</strong> by ordering the rules (by size, quality, or the most important class first). Fix <strong>gaps</strong> with a <strong>default rule</strong> at the end.</li>
+<li>The <strong>direct method</strong> starts with a broad rule and adds conditions until it is accurate, removes the covered records, then repeats (CN2, RIPPER).</li>
+<li>Strengths: easy to read and explain, fast, accuracy comparable to other classifiers.</li>
+</ul>
+<p><strong>Formulas</strong>
+- <code>Coverage = n_covers / |D|</code>  ·  <code>Accuracy = n_correct / n_covers</code>
+- <code>FOIL gain = p1 × ( log₂( p1 / (p1 + n1) ) − log₂( p0 / (p0 + n0) ) )</code> (<code>p, n</code> = positive / negative records covered, before (0) and after (1) adding a condition).</p>
+<p><strong>Worked example</strong> (14 records, rule <code>IF age = youth THEN buys = yes</code>)
+- Fires for 5 of 14 → coverage = <code>5/14 = 35.7%</code>. Of those 5, only 2 are <em>yes</em> → accuracy = <code>2/5 = 40%</code> (a poor rule).
+- FOIL, an illustration: before a condition <code>p0 = 4, n0 = 4</code>; after adding it <code>p1 = 3, n1 = 0</code> → gain = <code>3 × (log₂(3/3) − log₂(4/8)) = 3 × (0 + 1) = 3</code> (positive: keep the condition).
+- A tree with 5 leaves gives <strong>5 rules</strong> (one per root-to-leaf path).</p>
+<p>Go deeper: <a href="../../week-05-rule-based-classification/lesson-01-rule-based-classification/">Week 5, Rule-Based Classification</a></p>
+<hr />
+<h3 id="6-k-nearest-neighbours-ask-the-neighbours">6. k-Nearest Neighbours: ask the neighbours<a class="headerlink" href="#6-k-nearest-neighbours-ask-the-neighbours" title="Permanent link">&para;</a></h3>
+<p>Trees and rules are <strong>eager</strong>: they build a model first. kNN is <strong>lazy</strong>: it builds nothing, keeps the data, and decides only when a new record arrives.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["New record"] --&gt; B["Measure distance&lt;br/&gt;to every stored record"]
+    B --&gt; C["Take the k closest"]
+    C --&gt; D["Majority vote → class"]</code></pre>
+<ul>
+<li><strong>Idea</strong>: records that are close to each other probably share a class (<em>birds of a feather flock together</em>).</li>
+<li><strong>Distance</strong>: Euclidean for numbers, Hamming (count of differing attributes) for categories.</li>
+<li><strong>Scale first</strong>: otherwise the feature with the biggest numbers decides everything (min-max or z-score).</li>
+<li><strong>Choosing k</strong>: k = 1 overfits (noisy, jagged boundary), k = all always predicts the majority class. Pick k by trial with cross-validation. Distance-weighted votes help break ties.</li>
+<li><strong>Weak spots</strong>: slow at prediction time, struggles with many features (curse of dimensionality), hard to explain. Reduce features first.</li>
+<li><strong>Strengths</strong>: simple, no training, very flexible non-linear boundaries.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Euclidean: <code>d = √( (x₂ − x₁)² + (y₂ − y₁)² )</code> (add one squared term per extra feature). Hamming = number of attributes that differ.
+- Min-max: <code>x' = (x − x_min) / (x_max − x_min)</code>  ·  Z-score: <code>x' = (x − mean) / std_dev</code>.</p>
+<p><strong>Worked example</strong>
+- Distance between <code>(1, 2)</code> and <code>(4, 6)</code> = <code>√(3² + 4²) = √25 = 5</code>.
+- Why scale: height (1.7 m vs 1.8 m) differs by 0.1 while income (₹30,000 vs ₹32,000) differs by 2,000, so income would decide everything. After min-max scaling both are between 0 and 1.
+- Voting with <code>k = 3</code>: neighbours are <em>yes, yes, no</em> → predict <strong>yes</strong>. With <code>k = 1</code> only the closest decides (jagged, overfits); with <code>k = n</code> every test record gets the <strong>majority class</strong>.</p>
+<p>Go deeper: <a href="../../week-06-k-nearest-neighbours/lesson-01-k-nearest-neighbours/">Week 6, k-Nearest Neighbours</a></p>
+<hr />
+<h3 id="7-ensembles-ask-many-models-not-one">7. Ensembles: ask many models, not one<a class="headerlink" href="#7-ensembles-ask-many-models-not-one" title="Permanent link">&para;</a></h3>
+<p>One model can be wrong in its own way. An <strong>ensemble</strong> trains <strong>many models</strong> and <strong>combines</strong> their answers (<em>ask several doctors</em>).</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Many models, combined"] --&gt; B["Bagging&lt;br/&gt;parallel, equal votes&lt;br/&gt;cuts overfitting (variance)"]
+    A --&gt; C["Boosting&lt;br/&gt;a chain, weighted votes&lt;br/&gt;cuts underfitting (bias)"]
+    B --&gt; B1["Random forest"]
+    C --&gt; C1["AdaBoost"]</code></pre>
+<ul>
+<li>Every ensemble answers three questions: <strong>which algorithm</strong>, <strong>what architecture</strong> (parallel or sequential), <strong>how to combine</strong> (vote, average, weighted).</li>
+<li><strong>Bagging</strong>: give each tree a random <strong>bootstrap</strong> sample (with replacement), train them independently, take a <strong>majority vote</strong>. No tree sees all the data, so none memorises it.</li>
+<li><strong>Random forest</strong> = bagging + a <strong>random subset of features</strong>, so the trees stop copying each other. Strong and robust, but memory-heavy and hard to interpret.</li>
+<li><strong>Boosting</strong>: start with <strong>weak</strong> models (decision stumps, depth 1). Each new model focuses on the samples the last one got wrong, and better models get a bigger say. <strong>AdaBoost</strong> is the basic version.</li>
+<li>Bagging can mix model types; <strong>random forest</strong> is bagging where <strong>every</strong> model is a tree. Boosting libraries (<strong>XGBoost</strong>, <strong>LightGBM</strong>, <strong>CatBoost</strong>) use trees by default, and XGBoost adds <strong>regularisation</strong> to curb overfitting.</li>
+<li>Neither is always better: compare them on your own data (on imbalanced data, look at precision, recall and F1, not accuracy).</li>
+</ul>
+<p><strong>Formulas</strong>
+- Bootstrap bag: sample <code>n</code> records <strong>with replacement</strong>; about <code>1 − (1 − 1/n)ⁿ → 1 − 1/e ≈ 63.2%</code> of the distinct records appear in a bag.
+- Bagging / random forest: <strong>majority vote</strong> (or average for numbers). Boosting: <strong>weighted vote</strong>.
+- Total error = <code>bias² + variance + irreducible error</code>.
+- AdaBoost, standard form: <code>ε = Σ weights of the misclassified samples</code>, model weight <code>α = ½ · ln((1 − ε) / ε)</code>, then wrong samples <code>w ← w · e^α</code>, right ones <code>w ← w · e^(−α)</code>, and renormalise so the weights sum to 1.</p>
+<p><strong>Worked example</strong>
+- <em>Bagging vote</em>: 5 trees say <em>yes, yes, no, yes, no</em> → 3 vs 2 → <strong>yes</strong>.
+- <em>AdaBoost round 1</em> (10 samples, each starts at weight <code>0.1</code>; M1 gets 2 wrong): <code>ε = 0.2</code>, <code>α = ½ ln(0.8 / 0.2) = 0.693</code>.
+    - Wrong ones: <code>0.1 × e^0.693 = 0.2</code>. Right ones: <code>0.1 × e^(−0.693) = 0.05</code>. Total = <code>2(0.2) + 8(0.05) = 0.8</code>.
+    - Renormalised: wrong ones <code>0.2 / 0.8 = 0.25</code> each (together <strong>half</strong> of all weight), right ones <code>0.0625</code> each. M2 now concentrates on M1's mistakes.</p>
+<p>Go deeper: <a href="../../week-07-ensemble-learning/lesson-01-ensemble-learning/">Week 7, Ensemble Learning</a></p>
+<hr />
+<h3 id="8-regression-predict-a-number">8. Regression: predict a number<a class="headerlink" href="#8-regression-predict-a-number" title="Permanent link">&para;</a></h3>
+<p>Classification picks a category. <strong>Regression predicts a number</strong>: <em>how much profit will this startup make? what will this flat cost?</em></p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Pick a line&lt;br/&gt;y = θ0 + θ1·x"] --&gt; B["Measure the error&lt;br/&gt;(cost function)"]
+    B --&gt; C["Nudge θ0, θ1 downhill&lt;br/&gt;(gradient descent)"]
+    C --&gt; D{"Error stopped&lt;br/&gt;shrinking?"}
+    D --&gt;|"no"| B
+    D --&gt;|"yes"| E["Best-fit line"]</code></pre>
+<ul>
+<li>The model is a <strong>line</strong> (one feature) or a <strong>plane</strong> (many features). The numbers it learns are the <strong>intercept</strong> and the <strong>coefficients</strong> (weights). A bigger coefficient means the feature matters more, once features are scaled.</li>
+<li><strong>Error</strong>: for each point, predicted minus actual (the <strong>residual</strong>). Add up the <strong>squared</strong> errors and average them to get the <strong>cost</strong> (mean squared error). Squaring stops + and − errors cancelling, punishes big misses, and is smooth to optimise.</li>
+<li><strong>Gradient descent</strong>: like walking downhill in fog. Check the slope, take a small step down, repeat until you reach the bottom of the bowl. The <strong>learning rate</strong> is the step size: too small is slow, too big overshoots.</li>
+<li><strong>Before fitting</strong>: encode categories, scale features, and avoid features that strongly overlap with each other. The assumptions are <strong>linearity, independence, constant spread of residuals and no multicollinearity</strong>.</li>
+<li><strong>How good is it?</strong> MAE, MSE and RMSE (smaller is better, but no fixed threshold) and <strong>R²</strong> (the share of variation explained, higher is better).</li>
+</ul>
+<p><strong>Formulas</strong>
+- Model: <code>h(x) = θ0 + θ1·x</code> (many features: <code>θ0 + θ1·x1 + θ2·x2 + …</code>).
+- Cost: <code>J(θ0, θ1) = (1 / 2m) Σ ( h(x) − y )²</code>.
+- Gradient descent: <code>θj := θj − α · ∂J/∂θj</code>, with <code>∂J/∂θ0 = (1/m) Σ (h(x) − y)</code> and <code>∂J/∂θ1 = (1/m) Σ (h(x) − y) · x</code> (update both together).
+- <code>MAE = (1/n) Σ|y − ŷ|</code>, <code>MSE = (1/n) Σ(y − ŷ)²</code>, <code>RMSE = √MSE</code>, <code>R² = 1 − SS_res / SS_tot</code>.</p>
+<p><strong>Worked example</strong> (data <code>(1, 2)</code>, <code>(2, 4)</code>, <code>(3, 6)</code>; start <code>θ0 = 0</code>, <code>θ1 = 1</code>; <code>α = 0.1</code>)
+1. Predictions <code>1, 2, 3</code>; errors <code>h − y = −1, −2, −3</code>. Cost <code>J = (1/6)(1 + 4 + 9) = 2.33</code>.
+2. <code>∂J/∂θ0 = (1/3)(−6) = −2</code>; <code>∂J/∂θ1 = (1/3)(−1·1 − 2·2 − 3·3) = −4.67</code>.
+3. Update: <code>θ0 = 0 − 0.1(−2) = 0.2</code>; <code>θ1 = 1 − 0.1(−4.67) = 1.467</code>.
+4. New predictions <code>1.67, 3.13, 4.60</code>; new cost <code>J = 0.47</code>. <strong>The cost dropped from 2.33 to 0.47</strong>; repeat until it stops shrinking (the best line is <code>θ0 = 0</code>, <code>θ1 = 2</code>).
+5. With the step-4 model: <code>SS_res = 2.82</code>, <code>SS_tot = (2−4)² + 0 + (6−4)² = 8</code> → <code>R² = 1 − 2.82 / 8 = 0.65</code>.
+- With the starting line (errors 1, 2, 3): <code>MAE = 2</code>, <code>MSE = 14/3 = 4.67</code>, <code>RMSE = 2.16</code>.</p>
+<p>Go deeper: <a href="../../week-08-regression/lesson-01-linear-regression/">Week 8, Linear Regression</a></p>
+<hr />
+<h3 id="9-clustering-find-the-groups-when-there-are-no-answers">9. Clustering: find the groups when there are no answers<a class="headerlink" href="#9-clustering-find-the-groups-when-there-are-no-answers" title="Permanent link">&para;</a></h3>
+<p>So far every example had an answer key. In <strong>clustering</strong> there is <strong>no label</strong>: the algorithm just finds <strong>groups of similar points</strong>.</p>
+<pre class="mermaid-diagram"><code>flowchart LR
+    A["Unlabelled data"] --&gt; B["Scale the features"]
+    B --&gt; C["Measure distance&lt;br/&gt;between points"]
+    C --&gt; D["Group nearby points"]
+    D --&gt; E["Judge the groups&lt;br/&gt;(silhouette and others)"]</code></pre>
+<ul>
+<li><strong>Goal</strong>: points <strong>in</strong> a cluster are very alike; points in <strong>different</strong> clusters are very different. <em>Mall example: bargain shoppers (many cheap items) vs luxury buyers (one very expensive item).</em></li>
+<li><strong>Similarity is a choice</strong>: the same students group differently by department, gender or hostel. The same data can show 2, 4 or 6 clusters depending on how closely you look.</li>
+<li><strong>Ways to cluster</strong>: <strong>hard</strong> (one cluster per point) vs <strong>soft</strong> (a point can partly belong to several); <strong>flat</strong> (k-means) vs <strong>hierarchical</strong> (a tree called a dendrogram).</li>
+<li><strong>Shapes of clusters</strong>: centre-based (round, like k-means), connected chains, or dense regions (DBSCAN, any shape).</li>
+<li><strong>Distance</strong>: Euclidean (straight line), Manhattan (city blocks), cosine (angle, used for text). <strong>Scale first</strong>, otherwise big numbers dominate.</li>
+<li><strong>No best algorithm</strong>: try several and compare with the <strong>silhouette score</strong> (higher is better), Davies-Bouldin (lower is better) or Calinski-Harabasz (higher is better).</li>
+<li><strong>Watch out for</strong>: huge data (distances between every pair), many features, and clusters that <strong>drift</strong> over time.</li>
+<li>Uses: customer segmentation, grouping documents, recommendations, creating labels for other models.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Euclidean <code>√Σ(aᵢ − bᵢ)²</code>  ·  Manhattan <code>Σ|aᵢ − bᵢ|</code>  ·  Cosine similarity <code>= (A·B) / (‖A‖ ‖B‖)</code>, cosine distance <code>= 1 − similarity</code>.
+- Silhouette of one point: <code>s = (b − a) / max(a, b)</code>, <code>a</code> = mean distance to its own cluster, <code>b</code> = mean distance to the nearest other cluster. Range −1 to +1.</p>
+<p><strong>Worked example</strong>
+- Points <code>(1, 2)</code> and <code>(4, 6)</code>: Euclidean <code>= √(9 + 16) = 5</code>; Manhattan <code>= 3 + 4 = 7</code>.
+- Vectors <code>(1, 0)</code> and <code>(1, 1)</code>: cosine similarity <code>= 1 / (1 × √2) = 0.71</code>, distance <code>= 0.29</code>. Same direction → similarity 1.
+- Silhouette: <code>a = 2</code>, <code>b = 6</code> → <code>s = (6 − 2) / 6 = 0.67</code> (well separated). If <code>a = 5</code>, <code>b = 4</code> → <code>s = −0.2</code> (probably in the wrong cluster).</p>
+<p>Go deeper: <a href="../../week-09-introduction-to-clustering/lesson-01-introduction-to-clustering/">Week 9, Introduction to Clustering</a></p>
+<hr />
+<h3 id="10-k-means-the-simplest-way-to-cluster">10. K-means: the simplest way to cluster<a class="headerlink" href="#10-k-means-the-simplest-way-to-cluster" title="Permanent link">&para;</a></h3>
+<p>You choose <strong>k</strong>. K-means places <strong>k centres</strong>, then repeats two moves until nothing changes.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Drop k centroids at random"] --&gt; B["Every point joins its&lt;br/&gt;nearest centroid"]
+    B --&gt; C["Move each centroid to the&lt;br/&gt;average of its points"]
+    C --&gt; D{"Anything changed?"}
+    D --&gt;|"yes"| B
+    D --&gt;|"no"| E["Done"]</code></pre>
+<ul>
+<li><strong>What it minimises</strong>: the <strong>sum of squared distances</strong> from each point to its centroid (SSE). Each round the SSE can only go down or stay the same, so it <strong>always stops</strong>.</li>
+<li><strong>But</strong> it is greedy, so it may stop at a <strong>mediocre</strong> answer that depends on the random start, and it <strong>never warns you</strong>.</li>
+<li><strong>Fixes</strong>: run it many times and keep the lowest SSE, or use <strong>k-means++</strong> to spread the starting centroids out.</li>
+<li><strong>Weak spots</strong>: you must pick <strong>k</strong>; it likes <strong>round, similar-sized, similar-density</strong> clusters; <strong>outliers</strong> drag centroids; empty clusters can appear. A bigger <code>k</code> plus <strong>merging</strong> afterwards can rescue odd shapes.</li>
+<li><strong>Good habits</strong>: <strong>scale</strong> the features, remove outliers, choose <code>k</code> with the elbow method or the silhouette score, and ask a <strong>domain expert</strong> whether the clusters make sense.</li>
+<li>Fast (cost grows linearly with the number of points), simple, and a sensible first clustering to try.</li>
+<li><strong>Choosing <code>k</code></strong>: plot the SSE for <code>k = 1…10</code> and take the <strong>elbow</strong>, and/or take the <code>k</code> with the best <strong>silhouette score</strong>. If the plot shows the groups <strong>mixing</strong>, k-means is a poor fit whatever <code>k</code> you pick (try DBSCAN for odd shapes, a Gaussian mixture for overlap).</li>
+</ul>
+<p><strong>Formulas</strong>
+- Assignment: join the centroid with the smallest <code>‖x − μᵢ‖</code>. Update: <code>μᵢ = (sum of the points in cluster i) / (number of points)</code>.
+- <code>SSE = Σᵢ Σ_{x in cluster i} ‖x − μᵢ‖²</code> (always falls or stays the same).
+- Cost: <code>O(I · K · N · D)</code> (iterations × clusters × points × dimensions).
+- Silhouette <code>s = (b − a) / max(a, b)</code>; pick the <code>k</code> with the highest score, or the elbow of SSE against <code>k</code>.</p>
+<p><strong>Worked example</strong> (1-D points <code>1, 2, 6, 7</code>; <code>k = 2</code>; bad start <code>μ1 = 1</code>, <code>μ2 = 2</code>)
+1. Assign: 1 → C1 (distance 0 vs 1); 2 → C2 (distance 0 vs 1); 6 and 7 → C2 (much nearer 2 than 1).
+2. Update: <code>μ1 = 1</code>, <code>μ2 = (2 + 6 + 7) / 3 = 5</code>. SSE = <code>0 + (9 + 1 + 4) = 14</code>.
+3. Assign again: 1 → C1 (0 vs 4), <strong>2 → C1</strong> (1 vs 3), 6, 7 → C2. Update: <code>μ1 = 1.5</code>, <code>μ2 = 6.5</code>. SSE = <code>0.25 × 4 = 1.0</code>.
+4. Assign again: nothing moves → <strong>converged</strong>. SSE went <code>14 → 1</code>.</p>
+<p>Go deeper: <a href="../../week-10-k-means-clustering/lesson-01-k-means-clustering/">Week 10, K-means Clustering</a></p>
+<hr />
+<h3 id="11-hierarchical-clustering-build-the-whole-tree-then-cut-it">11. Hierarchical clustering: build the whole tree, then cut it<a class="headerlink" href="#11-hierarchical-clustering-build-the-whole-tree-then-cut-it" title="Permanent link">&para;</a></h3>
+<p>No <code>k</code> needed up front. Build a <strong>tree of nested clusters</strong> (a dendrogram), then <strong>cut it</strong> at the level you want (<em>Earth → continents → countries → states</em>).</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Hierarchical clustering"] --&gt; B["Agglomerative (bottom-up)&lt;br/&gt;every point alone, keep merging&lt;br/&gt;the two closest clusters"]
+    A --&gt; C["Divisive (top-down)&lt;br/&gt;one big cluster, keep splitting&lt;br/&gt;(bisecting k-means)"]
+    B --&gt; D["Dendrogram"]
+    C --&gt; D
+    D --&gt; E["Cut at a big vertical gap&lt;br/&gt;= number of clusters"]</code></pre>
+<ul>
+<li><strong>Dendrogram</strong>: leaves are the points; the height of a merge shows how <strong>different</strong> the merged groups were. Low merge = similar, high merge = dissimilar.</li>
+<li><strong>Bisecting k-means</strong>: split the cluster with the <strong>highest SSE</strong> in two using k-means, again and again. It is <strong>greedy</strong>: a split can never be undone.</li>
+<li><strong>Agglomerative</strong> needs a <strong>proximity matrix</strong> (distance between every pair) and a rule for the distance between two <em>clusters</em>, the <strong>linkage</strong>:<ul>
+<li><strong>Single</strong>: closest pair (finds odd shapes, but chains and hates noise).</li>
+<li><strong>Complete</strong>: farthest pair (compact clusters, less noise-sensitive).</li>
+<li><strong>Average</strong>: mean of all pairs. <strong>Ward</strong>: merge the pair that raises SSE the least.</li>
+</ul>
+</li>
+<li><strong>Choosing the number of clusters</strong>: cut through the <strong>longest vertical gap</strong>, then cross-check with the <strong>silhouette score</strong> and the elbow method.</li>
+<li><strong>Costs</strong>: at least <code>n²</code> time and memory, so it <strong>does not scale</strong> to huge data. <strong>Scale</strong> the features first and watch outliers.</li>
+<li><em>Running example</em>: group shoppers on <strong>recency, frequency and spend</strong> (RFM) and cut the dendrogram into 4 customer segments.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Distance between clusters A and B: <strong>single</strong> <code>= min d(a, b)</code>, <strong>complete</strong> <code>= max d(a, b)</code>, <strong>average</strong> <code>= mean of all d(a, b)</code>, <strong>Ward</strong> <code>=</code> the rise in SSE if merged.
+- Complexity: agglomerative <code>O(n² log n)</code> with a heap (at least <code>n²</code> memory; <code>O(n³)</code> naively); bisecting k-means about <code>I · N · D · log K</code>.
+- Cut the dendrogram inside the <strong>largest vertical gap</strong>; the number of vertical lines the cut crosses is <code>k</code>.</p>
+<p><strong>Worked example</strong> (1-D points <code>A = 1</code>, <code>B = 2</code>, <code>C = 6</code>, <code>D = 7</code>, <code>E = 15</code>; single linkage)
+1. Merges at height 1: <strong>A + B</strong>, and <strong>C + D</strong>.
+2. <code>AB</code> to <code>CD</code>: closest pair <code>2 → 6</code> = <strong>4</strong> → merge at height 4. (Complete linkage would give <code>7 − 1 = 6</code>.)
+3. <code>E</code> to <code>ABCD</code>: closest pair <code>7 → 15</code> = <strong>8</strong> → merge at height 8.
+4. Merge heights <code>1, 1, 4, 8</code>. The biggest jump is <code>4 → 8</code>, so cut between them: <strong>2 clusters</strong> <code>{A, B, C, D}</code> and <code>{E}</code>.</p>
+<p>Go deeper: <a href="../../week-11-hierarchical-clustering/lesson-01-hierarchical-clustering/">Week 11, Hierarchical Clustering</a></p>
+<hr />
+<h3 id="12-dbscan-and-birch-find-dense-regions-and-cluster-huge-data">12. DBSCAN and BIRCH: find dense regions, and cluster huge data<a class="headerlink" href="#12-dbscan-and-birch-find-dense-regions-and-cluster-huge-data" title="Permanent link">&para;</a></h3>
+<p><strong>DBSCAN</strong> groups points by <strong>density</strong>, not by centres: a cluster is a crowded region separated from other clusters by an empty gap, so it finds <strong>any shape</strong>, labels <strong>noise</strong>, and needs <strong>no <code>k</code></strong>.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["A point + radius eps"] --&gt; B{"At least minPts points inside?"}
+    B --&gt;|"yes"| C["Core point: grows a cluster"]
+    B --&gt;|"no"| D{"Is a core point within eps?"}
+    D --&gt;|"yes"| E["Border point: joins the cluster, cannot grow it"]
+    D --&gt;|"no"| F["Noise (label -1)"]</code></pre>
+<ul>
+<li>Two settings: <strong><code>eps</code></strong> (neighbourhood radius) and <strong><code>minPts</code></strong> (points needed to call a place dense). Start with <code>minPts ≥ d + 1</code>; read <code>eps</code> off the <strong>elbow of the k-distance plot</strong>. <strong>Scale</strong> the features first.</li>
+<li>A cluster = a core point plus everything <strong>density-reachable</strong> from it (a chain of core points). Two border points on opposite sides are <strong>density-connected</strong> through a core point.</li>
+<li>Weak spot: <strong>one <code>eps</code> for all</strong>, so clusters of very different density do not all work. Plain cost about <code>n²</code>.</li>
+<li><strong>BIRCH</strong> is for data too big for memory: <strong>scan once → summarise → cluster the summary → one more pass to assign points</strong>. It stores each tight mini-cluster as a <strong>clustering feature</strong> <code>CF = (N, LS, SS)</code> inside a <strong>CF tree</strong> (controlled by the <strong>branching factor</strong> and <strong>threshold</strong>). It is fast but sensitive to the <strong>order</strong> of points and favours <strong>round</strong> clusters.</li>
+</ul>
+<p><strong>Formulas</strong>
+- Core test: <code>|{ points within eps of p }| ≥ minPts</code> (the point counts itself).
+- <code>CF = (N, LS, SS)</code>: <code>N</code> = points, <code>LS = Σ x</code> (vector), <code>SS = Σ x²</code> (one number). Additive: <code>CF₁ + CF₂ = (N₁ + N₂, LS₁ + LS₂, SS₁ + SS₂)</code>.
+- Centroid <code>= LS / N</code>. Radius <code>R = √( SS/N − ‖LS/N‖² )</code>. Diameter <code>D = √( (2·N·SS − 2‖LS‖²) / (N(N − 1)) )</code>.</p>
+<p><strong>Worked example 1: DBSCAN</strong> (1-D points <code>1, 2, 3, 4, 8, 9, 20</code>; <code>eps = 1.5</code>)
+- With <code>minPts = 3</code>: <code>2</code> has neighbours <code>{1, 2, 3}</code> → core; <code>3</code> has <code>{2, 3, 4}</code> → core. <code>1</code> and <code>4</code> have only 2 but sit next to a core → <strong>border</strong>. <code>8</code>, <code>9</code>, <code>20</code> → <strong>noise</strong>. One cluster <code>{1, 2, 3, 4}</code>.
+- With <code>minPts = 2</code>: <code>8</code> and <code>9</code> now each have 2 (themselves and each other) → core → a <strong>second cluster</strong> <code>{8, 9}</code>; only <code>20</code> is noise. A smaller <code>minPts</code> finds more clusters and less noise.</p>
+<p><strong>Worked example 2: BIRCH clustering feature</strong>
+- Points <code>(2, 5), (3, 2), (4, 4)</code>: <code>N = 3</code>, <code>LS = (9, 11)</code>, <code>SS = 4 + 25 + 9 + 4 + 16 + 16 = 74</code> → <code>CF = (3, (9, 11), 74)</code>. Centroid <code>= (3, 3.67)</code>.
+- Add a new point <code>(1, 1)</code> (<code>CF = (1, (1, 1), 2)</code>): merged <code>CF = (4, (10, 12), 76)</code>, centroid <code>(2.5, 3)</code>. No raw points needed.
+- 1-D <code>1, 2, 3</code>: <code>N = 3</code>, <code>LS = 6</code>, <code>SS = 14</code>, centroid <code>2</code>, <code>R = √(14/3 − 4) = 0.82</code>.
+- Memory: a mini-cluster in 10 dimensions is always just <code>1 + 10 + 1 = 12</code> numbers, however many points it holds.</p>
+<p>Go deeper: <a href="../../week-12-dbscan-and-birch/lesson-01-dbscan-and-birch/">Week 12, DBSCAN and BIRCH</a></p>
+<hr />
+<h3 id="13-association-rules-what-is-bought-together">13. Association rules: what is bought together<a class="headerlink" href="#13-association-rules-what-is-bought-together" title="Permanent link">&para;</a></h3>
+<p>No labels and no groups this time: find <strong>items that frequently occur together</strong> in baskets, written as rules <code>X → Y</code> (<em>bread → milk</em>). This is <strong>association, not causation</strong>.</p>
+<pre class="mermaid-diagram"><code>flowchart TD
+    A["Transaction log"] --&gt; B["Find frequent itemsets (Apriori)"]
+    B --&gt; C["Make rules X → Y from them"]
+    C --&gt; D["Keep rules with enough support, confidence and lift &gt; 1"]
+    D --&gt; E["Shelf layout, bundles, recommendations"]</code></pre>
+<ul>
+<li><strong>Apriori principle</strong>: if an itemset is <strong>infrequent</strong>, every bigger itemset containing it is infrequent too, so it is <strong>pruned without counting</strong>.</li>
+<li>Loop: count single items → keep the frequent ones → build pairs only from those → count, keep frequent → triples … until nothing new is frequent. Then build rules and keep the confident ones.</li>
+<li>Weak spots: many passes over the data, and a <strong>low <code>minsup</code></strong> makes the candidates explode (FP-growth is the faster alternative).</li>
+<li>Clean the data first: group by transaction, drop duplicates and returns, normalise names, one-hot encode.</li>
+</ul>
+<p><strong>Formulas</strong>
+- <code>Support(X → Y) = σ(X ∪ Y) / N</code>
+- <code>Confidence(X → Y) = σ(X ∪ Y) / σ(X)</code>
+- <code>Lift(X → Y) = Confidence(X → Y) / Support(Y)</code>  (<code>&gt; 1</code> positive, <code>= 1</code> independent, <code>&lt; 1</code> negative)
+- Anti-monotone: <code>X ⊆ Y ⟹ support(X) ≥ support(Y)</code>. With <code>d</code> items: <code>2^d</code> itemsets and <code>3^d − 2^(d+1) + 1</code> rules (<code>d = 6</code> → 64 and 602).
+- <code>conf(ABC → D) ≥ conf(AB → CD) ≥ conf(A → BCD)</code>.</p>
+<p><strong>Worked example 1: support, confidence, lift</strong> (1,000 transactions: 200 contain bread, 300 contain milk, 120 contain both)
+- Support = <code>120 / 1000 = 12%</code>. Confidence(bread → milk) = <code>120 / 200 = 60%</code>.
+- Support(milk) = <code>300 / 1000 = 0.30</code> → Lift = <code>0.60 / 0.30 = 2.0</code>: bread buyers are <strong>twice as likely</strong> to buy milk.</p>
+<p><strong>Worked example 2: Apriori</strong> (<code>minsup count = 2</code>, <code>minconf = 75%</code>; <code>T1 = {A,B,C}</code>, <code>T2 = {A,C}</code>, <code>T3 = {A,D}</code>, <code>T4 = {B,E,F}</code>)
+1. Singles: <code>A = 3, B = 2, C = 2, D = 1, E = 1, F = 1</code> → frequent <code>{A}, {B}, {C}</code>.
+2. Pairs: <code>AB = 1, AC = 2, BC = 1</code> → frequent <code>{A, C}</code> only. Triples: none → stop.
+3. Rules from <code>{A, C}</code> (support <code>2/4 = 50%</code>): <code>A → C</code> has confidence <code>2/3 = 67%</code> (<strong>rejected</strong>); <code>C → A</code> has <code>2/2 = 100%</code> (<strong>kept</strong>).</p>
+<p>Go deeper: <a href="../../week-13-association-rule-mining/lesson-01-association-rule-mining/">Week 13, Association Rule Mining</a></p>
+<hr />
+<h3 id="glossary">Glossary<a class="headerlink" href="#glossary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Plain meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature / attribute</td>
+<td>One column of input data</td>
+</tr>
+<tr>
+<td>Label / target</td>
+<td>The answer the model should predict</td>
+</tr>
+<tr>
+<td>Supervised</td>
+<td>Learning from examples that have answers</td>
+</tr>
+<tr>
+<td>Classification</td>
+<td>Predicting a category</td>
+</tr>
+<tr>
+<td>Regression</td>
+<td>Predicting a number</td>
+</tr>
+<tr>
+<td>Imputation</td>
+<td>Filling in missing values</td>
+</tr>
+<tr>
+<td>Outlier</td>
+<td>A value far from the rest</td>
+</tr>
+<tr>
+<td>Feature engineering</td>
+<td>Creating new, more useful features</td>
+</tr>
+<tr>
+<td>Train / validation / test</td>
+<td>Learn / tune / final check</td>
+</tr>
+<tr>
+<td>Confusion matrix</td>
+<td>Table of TP, TN, FP, FN</td>
+</tr>
+<tr>
+<td>Precision / recall</td>
+<td>How right my flags are / how many real ones I caught</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>Memorised the training data, fails on new data</td>
+</tr>
+<tr>
+<td>Generalisation</td>
+<td>Working well on unseen data</td>
+</tr>
+<tr>
+<td>Cross-validation</td>
+<td>Rotating which slice of the data is used to validate</td>
+</tr>
+<tr>
+<td>Regularisation</td>
+<td>Penalising large coefficients to stop overfitting</td>
+</tr>
+<tr>
+<td>Decision tree</td>
+<td>A flowchart of questions learned from data</td>
+</tr>
+<tr>
+<td>Root / internal / leaf node</td>
+<td>First question / other questions / final answer (class label)</td>
+</tr>
+<tr>
+<td>Induction / deduction</td>
+<td>Building the tree / using it to predict</td>
+</tr>
+<tr>
+<td>Greedy</td>
+<td>Pick the best option right now, never go back</td>
+</tr>
+<tr>
+<td>Pure node</td>
+<td>A node containing only one class</td>
+</tr>
+<tr>
+<td>Entropy / Gini</td>
+<td>Numbers measuring how mixed a node is (0 = pure)</td>
+</tr>
+<tr>
+<td>Information gain</td>
+<td>Drop in entropy from a split; higher is better</td>
+</tr>
+<tr>
+<td>Pre-pruning</td>
+<td>Stopping the tree early (depth, minimum samples, minimum gain)</td>
+</tr>
+<tr>
+<td>Rule antecedent / consequent</td>
+<td>The IF part / the THEN part (class) of a rule</td>
+</tr>
+<tr>
+<td>Coverage / rule accuracy</td>
+<td>How often a rule fires / how often it is right when it does</td>
+</tr>
+<tr>
+<td>Default rule</td>
+<td>Last-resort rule that fires when nothing else does</td>
+</tr>
+<tr>
+<td>Sequential covering</td>
+<td>Learn one rule, remove the records it covers, repeat</td>
+</tr>
+<tr>
+<td>Eager / lazy learning</td>
+<td>Build a model first / just store data and compute at prediction time</td>
+</tr>
+<tr>
+<td>kNN</td>
+<td>Predict by voting among the k closest stored records</td>
+</tr>
+<tr>
+<td>Euclidean / Hamming distance</td>
+<td>Straight-line distance for numbers / count of differing attributes</td>
+</tr>
+<tr>
+<td>Voronoi cell</td>
+<td>The area closest to one training point</td>
+</tr>
+<tr>
+<td>Curse of dimensionality</td>
+<td>kNN getting slow and less meaningful as features multiply</td>
+</tr>
+<tr>
+<td>Ensemble</td>
+<td>Many models combined into one prediction</td>
+</tr>
+<tr>
+<td>Bagging / bootstrap</td>
+<td>Train on random samples drawn with replacement, then aggregate</td>
+</tr>
+<tr>
+<td>Random forest</td>
+<td>Bagged trees that also use random feature subsets</td>
+</tr>
+<tr>
+<td>Boosting / AdaBoost</td>
+<td>A chain of weak models, each fixing the last one's mistakes</td>
+</tr>
+<tr>
+<td>Decision stump</td>
+<td>A decision tree of depth 1 (a weak learner)</td>
+</tr>
+<tr>
+<td>Bias / variance</td>
+<td>Error from a model too simple / too sensitive to the data</td>
+</tr>
+<tr>
+<td>Hypothesis function</td>
+<td>The function <code>F(x)</code> the model learns to predict <code>y</code></td>
+</tr>
+<tr>
+<td>Intercept / coefficient (weight)</td>
+<td>Where the line starts / how much <code>y</code> moves per unit of <code>x</code></td>
+</tr>
+<tr>
+<td>Residual</td>
+<td>Prediction error of one data point (predicted minus actual)</td>
+</tr>
+<tr>
+<td>Cost function (MSE)</td>
+<td>Average squared error; the number we try to minimise</td>
+</tr>
+<tr>
+<td>Gradient descent</td>
+<td>Repeated small steps downhill on the cost until the minimum</td>
+</tr>
+<tr>
+<td>Learning rate (α)</td>
+<td>Size of each step in gradient descent</td>
+</tr>
+<tr>
+<td>Multicollinearity</td>
+<td>Predictors that are strongly correlated with each other</td>
+</tr>
+<tr>
+<td>R²</td>
+<td>Share of the target's variation the model explains (higher is better)</td>
+</tr>
+<tr>
+<td>Clustering / cluster</td>
+<td>Grouping unlabelled points by similarity / one such group</td>
+</tr>
+<tr>
+<td>Unsupervised learning</td>
+<td>Learning from data that has no labels</td>
+</tr>
+<tr>
+<td>Hard / soft clustering</td>
+<td>One cluster per point / a point can belong to several</td>
+</tr>
+<tr>
+<td>Dendrogram</td>
+<td>Tree showing how hierarchical clustering merges or splits groups</td>
+</tr>
+<tr>
+<td>Centroid</td>
+<td>The average point of a cluster</td>
+</tr>
+<tr>
+<td>Proximity (distance) matrix</td>
+<td>Table of the distance between every pair of points</td>
+</tr>
+<tr>
+<td>Cosine similarity</td>
+<td>How similar the direction of two vectors is (1 = same)</td>
+</tr>
+<tr>
+<td>Silhouette score</td>
+<td>How well each point fits its own cluster vs the next nearest (higher is better)</td>
+</tr>
+<tr>
+<td>Cluster drift</td>
+<td>Groups changing over time, so the model needs recalibrating</td>
+</tr>
+<tr>
+<td>k-means</td>
+<td>Clustering that repeats "assign to nearest centroid, move centroid to the mean"</td>
+</tr>
+<tr>
+<td>SSE</td>
+<td>Sum of squared distances from points to their centroids; k-means minimises it</td>
+</tr>
+<tr>
+<td>Local / global optimum</td>
+<td>A good-enough answer reached from one start / the best possible answer</td>
+</tr>
+<tr>
+<td>k-means++</td>
+<td>A smarter, spread-out choice of starting centroids</td>
+</tr>
+<tr>
+<td>Elbow method</td>
+<td>Plotting SSE against <code>k</code> and picking where the drop flattens</td>
+</tr>
+<tr>
+<td>Agglomerative / divisive</td>
+<td>Hierarchical clustering built bottom-up (merge) / top-down (split)</td>
+</tr>
+<tr>
+<td>Bisecting k-means</td>
+<td>Divisive clustering: repeatedly split the highest-SSE cluster with k-means (<code>k = 2</code>)</td>
+</tr>
+<tr>
+<td>Linkage</td>
+<td>The rule for the distance between two clusters (single, complete, average, Ward)</td>
+</tr>
+<tr>
+<td>Ward's method</td>
+<td>Merge the two clusters whose union raises the total SSE the least</td>
+</tr>
+<tr>
+<td>Inertia / WCSS</td>
+<td>scikit-learn's name for k-means' within-cluster sum of squares (SSE)</td>
+</tr>
+<tr>
+<td>Density / eps / minPts</td>
+<td>How crowded a region is / the neighbourhood radius / points needed to call it dense</td>
+</tr>
+<tr>
+<td>Core / border / noise point</td>
+<td>Dense-region point / edge point of a cluster / outlier in no cluster</td>
+</tr>
+<tr>
+<td>Density-reachable / connected</td>
+<td>Linked by a chain of core points / both reachable from a common core point</td>
+</tr>
+<tr>
+<td>DBSCAN</td>
+<td>Clustering by density: any shape, finds noise, no <code>k</code> needed</td>
+</tr>
+<tr>
+<td>k-distance plot</td>
+<td>Distance to the k-th neighbour, sorted; its elbow suggests <code>eps</code></td>
+</tr>
+<tr>
+<td>BIRCH</td>
+<td>Scalable clustering that summarises data into a CF tree first</td>
+</tr>
+<tr>
+<td>Clustering feature (CF)</td>
+<td><code>(N, LS, SS)</code>: count, linear sum, squared sum of a mini-cluster</td>
+</tr>
+<tr>
+<td>Branching factor / threshold</td>
+<td>Max entries per CF-tree node / max size of a leaf mini-cluster</td>
+</tr>
+<tr>
+<td>Association rule</td>
+<td><code>X → Y</code>: when X is in a basket, Y tends to be too</td>
+</tr>
+<tr>
+<td>Antecedent / consequent</td>
+<td>The "if" part <code>X</code> / the "then" part <code>Y</code> of a rule</td>
+</tr>
+<tr>
+<td>Itemset / k-itemset</td>
+<td>A set of items / one with k items</td>
+</tr>
+<tr>
+<td>Support / confidence / lift</td>
+<td>How often together / how often Y given X / how much better than chance</td>
+</tr>
+<tr>
+<td>Apriori principle</td>
+<td>An infrequent itemset has only infrequent supersets, so prune them</td>
+</tr>
+</tbody>
+</table>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../" class="btn btn-neutral float-left" title="Overview"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/" class="btn btn-neutral float-right" title="Lesson 1: Machine Learning Paradigms and Workflow">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../week-01-introduction-to-machine-learning/lesson-01-machine-learning-paradigms-and-workflow/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../../..";</script>
+    <script src="../../../js/theme_extra.js"></script>
+    <script src="../../../js/theme.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+      <script src="../../../javascripts/mermaid-render.js"></script>
+      <script src="../../../javascripts/breadcrumb-nav.js"></script>
+      <script src="../../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
